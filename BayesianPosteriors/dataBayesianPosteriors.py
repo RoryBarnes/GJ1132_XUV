@@ -853,9 +853,10 @@ def fnMain():
         ]
         fnPrintPosteriorComparison(listSamplerResults)
 
-    sTransformPath = os.path.join(
-        sSaveDir, "dynesty_transform_final.npy")
-    fnSaveVspaceTransform(sm.dynesty_samples, sTransformPath)
+    if args.sampler in (None, "dynesty"):
+        sTransformPath = os.path.join(
+            sSaveDir, "dynesty_transform_final.npy")
+        fnSaveVspaceTransform(sm.dynesty_samples, sTransformPath)
 
     print("\nDone.")
 
