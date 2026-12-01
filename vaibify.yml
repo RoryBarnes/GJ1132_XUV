@@ -75,4 +75,9 @@ features:
   claude: true
   gpu: false
 
-networkIsolation: false
+secrets:
+  - name: gh_token
+    method: gh_auth
+
+networkMode: web
+neverSleep: true
