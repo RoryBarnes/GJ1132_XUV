@@ -1,1 +1,1 @@
-.vaibify/CLAUDE.md
+.vaibify/AGENTS.md

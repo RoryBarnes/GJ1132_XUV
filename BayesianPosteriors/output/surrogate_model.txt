@@ -1,0 +1,42 @@
+==================================================================
+GP summary 
+==================================================================
+
+Configuration: 
+-------------- 
+Kernel: ExpSquaredKernel 
+Function bounds: [[ 0.17  0.22]
+ [-4.   -2.15]
+ [ 0.1   5.  ]
+ [ 1.   13.  ]
+ [ 0.4   2.1 ]] 
+fit mean: True 
+fit amplitude: True 
+fit white_noise: False 
+GP white noise: -12 
+Hyperparameter bounds: [[ 0.82944852  1.00947858]
+ [-2.30258509  2.30258509]
+ [-4.60517019 13.81551056]
+ [-4.60517019 13.81551056]
+ [-4.60517019 13.81551056]
+ [-4.60517019 13.81551056]
+ [-4.60517019 13.81551056]] 
+Active learning algorithm: bape 
+Number of total training samples: 3500 
+Number of initial training samples: 3000 
+Number of active training samples: 500 
+Number of test samples: 500 
+
+Results: 
+-------- 
+GP final hyperparameters: 
+   [mean:value] 	0.8294485179257381 
+   [kernel:k1:log_constant] 	2.302585092994046 
+   [kernel:k2:metric:log_M_0_0] 	6.944179809402237 
+   [kernel:k2:metric:log_M_1_1] 	5.25054015323558 
+   [kernel:k2:metric:log_M_2_2] 	-1.9215860265934657 
+   [kernel:k2:metric:log_M_3_3] 	-0.07066597220421146 
+   [kernel:k2:metric:log_M_4_4] 	3.738575052061963 
+
+Final test error (MSE): 0.5505073584517711 
+

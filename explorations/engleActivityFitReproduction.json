@@ -1,0 +1,279 @@
+{
+  "sTable": "../JointSamplePreparation/paperTables/midlateMXray.csv",
+  "iStars": 85,
+  "dictReproduction": {
+    "dictWeighted": {
+      "daCoefficients": [
+        -0.2852123180565914,
+        -3.0652848585153896,
+        -4.206108197485186,
+        0.4808020371629924
+      ],
+      "daErrors": [
+        0.030119922529870093,
+        0.007463669254443734,
+        0.1282555597129653,
+        0.008958314973547394
+      ],
+      "daPublishedCoefficients": [
+        -0.2542,
+        -3.2064,
+        -3.1416,
+        0.3516
+      ],
+      "daOffsetFromPublished": [
+        -0.031012318056591437,
+        0.14111514148461035,
+        -1.064508197485186,
+        0.1292020371629924
+      ],
+      "daCovariance": [
+        [
+          0.000907209733205376,
+          0.00013044744244867414,
+          -0.0009072096303621402,
+          -0.00013471734920511759
+        ],
+        [
+          0.00013044744244867428,
+          5.570635873972869e-05,
+          -0.00013044742713633057,
+          -2.815566117910524e-05
+        ],
+        [
+          -0.000907209630362137,
+          -0.00013044742713633399,
+          0.016449488597286007,
+          -0.0006619939562375378
+        ],
+        [
+          -0.00013471734920511797,
+          -2.8155661179105065e-05,
+          -0.0006619939562375379,
+          8.025140716528345e-05
+        ]
+      ]
+    },
+    "dictUnweighted": {
+      "daCoefficients": [
+        -0.23419555390789898,
+        -3.1905185253834816,
+        -3.195135370588521,
+        0.34728663939563226
+      ],
+      "daErrors": [
+        0.1799658542050454,
+        0.08357779454537816,
+        0.44514006312118837,
+        0.06442972857268574
+      ],
+      "daPublishedCoefficients": [
+        -0.2542,
+        -3.2064,
+        -3.1416,
+        0.3516
+      ],
+      "daOffsetFromPublished": [
+        0.020004446092101003,
+        0.015881474616518343,
+        -0.05353537058852087,
+        -0.004313360604367766
+      ],
+      "daCovariance": [
+        [
+          0.03238770867975166,
+          0.010363313667295908,
+          -0.032387710699677746,
+          -0.006763760831963759
+        ],
+        [
+          0.010363313667295896,
+          0.006985247741069444,
+          -0.010363314378301562,
+          -0.0033126258039452307
+        ],
+        [
+          -0.03238771069967746,
+          -0.010363314378301474,
+          0.19814967579553558,
+          -0.011495297484727378
+        ],
+        [
+          -0.0067637608319637945,
+          -0.003312625803945223,
+          -0.011495297484727296,
+          0.004151189923949958
+        ]
+      ]
+    }
+  },
+  "dictPublishedCoefficients": {
+    "dictChiSquareMeasurementErrors": {
+      "dChiSquare": 1965.5891784198777,
+      "iDegreesOfFreedom": 81,
+      "dReducedChiSquare": 24.26653306691207,
+      "dPValue": 0.0
+    },
+    "dictChiSquareWithAgeErrors": {
+      "dChiSquare": 990.9520380405206,
+      "iDegreesOfFreedom": 81,
+      "dReducedChiSquare": 12.233975778278033,
+      "dPValue": 1.5762818492582317e-156
+    },
+    "dictExceedanceMeasurementErrors": {
+      "1sigma": {
+        "iOutside": 46,
+        "iStars": 85,
+        "dObservedFraction": 0.5411764705882353,
+        "dExpectedFraction": 0.31731050786291415,
+        "dBinomialPValue": 1.611407162188384e-05
+      },
+      "2sigma": {
+        "iOutside": 30,
+        "iStars": 85,
+        "dObservedFraction": 0.35294117647058826,
+        "dExpectedFraction": 0.045500263896358396,
+        "dBinomialPValue": 3.879250417806526e-19
+      },
+      "3sigma": {
+        "iOutside": 20,
+        "iStars": 85,
+        "dObservedFraction": 0.23529411764705882,
+        "dExpectedFraction": 0.002699796063260186,
+        "dBinomialPValue": 5.02694013449859e-33
+      }
+    },
+    "dictExceedanceWithAgeErrors": {
+      "1sigma": {
+        "iOutside": 40,
+        "iStars": 85,
+        "dObservedFraction": 0.47058823529411764,
+        "dExpectedFraction": 0.31731050786291415,
+        "dBinomialPValue": 0.0022502820373309835
+      },
+      "2sigma": {
+        "iOutside": 23,
+        "iStars": 85,
+        "dObservedFraction": 0.27058823529411763,
+        "dExpectedFraction": 0.045500263896358396,
+        "dBinomialPValue": 2.9953159912209204e-12
+      },
+      "3sigma": {
+        "iOutside": 9,
+        "iStars": 85,
+        "dObservedFraction": 0.10588235294117647,
+        "dExpectedFraction": 0.002699796063260186,
+        "dBinomialPValue": 2.6083807460989454e-12
+      }
+    },
+    "dRmsResidualDex": 0.3878610155923728,
+    "dictResidualsBySegment": {
+      "beforeBreak": {
+        "iStars": 43,
+        "dRmsResidualDex": 0.22158439519983625,
+        "dMedianMeasurementErrorDex": 0.12
+      },
+      "afterBreak": {
+        "iStars": 42,
+        "dRmsResidualDex": 0.5041680920080166,
+        "dMedianMeasurementErrorDex": 0.295
+      }
+    },
+    "dMedianMeasurementErrorDex": 0.16
+  },
+  "dictReproducedCoefficients": {
+    "dictChiSquareMeasurementErrors": {
+      "dChiSquare": 1033.586881758437,
+      "iDegreesOfFreedom": 81,
+      "dReducedChiSquare": 12.760331873560949,
+      "dPValue": 4.578046473840272e-165
+    },
+    "dictChiSquareWithAgeErrors": {
+      "dChiSquare": 547.8992892945968,
+      "iDegreesOfFreedom": 81,
+      "dReducedChiSquare": 6.764188756723417,
+      "dPValue": 1.8673666613868638e-70
+    },
+    "dictExceedanceMeasurementErrors": {
+      "1sigma": {
+        "iOutside": 52,
+        "iStars": 85,
+        "dObservedFraction": 0.611764705882353,
+        "dExpectedFraction": 0.31731050786291415,
+        "dBinomialPValue": 2.2706599645989658e-08
+      },
+      "2sigma": {
+        "iOutside": 33,
+        "iStars": 85,
+        "dObservedFraction": 0.38823529411764707,
+        "dExpectedFraction": 0.045500263896358396,
+        "dBinomialPValue": 1.9953591773283959e-22
+      },
+      "3sigma": {
+        "iOutside": 21,
+        "iStars": 85,
+        "dObservedFraction": 0.24705882352941178,
+        "dExpectedFraction": 0.002699796063260186,
+        "dBinomialPValue": 4.21000343036881e-35
+      }
+    },
+    "dictExceedanceWithAgeErrors": {
+      "1sigma": {
+        "iOutside": 44,
+        "iStars": 85,
+        "dObservedFraction": 0.5176470588235295,
+        "dExpectedFraction": 0.31731050786291415,
+        "dBinomialPValue": 9.97887077516601e-05
+      },
+      "2sigma": {
+        "iOutside": 24,
+        "iStars": 85,
+        "dObservedFraction": 0.2823529411764706,
+        "dExpectedFraction": 0.045500263896358396,
+        "dBinomialPValue": 3.660620271486765e-13
+      },
+      "3sigma": {
+        "iOutside": 14,
+        "iStars": 85,
+        "dObservedFraction": 0.16470588235294117,
+        "dExpectedFraction": 0.002699796063260186,
+        "dBinomialPValue": 3.4721572332970896e-21
+      }
+    },
+    "dRmsResidualDex": 0.4648703310757544,
+    "dictResidualsBySegment": {
+      "beforeBreak": {
+        "iStars": 45,
+        "dRmsResidualDex": 0.27902842049781446,
+        "dMedianMeasurementErrorDex": 0.12
+      },
+      "afterBreak": {
+        "iStars": 40,
+        "dRmsResidualDex": 0.6096170401506834,
+        "dMedianMeasurementErrorDex": 0.31
+      }
+    },
+    "dMedianMeasurementErrorDex": 0.16
+  },
+  "dictPublishedPredictiveCoverage": {
+    "dMedianCoefficientSigmaDex": 0.15834257342157532,
+    "dFractionInside68CoefficientOnly": 0.4,
+    "dFractionInside68WithMeasurementError": 0.5882352941176471,
+    "dFractionInside95CoefficientOnly": 0.6588235294117647,
+    "dFractionInside95WithMeasurementError": 0.8117647058823529
+  },
+  "dictIntrinsicScatter": {
+    "dScatterForUnitReducedChiSquareDex": 0.32112525108609047,
+    "dictMaximumLikelihood": {
+      "daCoefficients": [
+        -0.1849698010387838,
+        -3.176468435632985,
+        -3.2157876699922783,
+        0.35524146419826313
+      ],
+      "dIntrinsicScatterDex": 0.3309454986888897,
+      "dLikelihoodRatioStatistic": 800.5370867438204,
+      "dPValueBoundaryCorrected": 2.0618584725616e-176
+    }
+  }
+}

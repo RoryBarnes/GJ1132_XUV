@@ -1,0 +1,59 @@
+{
+  "sDirectory": "Z-OffsetCumulativeXUVComparison",
+  "sLabel": "A18",
+  "dictRuns": {
+    "a088b85874394ad9a8de6da59292c05e": {
+      "fTimestamp": 1794372554.5762472,
+      "sRunAtUtc": "2026-11-11T04:49:14Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesZPopulation.txt": "20d8a1ab26c872f2c0562d8a9e73a381f341cb41",
+        "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesZInformed.txt": "012bb0f9946ae7a4a8a51d3928ac5c677a735601",
+        "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesZPanchromatic.txt": "b91ceb6eb728ccadb25440f611323c0cbe53581d",
+        "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesZExact.txt": "8af6193b1bebefff160816a5ae2b64646ceee81b",
+        "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesFlaresZPopulation.txt": "be3649b361e14d8320b9633b82293d36a77bfffc",
+        "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesFlaresZInformed.txt": "103f2a4a539b92173270504199e8c9be36d8451f",
+        "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesFlaresZExact.txt": "f1a446f43dd3aa92ff831aa7f3db0fd1627dcb24",
+        "Z-OffsetCumulativeXUVComparison/cumulativeXuvStats.json": "e3c3e7f7dd66aa24bd219f00e21524833ee08a54",
+        "Plot/ZOffsetCumulativeXuv.pdf": "58b14f8b825a743c607bce265262ae0bb13e27a7"
+      },
+      "dictInputHashes": {}
+    }
+  },
+  "dictTestFiles": {
+    "test_integrity.py": {
+      "listNodeIds": [
+        "tests/test_integrity.py::test_flux_samples_positive_and_finite",
+        "tests/test_integrity.py::test_stats_cover_all_variants",
+        "tests/test_integrity.py::test_exact_prior_fixes_present_day_xuv",
+        "tests/test_integrity.py::test_knowledge_tightens_the_flux",
+        "tests/test_integrity.py::test_panchromatic_lies_between_informed_and_exact"
+      ],
+      "dictOutcomes": {
+        "tests/test_integrity.py::test_flux_samples_positive_and_finite": {
+          "sOutcome": "passed",
+          "sRunId": "a088b85874394ad9a8de6da59292c05e"
+        },
+        "tests/test_integrity.py::test_stats_cover_all_variants": {
+          "sOutcome": "passed",
+          "sRunId": "a088b85874394ad9a8de6da59292c05e"
+        },
+        "tests/test_integrity.py::test_exact_prior_fixes_present_day_xuv": {
+          "sOutcome": "passed",
+          "sRunId": "a088b85874394ad9a8de6da59292c05e"
+        },
+        "tests/test_integrity.py::test_knowledge_tightens_the_flux": {
+          "sOutcome": "passed",
+          "sRunId": "a088b85874394ad9a8de6da59292c05e"
+        },
+        "tests/test_integrity.py::test_panchromatic_lies_between_informed_and_exact": {
+          "sOutcome": "passed",
+          "sRunId": "a088b85874394ad9a8de6da59292c05e"
+        }
+      },
+      "dictCollectionError": null
+    }
+  },
+  "dictLegacyCategories": {},
+  "dictUnattributedFailure": null
+}

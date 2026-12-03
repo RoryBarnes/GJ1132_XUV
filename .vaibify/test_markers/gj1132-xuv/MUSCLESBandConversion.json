@@ -1,0 +1,38 @@
+{
+  "sDirectory": "MUSCLESBandConversion",
+  "sLabel": "A06",
+  "dictRuns": {
+    "dc6340b284a34c62b67e17dae80c2692": {
+      "fTimestamp": 1794075996.1260936,
+      "sRunAtUtc": "2026-11-07T18:26:36Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "MUSCLESBandConversion/conversionFit.json": "9b5b7e56e399b940332e896c3bd183662ffe00ec",
+        "MUSCLESBandConversion/perStarBandFluxes.json": "041ac7148f7dc033d93205a88c5f77a8bd6c3f5d",
+        "Plot/MusclesConversion.pdf": "e179c3d59cc3893cd9ebe4929bc774d397be76f9"
+      },
+      "dictInputHashes": {}
+    }
+  },
+  "dictTestFiles": {
+    "test_conversion_integrity.py": {
+      "listNodeIds": [
+        "tests/test_conversion_integrity.py::test_muscles_conversion_products",
+        "tests/test_conversion_integrity.py::test_per_star_fluxes_cover_full_sample"
+      ],
+      "dictOutcomes": {
+        "tests/test_conversion_integrity.py::test_muscles_conversion_products": {
+          "sOutcome": "passed",
+          "sRunId": "dc6340b284a34c62b67e17dae80c2692"
+        },
+        "tests/test_conversion_integrity.py::test_per_star_fluxes_cover_full_sample": {
+          "sOutcome": "passed",
+          "sRunId": "dc6340b284a34c62b67e17dae80c2692"
+        }
+      },
+      "dictCollectionError": null
+    }
+  },
+  "dictLegacyCategories": {},
+  "dictUnattributedFailure": null
+}

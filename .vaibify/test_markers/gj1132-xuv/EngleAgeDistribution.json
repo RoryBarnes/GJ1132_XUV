@@ -1,25 +1,168 @@
 {
   "sDirectory": "EngleAgeDistribution",
-  "sLabel": "A06",
-  "iExitStatus": 0,
-  "fTimestamp": 1780344442.316148,
-  "sRunAtUtc": "2026-06-01T20:07:22Z",
-  "iCollected": 9,
-  "dictCategories": {
-    "integrity": {
-      "iPassed": 3,
-      "iFailed": 0
+  "sLabel": "A11",
+  "dictRuns": {
+    "94fc00ec3c604480b5ac3e5798406b66": {
+      "fTimestamp": 1796327773.5830607,
+      "sRunAtUtc": "2026-12-03T19:56:13Z",
+      "iExitStatus": 1,
+      "dictOutputHashes": {
+        "EngleAgeDistribution/age_samples.txt": "e61e4ad226371ea939181dbc29dcb53366443ba9",
+        "Plot/EngleAgeHist.pdf": "ce9346964fa5ff101538317dbb1f4a8d9d33d28b"
+      },
+      "dictInputHashes": {}
     },
-    "qualitative": {
-      "iPassed": 1,
-      "iFailed": 0
+    "67deb3f50aad4f17b5d7dc6f8b1a5965": {
+      "fTimestamp": 1796328980.776889,
+      "sRunAtUtc": "2026-12-03T20:16:20Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "EngleAgeDistribution/age_samples.txt": "e61e4ad226371ea939181dbc29dcb53366443ba9",
+        "Plot/EngleAgeHist.pdf": "ce9346964fa5ff101538317dbb1f4a8d9d33d28b"
+      },
+      "dictInputHashes": {}
     },
-    "quantitative": {
-      "iPassed": 5,
-      "iFailed": 0
+    "f32db1c8846c488180495f6654cdfeca": {
+      "fTimestamp": 1796328981.0675328,
+      "sRunAtUtc": "2026-12-03T20:16:21Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "EngleAgeDistribution/age_samples.txt": "e61e4ad226371ea939181dbc29dcb53366443ba9",
+        "Plot/EngleAgeHist.pdf": "ce9346964fa5ff101538317dbb1f4a8d9d33d28b"
+      },
+      "dictInputHashes": {}
+    },
+    "ebcaae042c244687aab66a44faed0fdb": {
+      "fTimestamp": 1796329074.7649899,
+      "sRunAtUtc": "2026-12-03T20:17:54Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "EngleAgeDistribution/age_samples.txt": "e61e4ad226371ea939181dbc29dcb53366443ba9",
+        "Plot/EngleAgeHist.pdf": "ce9346964fa5ff101538317dbb1f4a8d9d33d28b"
+      },
+      "dictInputHashes": {}
     }
   },
-  "dictOutputHashes": {
-    "EngleAgeDistribution/age_samples.txt": "4f21ec793357ee0471b2ee2e76f3f7fa0841f1de"
-  }
+  "dictTestFiles": {
+    "test_integrity.py": {
+      "listNodeIds": [
+        "tests/test_integrity.py::test_age_samples_exists",
+        "tests/test_integrity.py::test_age_samples_loadable",
+        "tests/test_integrity.py::test_age_samples_no_nan",
+        "tests/test_integrity.py::test_independent_gaussian_age_samples_valid",
+        "tests/test_integrity.py::test_emcee_cross_check_age_samples_valid"
+      ],
+      "dictOutcomes": {
+        "tests/test_integrity.py::test_age_samples_exists": {
+          "sOutcome": "passed",
+          "sRunId": "67deb3f50aad4f17b5d7dc6f8b1a5965"
+        },
+        "tests/test_integrity.py::test_age_samples_loadable": {
+          "sOutcome": "passed",
+          "sRunId": "67deb3f50aad4f17b5d7dc6f8b1a5965"
+        },
+        "tests/test_integrity.py::test_age_samples_no_nan": {
+          "sOutcome": "passed",
+          "sRunId": "67deb3f50aad4f17b5d7dc6f8b1a5965"
+        },
+        "tests/test_integrity.py::test_independent_gaussian_age_samples_valid": {
+          "sOutcome": "passed",
+          "sRunId": "67deb3f50aad4f17b5d7dc6f8b1a5965"
+        },
+        "tests/test_integrity.py::test_emcee_cross_check_age_samples_valid": {
+          "sOutcome": "passed",
+          "sRunId": "67deb3f50aad4f17b5d7dc6f8b1a5965"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_qualitative.py": {
+      "listNodeIds": [
+        "tests/test_qualitative.py::test_no_qualitative_outputs"
+      ],
+      "dictOutcomes": {
+        "tests/test_qualitative.py::test_no_qualitative_outputs": {
+          "sOutcome": "passed",
+          "sRunId": "f32db1c8846c488180495f6654cdfeca"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_quantitative.py": {
+      "listNodeIds": [
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0First]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0Last]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0Mean]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0Min]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0Max]"
+      ],
+      "dictOutcomes": {
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0First]": {
+          "sOutcome": "failed",
+          "sRunId": "94fc00ec3c604480b5ac3e5798406b66"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0Last]": {
+          "sOutcome": "failed",
+          "sRunId": "94fc00ec3c604480b5ac3e5798406b66"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0Mean]": {
+          "sOutcome": "failed",
+          "sRunId": "94fc00ec3c604480b5ac3e5798406b66"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0Min]": {
+          "sOutcome": "failed",
+          "sRunId": "94fc00ec3c604480b5ac3e5798406b66"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0Max]": {
+          "sOutcome": "failed",
+          "sRunId": "94fc00ec3c604480b5ac3e5798406b66"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_quantitative_engleAgeDistribution.py": {
+      "listNodeIds": [
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0Mean]",
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0Std]",
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0P5]",
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0P25]",
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0P50]",
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0P75]",
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0P95]"
+      ],
+      "dictOutcomes": {
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0Mean]": {
+          "sOutcome": "passed",
+          "sRunId": "ebcaae042c244687aab66a44faed0fdb"
+        },
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0Std]": {
+          "sOutcome": "passed",
+          "sRunId": "ebcaae042c244687aab66a44faed0fdb"
+        },
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0P5]": {
+          "sOutcome": "passed",
+          "sRunId": "ebcaae042c244687aab66a44faed0fdb"
+        },
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0P25]": {
+          "sOutcome": "passed",
+          "sRunId": "ebcaae042c244687aab66a44faed0fdb"
+        },
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0P50]": {
+          "sOutcome": "passed",
+          "sRunId": "ebcaae042c244687aab66a44faed0fdb"
+        },
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0P75]": {
+          "sOutcome": "passed",
+          "sRunId": "ebcaae042c244687aab66a44faed0fdb"
+        },
+        "tests/test_quantitative_engleAgeDistribution.py::test_quantitative_benchmark[fcol0P95]": {
+          "sOutcome": "passed",
+          "sRunId": "ebcaae042c244687aab66a44faed0fdb"
+        }
+      },
+      "dictCollectionError": null
+    }
+  },
+  "dictLegacyCategories": {},
+  "dictUnattributedFailure": null
 }
