@@ -35,8 +35,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from utils.cumulativeXuv import (D_CUMULATIVE_EARTH_FLUX, D_SHORELINE_FLUX,
-                                 D_LOWER_BOUND, D_UPPER_BOUND)
+from utils.cumulativeXuv import D_CUMULATIVE_EARTH_FLUX, D_SHORELINE_FLUX
 
 I_GRID_POINTS = 240
 I_MIN_COVERAGE = 100
@@ -99,19 +98,18 @@ def ftLoadTrajectory(sTrialDirectory):
 
 
 def flistLoadTrajectories(sSweepDirectory):
-    """Load usable flux trajectories, applying the pipeline's flux filter.
+    """Load every usable flux trajectory in a sweep.
 
-    The same final-flux window [D_LOWER_BOUND, D_UPPER_BOUND] that
-    daExtractFluxValues applies everywhere else is applied here, so this step
-    summarizes the identical population as the flux-distribution steps rather
-    than including unconverged extremes.
+    No final-flux window is applied, matching daExtractFluxValues: the
+    high-flux tail consists of completed runs drawn from the upper scatter of
+    the activity relation, not numerical failures, so it belongs in the
+    population the flux-distribution steps summarize.
     """
     listTrajectories, listSaturationAges, listMainSequenceAges = [], [], []
     for sTrial in sorted(glob.glob(os.path.join(sSweepDirectory,
                                                 "*_xuv_rand_*"))):
         tTrajectory = ftLoadTrajectory(sTrial)
-        if tTrajectory is not None and \
-                D_LOWER_BOUND <= tTrajectory[1][-1] <= D_UPPER_BOUND:
+        if tTrajectory is not None:
             listTrajectories.append((tTrajectory[0], tTrajectory[1]))
             listSaturationAges.append(tTrajectory[2])
             listMainSequenceAges.append(tTrajectory[3])

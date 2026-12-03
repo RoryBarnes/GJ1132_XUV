@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
 """
-Compare cumulative XUV flux on GJ 1132 b under two scatter-offset priors.
+Compare cumulative XUV flux on GJ 1132 b under three scatter-offset states.
 
-Both branches use the IDENTICAL rotation-only age prior; the only difference
+All branches use the IDENTICAL rotation-only age prior; the only difference
 is where GJ 1132 sits within the activity relation's intrinsic scatter:
 population prior z ~ N(0, 1) (no L_XUV measurement) versus the informed
-posterior z | observed L_X from the Activity Consistency Check. Comparing the
-two flux distributions therefore isolates the value of a single host-star
-X-ray measurement for a habitability-relevant quantity — the community
-anchor point. Both branches also carry the coefficient covariance and the
+posterior z | observed L_X, conditioned on each coefficient draw separately
+so that every informed realization reproduces the measured L_X/L_bol at the
+reference age. Comparing the two flux distributions therefore isolates the
+value of a single host-star X-ray measurement for a habitability-relevant
+quantity — the community anchor point. A third, exact branch is the relation
+floor: GJ 1132's present-day L_XUV known exactly (no measurement error, band
+conversion held at its adopted coefficients), so its spread is the
+uncertainty in the shape of the activity history alone. A quiescent-only
+panchromatic branch keeps the informed z with the conversion held fixed, the
+forward-model counterpart of the X-ray Measurement Value step's projected
+X-UV SED. The first two
+branches also carry the coefficient covariance and the
 MUSCLES conversion uncertainty; models with "Barnes" include the flare
 contribution. The constant-offset z treatment is the bracket approximation
 until the vplanet scatter-law option lands; sigma_int is evaluated at
@@ -35,6 +43,7 @@ S_DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 S_CONVERGED = "output/Converged_Param_Dictionary.json"
 S_BACKUP = ".Converged_Param_Dictionary.json.bak"
 S_PRIOR_TABLE = "engle_xuv_priors.txt"
+S_FLARE_SAMPLES = "flares_variable_slope.npy"
 D_TAU_REFERENCE = 0.85
 
 DICT_MODELS = {
@@ -44,17 +53,26 @@ DICT_MODELS = {
                                 "cumulativeXuvFluxSamplesFlaresZPopulation.txt"),
     "EngleBarnesLxuvInformed": ("informed",
                                 "cumulativeXuvFluxSamplesFlaresZInformed.txt"),
+    "EngleLxuvExact": ("exact", "cumulativeXuvFluxSamplesZExact.txt"),
+    "EngleLxuvPanchromatic": ("panchromatic",
+                              "cumulativeXuvFluxSamplesZPanchromatic.txt"),
+    "EngleBarnesLxuvExact": ("exact",
+                             "cumulativeXuvFluxSamplesFlaresZExact.txt"),
 }
 
 
 def fnStageModelInputs(sModelDirectory, args, sZMode):
-    """Copy the age prior and write the z-mode prior table for one model."""
+    """Copy the age (and, with flares, flare) priors and write the z-mode table."""
     shutil.copy2(args.age_samples,
                  os.path.join(sModelDirectory, "age_samples.txt"))
+    if "Barnes" in sModelDirectory:
+        shutil.copy2(args.flare_samples,
+                     os.path.join(sModelDirectory, S_FLARE_SAMPLES))
     fnWriteEnglePriorTable(
         args.joint_chain, args.fit_summary, args.conversion_fit,
         os.path.join(sModelDirectory, S_PRIOR_TABLE), sZMode=sZMode,
-        sZOffsetsPath=args.z_offsets, dTauReference=D_TAU_REFERENCE)
+        sActivityConsistencyPath=args.activity_consistency,
+        dTauReference=D_TAU_REFERENCE)
 
 
 def fbRunVconverge(sModelDirectory):
@@ -95,16 +113,20 @@ def ftParseArguments():
         description="Cumulative XUV flux under population vs informed z.")
     parser.add_argument("--age-samples", required=True,
                         help="Rotation-only age samples (.txt, years).")
+    parser.add_argument("--flare-samples", required=True,
+                        help="Kepler FFD posterior samples for the flare "
+                             "models (.npy).")
     parser.add_argument("--joint-chain", required=True)
     parser.add_argument("--fit-summary", required=True)
     parser.add_argument("--conversion-fit", required=True)
-    parser.add_argument("--z-offsets", required=True,
-                        help="Informed z posterior samples (.txt).")
+    parser.add_argument("--activity-consistency", required=True,
+                        help="Activity Consistency Check summary holding the "
+                             "measured log(L_X/L_bol) (.json).")
     return parser.parse_args()
 
 
 def main():
-    """Run all four model variants and summarize the comparison."""
+    """Run every model variant and summarize the comparison."""
     args = ftParseArguments()
     os.chdir(S_DIRECTORY)
     dictStats = {}

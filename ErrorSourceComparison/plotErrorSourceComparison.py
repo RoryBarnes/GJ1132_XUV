@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import matplotlib.pyplot as plt
 import vplot
 
-from utils.cumulativeXuv import (D_LOWER_BOUND, D_UPPER_BOUND,
+from utils.cumulativeXuv import (D_HISTOGRAM_LOWER_BOUND, D_HISTOGRAM_UPPER_BOUND,
                                   D_SHORELINE_FLUX, ftGatherFluxes)
 
 S_OWN_OUTPUT_RELATIVE = "output/{stem}.json"
@@ -35,7 +35,7 @@ def flistPlotPanel(ax, listConvergedPaths, saLabels, saColors, sTitle):
 def fnFormatPanel(ax, sTitle):
     """Apply axis formatting to a single panel."""
     ax.set_xlabel('Normalized Cumulative XUV Flux', fontsize=20)
-    ax.set_xlim(D_LOWER_BOUND, D_UPPER_BOUND)
+    ax.set_xlim(D_HISTOGRAM_LOWER_BOUND, D_HISTOGRAM_UPPER_BOUND)
     ax.set_xscale('log')
     ax.tick_params(axis='both', labelsize=16)
     ax.set_ylim(0, 0.4)

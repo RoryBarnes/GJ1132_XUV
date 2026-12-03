@@ -13,14 +13,16 @@ happens to fall. Their mixture reproduces panel (a)'s X-ray posterior, as it
 must. Most outcomes leave the planet well above the cosmic shoreline; a small
 minority would leave the verdict genuinely ambiguous.
 
-(c) WHERE THE UNCERTAINTY LIVES. Each state of knowledge as a stacked variance
-budget. The stellar-population term collapses once the star is measured, and
-the band conversion becomes the bottleneck.
+(c) WHERE THE UNCERTAINTY LIVES. Each forward-model state of knowledge as a
+stacked variance budget, nested so each row adds what the next observation
+would remove. The stellar-population term collapses once the star is
+measured, and the band conversion becomes the bottleneck.
 
-The projected states assume the measured offsets PERSIST: the saturated phase
-that sets the cumulative flux ended ~5 Gyr ago and cannot be observed.
+Panels (a) and (b) form one figure, panel (c) a second. The projected states
+assume the measured offsets PERSIST: the saturated phase that sets the
+cumulative flux ended ~5 Gyr ago and cannot be observed.
 
-Usage: python plotXrayMeasurementValue.py <outputPath>
+Usage: python plotXrayMeasurementValue.py <posteriorFigurePath> <budgetFigurePath>
 """
 
 import json
@@ -40,26 +42,29 @@ I_NUM_FUTURE_CURVES = 25
 
 S_COLOR_NONE = vplot.colors.orange
 S_COLOR_XRAY = vplot.colors.dark_blue
-S_COLOR_SED = vplot.colors.pale_blue
-S_COLOR_FLOOR = vplot.colors.purple
-S_COLOR_SHORELINE = vplot.colors.red
+S_COLOR_SED = vplot.colors.purple
+S_COLOR_SHORELINE = vplot.colors.pale_blue
+
+D_BUDGET_LABEL_FONT_SIZE = 18
+D_BUDGET_TICK_FONT_SIZE = 15
+D_BUDGET_ROW_FONT_SIZE = 12
+D_BUDGET_NOTE_FONT_SIZE = 10.5
 
 DICT_SOURCE_STYLE = {
+    "activity-history shape (forward model)":
+        (vplot.colors.red, "activity-history shape"),
+    "L_X/L_bol measurement error":
+        (vplot.colors.purple, r"$L_{\rm X}/L_{\rm bol}$ measurement error"),
     "stellar population (intrinsic scatter)":
         (vplot.colors.orange, "stellar population scatter"),
-    "band conversion (intrinsic scatter)":
-        (vplot.colors.pale_blue, "band-conversion scatter"),
-    "X-UV relation coefficients (posterior covariance)":
-        (vplot.colors.dark_blue, "X-UV relation covariance"),
-    "band conversion (coefficient covariance)":
-        (vplot.colors.purple, "band-conversion covariance"),
-    "interaction residual": ("0.75", "interaction"),
+    "band conversion (scatter and coefficients)":
+        (vplot.colors.pale_blue, "X-ray-to-XUV band conversion"),
 }
 DICT_BUDGET_ORDER = {
     "noMeasurement": "no measurement",
     "xrayMeasurement": "X-ray measurement",
-    "panchromaticSed": "*panchromatic SED",
-    "relationFloor": "*relation floor",
+    "panchromaticSed": "panchromatic SED",
+    "relationFloor": "relation floor",
 }
 
 
@@ -108,9 +113,8 @@ def fnPlotBelief(axis, dictBudget):
     fnDrawShoreline(axis)
     axis.set_xscale("log")
     axis.set_ylim(0, 1.35)
-    axis.set_xlabel(r"cumulative XUV flux [$F_{\rm XUV,\oplus}$]")
-    axis.set_ylabel("probability density (peak-normalized)")
-    axis.set_title("(a) what we believe now", fontsize=9.5, loc="left")
+    axis.set_xlabel(r"Cumulative XUV Flux [$F_{\rm XUV,\oplus}$]")
+    axis.set_ylabel("Probability Density (Peak-Normalized)")
     axis.legend(loc="upper left", fontsize=7.5)
 
 
@@ -139,58 +143,68 @@ def fnPlotPreposterior(axis, dictBudget):
     fnDrawShoreline(axis)
     axis.set_xscale("log")
     axis.set_ylim(0, 1.35)
-    axis.set_xlabel(r"cumulative XUV flux [$F_{\rm XUV,\oplus}$]")
-    axis.set_title("(b) what a panchromatic SED would do", fontsize=9.5,
-                   loc="left")
+    axis.set_xlabel(r"Cumulative XUV Flux [$F_{\rm XUV,\oplus}$]")
     axis.legend(loc="upper left", fontsize=7.5)
-    axis.text(0.98, 0.55,
-              f"centre uncertain by\n"
-              f"$\\sigma$={dictPre['dSigmaCenterDex']:.2f} dex\n\n"
-              f"P(still straddles\nthe shoreline) = "
-              f"{100 * dictPre['dProbabilityStillStraddlesShoreline']:.1f}%",
-              transform=axis.transAxes, ha="right", va="top", fontsize=7.5)
+
+
+def fsFormatRange(daCi95):
+    """Return a 95% flux range in Earth units, e.g. '96-1,300', to two significant figures."""
+    saEdges = [f"{float(f'{dEdge:.2g}'):,.0f}" for dEdge in daCi95]
+    return f"{saEdges[0]}\u2013{saEdges[1]}"
 
 
 def fnPlotBudget(axis, dictBudget):
     """Panel (c): each state of knowledge as a stacked variance budget."""
+    setLabelled = set()
     for iIndex, (sKey, sLabel) in enumerate(DICT_BUDGET_ORDER.items()):
         dictScenario = dictBudget["dictScenarios"][sKey]
         dLeft = 0.0
         for sSource, (sColor, sName) in DICT_SOURCE_STYLE.items():
             dVariance = dictScenario["dictVarianceBySource"].get(sSource, 0.0)
+            bFirstAppearance = dVariance > 0 and sSource not in setLabelled
             axis.barh(iIndex, dVariance, left=dLeft, height=0.62, color=sColor,
-                      label=sName if iIndex == 0 else None, edgecolor="white",
-                      linewidth=0.5)
+                      label=sName if bFirstAppearance else None,
+                      edgecolor="white", linewidth=0.5)
+            setLabelled.update([sSource] if bFirstAppearance else [])
             dLeft += dVariance
-        axis.text(dLeft + 0.004, iIndex,
-                  f"$\\sigma$={dictScenario['sigma_log10']:.3f}",
-                  va="center", fontsize=7, color="0.3")
+        axis.text(dLeft + 0.004, iIndex, fsFormatRange(dictScenario["ci95"]),
+                  va="center", fontsize=D_BUDGET_NOTE_FONT_SIZE, color="0.3")
     axis.set_yticks(range(len(DICT_BUDGET_ORDER)))
-    axis.set_yticklabels(DICT_BUDGET_ORDER.values(), fontsize=8)
+    axis.set_yticklabels(DICT_BUDGET_ORDER.values(),
+                         fontsize=D_BUDGET_ROW_FONT_SIZE)
+    axis.tick_params(axis="x", labelsize=D_BUDGET_TICK_FONT_SIZE)
     axis.invert_yaxis()
-    axis.set_xlim(0, 0.215)
-    axis.set_xlabel(r"variance of $\log_{10} F_{\rm XUV}$ [dex$^2$]")
-    axis.set_title("(c) where the uncertainty lives", fontsize=9.5, loc="left")
-    axis.legend(loc="lower right", fontsize=7)
+    axis.set_xlim(0, 0.25)
+    axis.text(0.98, 0.98, r"95% range [$F_{\rm XUV,\oplus}$]", ha="right",
+              va="top", transform=axis.transAxes,
+              fontsize=D_BUDGET_NOTE_FONT_SIZE, color="0.3")
+    axis.set_xlabel(r"Variance of $\log_{10} F_{\rm XUV}$ [dex$^2$]",
+                    fontsize=D_BUDGET_LABEL_FONT_SIZE)
+    axis.legend(loc="lower right", fontsize=D_BUDGET_NOTE_FONT_SIZE)
+
+
+def fnSaveFigure(figure, sOutputPath):
+    """Write a figure, creating its directory, and report the path."""
+    os.makedirs(os.path.dirname(os.path.abspath(sOutputPath)), exist_ok=True)
+    figure.tight_layout()
+    figure.savefig(sOutputPath, bbox_inches="tight")
+    plt.close(figure)
+    print(f"Saved {sOutputPath}")
 
 
 def main():
-    """Render the three-panel observational-value figure."""
-    sOutputPath = sys.argv[1]
+    """Render the posterior figure (panels a, b) and the budget figure (panel c)."""
+    if len(sys.argv) != 3:
+        sys.exit("Usage: python plotXrayMeasurementValue.py "
+                 "<posteriorFigurePath> <budgetFigurePath>")
     dictBudget = fdictLoadBudget()
-    os.makedirs(os.path.dirname(sOutputPath), exist_ok=True)
-    figure, aaxis = plt.subplots(1, 3, figsize=(15, 4.4))
+    figure, aaxis = plt.subplots(1, 2, figsize=(10, 4.4))
     fnPlotBelief(aaxis[0], dictBudget)
     fnPlotPreposterior(aaxis[1], dictBudget)
-    fnPlotBudget(aaxis[2], dictBudget)
-    figure.text(0.008, 0.005,
-                "* Projected. Assumes the measured offset persists over the "
-                "star's history: the saturated phase that sets the cumulative "
-                "flux ended ~5 Gyr ago and cannot be observed.",
-                fontsize=7, color="0.35")
-    figure.tight_layout(rect=(0, 0.035, 1, 1))
-    figure.savefig(sOutputPath, bbox_inches="tight")
-    print(f"Saved {sOutputPath}")
+    fnSaveFigure(figure, sys.argv[1])
+    figure, axis = plt.subplots(figsize=(6, 6))
+    fnPlotBudget(axis, dictBudget)
+    fnSaveFigure(figure, sys.argv[2])
 
 
 if __name__ == "__main__":

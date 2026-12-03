@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import matplotlib.pyplot as plt
 import vplot
 
-from utils.cumulativeXuv import (D_LOWER_BOUND, D_UPPER_BOUND,
+from utils.cumulativeXuv import (D_HISTOGRAM_LOWER_BOUND, D_HISTOGRAM_UPPER_BOUND,
                                   D_SHORELINE_FLUX, ftGatherFluxes)
 
 
@@ -39,14 +39,14 @@ def fnFormatAxes():
     """Apply axis formatting to the current figure."""
     plt.xlabel('Normalized Cumulative XUV Flux', fontsize=24)
     plt.ylabel('Fraction', fontsize=24)
-    plt.xlim(D_LOWER_BOUND, D_UPPER_BOUND)
+    plt.xlim(D_HISTOGRAM_LOWER_BOUND, D_HISTOGRAM_UPPER_BOUND)
     plt.xscale('log')
     plt.xticks(fontsize=20)
     plt.yticks(fontsize=20)
     plt.ylim(0, 0.25)
-    plt.legend(loc='upper left', fontsize=16, framealpha=0.9)
-    plt.annotate('Cosmic Shoreline', (40, 0.01), fontsize=20,
-                 rotation=90, color=vplot.colors.pale_blue)
+    plt.legend(loc='upper right', fontsize=16, framealpha=0.9)
+    plt.annotate('Cosmic Shoreline', (47, 0.01), fontsize=20, rotation=90,
+                 ha='right', color=vplot.colors.pale_blue)
 
 
 def fnPrintStatistics(listData):

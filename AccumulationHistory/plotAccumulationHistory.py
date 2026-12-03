@@ -7,11 +7,12 @@ trajectories, chosen at evenly spaced final-flux quantiles so they span the
 distribution; each ends at its trial's own sampled present age, so the endpoint
 dots are draws from the joint (present age, total dose) posterior. The heavier
 line is the median accumulation history over the well-covered age range. The
-age posterior's 95% interval is marked by dotted verticals: by the time the
-star reaches even the lower edge, every trajectory has long since flattened, so
-the planet received essentially its whole lifetime XUV dose billions of years
-earlier. The cosmic shoreline is drawn horizontally to show the planet crossed
-the atmosphere-stripping threshold early too.
+95% intervals of the end of saturation and of the present age are shaded and
+named along the bottom: by the time the star reaches even the lower edge of
+the age interval, every trajectory has long since flattened, so the planet
+received essentially its whole lifetime XUV dose billions of years earlier.
+The cosmic shoreline is drawn horizontally to show the planet crossed the
+atmosphere-stripping threshold early too.
 
 Usage: python plotAccumulationHistory.py <outputPath>
 """
@@ -32,8 +33,12 @@ S_DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 S_COLOR_HISTORY = vplot.colors.dark_blue
 S_COLOR_AGE = vplot.colors.orange
 S_COLOR_SATURATION = vplot.colors.purple
-S_COLOR_MAINSEQUENCE = vplot.colors.pale_blue
-S_COLOR_SHORELINE = vplot.colors.red
+S_COLOR_SHORELINE = vplot.colors.pale_blue
+D_SHORELINE_LABEL_INSET_GYR = 0.2
+
+D_LABEL_FONT_SIZE = 18
+D_TICK_FONT_SIZE = 15
+D_ANNOTATION_FONT_SIZE = 16.5
 
 
 def fdictLoadHistory():
@@ -45,39 +50,37 @@ def fdictLoadHistory():
 
 def fnPlotShownTrajectories(axis, listShown):
     """Draw the 25 real trajectories with an endpoint dot at each present age."""
-    for iIndex, dictTrajectory in enumerate(listShown):
+    for dictTrajectory in listShown:
         axis.plot(dictTrajectory["daAgeGrid"], dictTrajectory["daFlux"],
-                  color=S_COLOR_HISTORY, linewidth=0.8, alpha=0.45,
-                  label="25 sampled simulations" if iIndex == 0 else None)
+                  color=S_COLOR_HISTORY, linewidth=0.8, alpha=0.45)
     daEndAge = [d["dPresentAge"] for d in listShown]
     daEndFlux = [d["dFinalFlux"] for d in listShown]
-    axis.scatter(daEndAge, daEndFlux, s=14, color=S_COLOR_HISTORY, zorder=5,
-                 label="present-day state (age, dose)")
+    axis.scatter(daEndAge, daEndFlux, s=14, color=S_COLOR_HISTORY, zorder=5)
 
 
 def fnPlotHistory(axis, dictHistory):
     """Draw the median accumulation curve over the well-covered age range."""
     axis.plot(dictHistory["daAgeGrid"], dictHistory["daMedianFlux"],
-              color=S_COLOR_HISTORY, linewidth=2.4,
-              label="median accumulation history")
+              color=S_COLOR_HISTORY, linewidth=2.4)
 
 
-def fnPlotVerticalInterval(axis, dCi95, sColor, sStyle, sLabel):
-    """Mark a 95% interval with two vertical lines and a light band."""
-    for iIndex, dEdge in enumerate(dCi95):
-        axis.axvline(dEdge, color=sColor, linestyle=sStyle, linewidth=1.8,
-                     label=sLabel if iIndex == 0 else None)
+def fnPlotVerticalInterval(axis, dCi95, sColor, sStyle, sName):
+    """Mark a 95% interval with two vertical lines, a light band and its name along the bottom."""
+    for dEdge in dCi95:
+        axis.axvline(dEdge, color=sColor, linestyle=sStyle, linewidth=1.8)
     axis.axvspan(dCi95[0], dCi95[1], color=sColor, alpha=0.08, linewidth=0)
+    axis.text(0.5 * (dCi95[0] + dCi95[1]), 0.04, sName, color=sColor,
+              ha="center", va="bottom", fontsize=D_ANNOTATION_FONT_SIZE,
+              transform=axis.get_xaxis_transform())
 
 
-def fnAnnotateDose(axis, dCi95Lower, dFractionLower):
-    """Annotate the fraction of the dose delivered by the age lower bound."""
-    axis.annotate(f"{100 * dFractionLower:.0f}% of the dose\n"
-                  "already delivered",
-                  xy=(dCi95Lower, 0.55), xytext=(0.5, 0.30),
-                  textcoords=axis.transAxes, xycoords=axis.get_xaxis_transform(),
-                  ha="center", fontsize=8.5, color="0.25",
-                  arrowprops=dict(arrowstyle="->", color="0.5", linewidth=1))
+def fnPlotShoreline(axis, dUpperAgeGyr):
+    """Draw the cosmic shoreline as a thick solid line, labelled below it, ending short of the upper age bound."""
+    axis.axhline(D_SHORELINE_FLUX, color=S_COLOR_SHORELINE, linewidth=4)
+    axis.text(dUpperAgeGyr - D_SHORELINE_LABEL_INSET_GYR,
+              D_SHORELINE_FLUX * 0.85, "Cosmic Shoreline",
+              color=S_COLOR_SHORELINE, ha="right", va="top",
+              fontsize=D_ANNOTATION_FONT_SIZE)
 
 
 def main():
@@ -85,21 +88,14 @@ def main():
     sOutputPath = sys.argv[1]
     dictSummary = fdictLoadHistory()
     os.makedirs(os.path.dirname(sOutputPath), exist_ok=True)
-    figure, axis = plt.subplots(figsize=(7.2, 4.6))
+    figure, axis = plt.subplots(figsize=(6.3, 6.3))
     fnPlotShownTrajectories(axis, dictSummary["listShownTrajectories"])
     fnPlotHistory(axis, dictSummary["dictHistory"])
-    dMsAge = dictSummary["dictMainSequenceArrival"]["mean"]
-    axis.axvline(dMsAge, color=S_COLOR_MAINSEQUENCE, linestyle=(0, (5, 1)),
-                 linewidth=1.8,
-                 label=f"main-sequence arrival ({1000 * dMsAge:.0f} Myr)")
     fnPlotVerticalInterval(axis, dictSummary["dictSaturationAge"]["ci95"],
-                           S_COLOR_SATURATION, "-.", "saturation age 95% CI")
+                           S_COLOR_SATURATION, "-.", "End of\nSaturation")
     fnPlotVerticalInterval(axis, dictSummary["dictAgePosterior"]["ci95"],
-                           S_COLOR_AGE, ":", "stellar age 95% CI")
-    fnAnnotateDose(axis, dictSummary["dictAgePosterior"]["ci95"][0],
-                   dictSummary["dFractionByAgeLowerBound"])
-    axis.axhline(D_SHORELINE_FLUX, color=S_COLOR_SHORELINE, linestyle="--",
-                 linewidth=1.5, label="cosmic shoreline")
+                           S_COLOR_AGE, ":", "Age")
+    fnPlotShoreline(axis, dictSummary["dictAgePosterior"]["ci95"][1])
     daShownFlux = [dFlux for d in dictSummary["listShownTrajectories"]
                    for dFlux in d["daFlux"]]
     dMaxFlux = max(d["dFinalFlux"]
@@ -108,9 +104,10 @@ def main():
     axis.set_ylim(max(min(daShownFlux), 1.0), dMaxFlux * 1.3)
     axis.set_xlim(0, max(d["dPresentAge"]
                          for d in dictSummary["listShownTrajectories"]) * 1.02)
-    axis.set_xlabel("stellar age [Gyr]")
-    axis.set_ylabel(r"cumulative XUV flux [$F_{\rm XUV,\oplus}$]")
-    axis.legend(loc="lower right", fontsize=8.5)
+    axis.set_xlabel("Stellar Age [Gyr]", fontsize=D_LABEL_FONT_SIZE)
+    axis.set_ylabel(r"Cumulative XUV Flux [$F_{\rm XUV,\oplus}$]",
+                    fontsize=D_LABEL_FONT_SIZE)
+    axis.tick_params(axis="both", labelsize=D_TICK_FONT_SIZE)
     figure.tight_layout()
     figure.savefig(sOutputPath, bbox_inches="tight")
     print(f"Saved {sOutputPath}")

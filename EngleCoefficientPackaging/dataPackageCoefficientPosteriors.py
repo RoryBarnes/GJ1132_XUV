@@ -6,7 +6,8 @@ For each fit variant (two M dwarf sub-classes x with/without halo subdwarfs)
 this records the posterior mean vector and full 12x12 covariance of the
 hyperparameters (rotation hinge a,b,c,d + scatter law e,f; activity hinge
 a,b,c,d + scatter law e,f), the scatter-law pivots needed to evaluate
-sigma_int, and the convergence diagnostics. The re-derived MUSCLES band
+sigma_int, and the nested-sampling (dynesty) diagnostics of the canonical
+chain. The re-derived MUSCLES band
 conversion (slope/intercept covariance + intrinsic scatter) rides along so a
 catalog consumer has every number needed to predict an individual M dwarf's
 X-UV history with honest uncertainties from this single file.
@@ -60,11 +61,19 @@ def fdictPackageOneFit(sTag, sChainPath, sSummaryPath):
             "dScaleProt": dictSummary["dScaleProt"],
             "dPivotTau": dictSummary["dPivotTau"],
             "dScaleTau": dictSummary["dScaleTau"]},
-        "dictConvergence": {"bConverged": dictSummary["bConverged"],
-                            "iProposals": dictSummary["iSteps"],
-                            "dTauMax": dictSummary["dTauMax"],
-                            "iPosteriorDraws": dictSummary["iPosteriorDraws"]},
+        "dictNestedSampling": fdictNestedSamplingDiagnostics(dictSummary),
     }
+
+
+def fdictNestedSamplingDiagnostics(dictSummary):
+    """Return the dynesty run diagnostics recorded in a joint-fit summary."""
+    dictNested = dictSummary["dictNested"]
+    return {"sSampler": dictNested["sSampler"],
+            "iLivePoints": dictNested["iLivePoints"],
+            "iLikelihoodCalls": dictNested["iLikelihoodCalls"],
+            "dLogEvidence": dictNested["dLogEvidence"],
+            "dLogEvidenceError": dictNested["dLogEvidenceError"],
+            "iPosteriorDraws": dictSummary["iPosteriorDraws"]}
 
 
 def fdictPackageConversion(sConversionFitPath):

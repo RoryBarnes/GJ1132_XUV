@@ -16,8 +16,8 @@ S_DIRECTORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SA_SCENARIOS = ["noMeasurement", "xrayMeasurement", "panchromaticSed",
                 "relationFloor"]
-S_POPULATION_SOURCE = "stellar population (intrinsic scatter)"
-S_CONVERSION_SOURCE = "band conversion (intrinsic scatter)"
+S_MEASUREMENT_SOURCE = "L_X/L_bol measurement error"
+S_CONVERSION_SOURCE = "band conversion (scatter and coefficients)"
 
 
 def fdictLoadBudget():
@@ -82,11 +82,26 @@ def test_stacked_variance_reconstructs_each_total():
             f"{sKey}: stacked variance segments do not reconstruct the total")
 
 
+def test_informed_draws_reproduce_the_measurement():
+    """X-ray-informed draws must put GJ 1132 at its measured activity.
+
+    z is conditioned on each refit row separately; recombining it with other
+    rows would spread the implied present-day log(L_X/L_bol) far beyond the
+    measurement error. Shrinkage toward the mean line moves the centre by a
+    fraction of the error, never more.
+    """
+    dictCheck = fdictLoadBudget()["dictMeasurementReproduction"]
+    dMeasuredMean, dMeasuredStd = dictCheck["daMeasuredLogLxLbolMeanStd"]
+    dImpliedMean, dImpliedStd = dictCheck["daImpliedLogLxLbolMeanStd"]
+    assert abs(dImpliedMean - dMeasuredMean) < 0.5 * dMeasuredStd
+    assert dImpliedStd < 1.25 * dMeasuredStd
+
+
 def test_measurement_moves_the_bottleneck_to_the_conversion():
     """With the X-ray in hand, band conversion must dominate the remainder."""
     dictVariance = (fdictLoadBudget()["dictScenarios"]["xrayMeasurement"]
                     ["dictVarianceBySource"])
-    assert dictVariance[S_CONVERSION_SOURCE] > dictVariance[S_POPULATION_SOURCE]
+    assert dictVariance[S_CONVERSION_SOURCE] > dictVariance[S_MEASUREMENT_SOURCE]
 
 
 def test_preposterior_satisfies_the_tower_property():
@@ -98,7 +113,8 @@ def test_preposterior_satisfies_the_tower_property():
     """
     dictBudget = fdictLoadBudget()
     dictPre = dictBudget["dictPreposterior"]
-    dNow = dictBudget["dictScenarios"][dictPre["sCurrentState"]]["sigma_log10"]
+    dNow = dictBudget["dictScenarios"][
+        dictPre["sCurrentState"]]["sigma_log10"]
     dFuture = dictBudget["dictScenarios"][
         dictPre["sFutureState"]]["sigma_log10"]
     dReconstructed = np.sqrt(dictPre["dSigmaCenterDex"] ** 2 + dFuture ** 2)
@@ -109,13 +125,17 @@ def test_projected_medians_are_an_artifact_not_a_prediction():
     """Guard the figure's honesty: the projected centres are NOT predictions.
 
     Freezing sources at their means preserves today's central estimate, so the
-    projected states share a median by construction. That is only defensible
-    while the preposterior records that a real measurement could land elsewhere.
+    analytic projected states share a median by construction. (States read
+    from the forward model carry the history-shape term, which can move the
+    median, so they are excluded.) That is only defensible while the
+    preposterior records that a real measurement could land elsewhere.
     """
     dictBudget = fdictLoadBudget()
-    daMedians = np.array([dictBudget["dictScenarios"][sKey]["median"]
-                          for sKey in ("xrayMeasurement", "panchromaticSed",
-                                       "relationFloor")])
+    daMedians = np.array([
+        dictScenario["median"]
+        for sKey, dictScenario in dictBudget["dictScenarios"].items()
+        if sKey == "xrayMeasurement" or (dictScenario["bProjected"] and not
+                                         dictScenario.get("bForwardModel"))])
     assert np.ptp(daMedians) / np.mean(daMedians) < 0.05
     assert dictBudget["dictPreposterior"]["dSigmaCenterDex"] > 0.1, (
         "projected medians coincide with today's, so the preposterior MUST "

@@ -9,8 +9,8 @@ import vplot
 
 D_CUMULATIVE_EARTH_FLUX = 9.759583e+15
 D_SHORELINE_FLUX = 51.43
-D_LOWER_BOUND = 20
-D_UPPER_BOUND = 4e3
+D_HISTOGRAM_LOWER_BOUND = 20
+D_HISTOGRAM_UPPER_BOUND = 1e4
 D_CONFIDENCE_INTERVAL = 95
 I_NUM_BINS = 50
 
@@ -29,17 +29,14 @@ def fdictLoadConvergedJson(sFilePath):
 
 
 def daExtractFluxValues(dictData, sKey="b,CumulativeXUVFlux,final"):
-    """Extract, normalize, and filter cumulative XUV flux values."""
+    """Extract and normalize every cumulative XUV flux a converged trial produced."""
     daRawFlux = dictData.get(sKey)
     if daRawFlux is None:
         raise ValueError(f"Key '{sKey}' not found in data.")
     daCumulativeXUVFlux = np.array(pd.Series(daRawFlux).dropna())
     daCumulativeXUVFlux = daCumulativeXUVFlux / D_CUMULATIVE_EARTH_FLUX
-    baMask = ((daCumulativeXUVFlux >= D_LOWER_BOUND)
-              & (daCumulativeXUVFlux <= D_UPPER_BOUND))
-    daCumulativeXUVFlux = daCumulativeXUVFlux[baMask]
     if len(daCumulativeXUVFlux) == 0:
-        raise ValueError("No flux values remain after filtering.")
+        raise ValueError(f"No finite '{sKey}' values in the converged data.")
     return daCumulativeXUVFlux
 
 
@@ -54,9 +51,13 @@ def ftComputeStatistics(daSamples):
 
 
 def ftComputeLogBins(daSamples):
-    """Return (daBinCenters, daFractions) for a log-spaced histogram."""
-    dLogLower = np.log10(D_LOWER_BOUND)
-    dLogUpper = np.log10(D_UPPER_BOUND)
+    """Return (daBinCenters, daFractions) for a log-spaced histogram.
+
+    Fractions are of ALL samples, so flux beyond the plotted range still
+    counts against the bins it does not fall in.
+    """
+    dLogLower = np.log10(D_HISTOGRAM_LOWER_BOUND)
+    dLogUpper = np.log10(D_HISTOGRAM_UPPER_BOUND)
     dBinWidth = (dLogUpper - dLogLower) / I_NUM_BINS
     daLogBinEdges = np.arange(dLogLower, dLogUpper + dBinWidth, dBinWidth)
     daBinEdges = 10**daLogBinEdges

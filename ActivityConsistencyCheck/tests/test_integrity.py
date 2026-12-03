@@ -2,10 +2,13 @@
 
 import json
 import os
+import sys
 
 import numpy as np
 
 S_DIRECTORY = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(S_DIRECTORY))
+from utils.activityOffset import fdaDrawConditionalOffset  # noqa: E402
 
 
 def fdictLoadSummary():
@@ -32,3 +35,26 @@ def test_summary_is_internally_consistent():
     assert dictSummary["z_offset"]["std"] < 1.0
     assert dictSummary["consistency_sigma"] >= 0.0
     assert dictSummary["sigma_int_at_rotation_age"] > 0.0
+
+
+def test_conditional_offset_reproduces_the_measurement():
+    """Row-paired z must place every row's star at the measured activity.
+
+    The mean lines span 0.6 dex, wider than the measurement error, so z drawn
+    independently of its row would spread the implied activity far beyond s.
+    Paired with its row, mu + z sigma has the Gaussian-update posterior
+    sd sigma s / sqrt(sigma^2 + s^2) around (nearly) the measurement.
+    """
+    np.random.seed(1)
+    dObservedMean, dObservedStd, dSigmaInt = -5.29, 0.15, 0.48
+    daMeanLine = np.random.uniform(-5.3, -4.7, 200000)
+    daSigma = np.full_like(daMeanLine, dSigmaInt)
+    daZ = fdaDrawConditionalOffset(daMeanLine, daSigma, dObservedMean,
+                                   dObservedStd ** 2)
+    daImplied = daMeanLine + daZ * daSigma
+    dShrinkage = dSigmaInt ** 2 / (dSigmaInt ** 2 + dObservedStd ** 2)
+    daExpectedCenter = daMeanLine + dShrinkage * (dObservedMean - daMeanLine)
+    assert np.allclose(np.mean(daImplied - daExpectedCenter), 0.0, atol=2e-3)
+    dExpectedStd = dSigmaInt * dObservedStd / np.hypot(dSigmaInt, dObservedStd)
+    assert abs(np.std(daImplied - daExpectedCenter) / dExpectedStd - 1) < 0.01
+    assert np.std(daImplied) < 1.1 * dObservedStd

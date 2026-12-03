@@ -21,10 +21,21 @@ computed by ablation -- freeze one source at its mean, remeasure the variance,
 and attribute the drop -- rather than a quadrature sum, because the conversion
 slope multiplies several terms and they are therefore not independent.
 
-The same machinery then propagates two states of knowledge that differ ONLY in
-z: the population prior (no host-star X-ray measurement) and the L_X-informed
-posterior. The age prior is identical in both, so the difference between the
-resulting flux distributions is the value of the measurement.
+This analytic machinery anchors the whole history to the present-day level,
+so it omits the uncertainty in the SHAPE of the activity history. It is
+therefore used for the Level-2 indices and, as a check, to reproduce the
+population sweep's spread -- not for the states of knowledge.
+
+The four states of knowledge all come from the forward model: no measurement
+(population z), the X-ray measurement (informed z), a projected panchromatic
+X-UV SED (informed z, band conversion held fixed) and the projected relation
+floor (present-day L_XUV known exactly), read from the Z-Offset Cumulative XUV
+Comparison's branches. The age prior is identical in all four. Each state's
+variance is split by nesting: the floor is all history shape; the SED adds the
+L_X/L_bol measurement error; the X-ray state adds the band conversion. With no
+measurement there is no measurement error: the star's activity is uncertain by
+the population's intrinsic scatter, so that state's increment and the
+inherited measurement-error slice together are the population scatter.
 
 Because the flux scales as 10^offset, the propagated distribution is lognormal:
 its MEDIAN tracks the central relation while its MEAN is inflated by
@@ -48,6 +59,10 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from utils.cumulativeXuv import (fdictLoadConvergedJson, daExtractFluxValues,
                                  D_SHORELINE_FLUX)
+from utils.activityOffset import (fdaEvaluateActivityMeanLine,  # noqa: E402
+                                  fdaEvaluateActivityScatter,
+                                  ftConditionalOffsetMoments,
+                                  ftLoadMeasuredActivity)
 
 I_SEED = 42
 I_NUM_SAMPLES = 200000
@@ -137,29 +152,14 @@ def fdictDecomposeForwardModel(sSweepDirectory):
     }
 
 
-def fdaSampleMeanLine(daRows, dTau):
-    """The refit hinge evaluated at dTau, in the native X-ray band."""
-    return (daRows[:, 6] * dTau + daRows[:, 7]
-            + daRows[:, 8] * np.clip(dTau - daRows[:, 9], 0.0, None))
+def fdictSampleSources(daChain, dictSummary, dictConversion,
+                       tMeasuredActivity):
+    """Draw every uncertainty source once, so any subset can be frozen.
 
-
-def fdaSampleScatterLaw(daRows, dTau, dictSummary):
-    """Each posterior row's native-band sigma_int evaluated at dTau."""
-    return np.exp(daRows[:, 10] + daRows[:, 11]
-                  * (dTau - dictSummary["dPivotTau"])
-                  / dictSummary["dScaleTau"])
-
-
-def fdaDrawZ(sMode, daInformed, iCount):
-    """Draw z from the population prior or the L_X-informed posterior."""
-    if sMode == "population":
-        return np.random.normal(0.0, 1.0, iCount)
-    return daInformed[np.random.randint(0, len(daInformed), iCount)]
-
-
-def fdictSampleSources(daChain, dictSummary, dictConversion, daInformed,
-                       sMode):
-    """Draw every uncertainty source once, so any subset can be frozen."""
+    daZ holds standard-normal deviates. With no measurement (tMeasuredActivity
+    None) they are z itself; with one, fdaResolveOffset conditions z on the
+    measured activity row by row from these same deviates.
+    """
     daRows = daChain[np.random.randint(0, len(daChain), I_NUM_SAMPLES)]
     daDraws = np.random.multivariate_normal(
         [dictConversion["slope"], dictConversion["intercept"]],
@@ -167,12 +167,14 @@ def fdictSampleSources(daChain, dictSummary, dictConversion, daInformed,
     dScatter = dictConversion["intrinsic_scatter_dex"][
         "fScatterPosteriorMedian"]
     return {
-        "daNative": fdaSampleMeanLine(daRows, D_TAU_GJ1132),
-        "daSigmaInt": fdaSampleScatterLaw(daRows, D_TAU_GJ1132, dictSummary),
-        "daZ": fdaDrawZ(sMode, daInformed, I_NUM_SAMPLES),
+        "daNative": fdaEvaluateActivityMeanLine(daRows, D_TAU_GJ1132),
+        "daSigmaInt": fdaEvaluateActivityScatter(daRows, D_TAU_GJ1132,
+                                                 dictSummary),
+        "daZ": np.random.normal(0.0, 1.0, I_NUM_SAMPLES),
         "daSlope": daDraws[:, 0],
         "daIntercept": daDraws[:, 1],
         "daConversionScatter": np.random.normal(0, dScatter, I_NUM_SAMPLES),
+        "tMeasuredActivity": tMeasuredActivity,
     }
 
 
@@ -181,9 +183,26 @@ def fdaComposeOffset(dictSources, saFrozen=()):
     dictUse = {sKey: (np.full_like(daValue, float(np.mean(daValue)))
                       if sKey in saFrozen else daValue)
                for sKey, daValue in dictSources.items()}
+    daZ = fdaResolveOffset(dictUse, "daZ" in saFrozen)
     return (dictUse["daSlope"]
-            * (dictUse["daNative"] + dictUse["daZ"] * dictUse["daSigmaInt"])
+            * (dictUse["daNative"] + daZ * dictUse["daSigmaInt"])
             + dictUse["daIntercept"] + dictUse["daConversionScatter"])
+
+
+def fdaResolveOffset(dictUse, bStarKnownExactly):
+    """Return z: the population deviates, or z conditioned on the measurement.
+
+    The conditioning uses the mean line and scatter actually in use, so a
+    frozen source is reconditioned rather than left inconsistent with the
+    measurement. Knowing the star exactly removes the measurement error.
+    """
+    if dictUse["tMeasuredActivity"] is None:
+        return dictUse["daZ"]
+    dObservedMean, dObservedVariance = dictUse["tMeasuredActivity"]
+    daMean, daStandardDeviation = ftConditionalOffsetMoments(
+        dictUse["daNative"], dictUse["daSigmaInt"], dObservedMean,
+        0.0 if bStarKnownExactly else dObservedVariance)
+    return daMean + daStandardDeviation * dictUse["daZ"]
 
 
 DICT_SOURCE_ABLATIONS = {
@@ -193,29 +212,83 @@ DICT_SOURCE_ABLATIONS = {
     "stellar population (intrinsic scatter)": ("daZ", "daSigmaInt"),
 }
 
-# States of knowledge. Each freezes a subset of sources at its mean, so every
-# scenario's spread is measured with the same estimator on the same draws and
-# the four are strictly comparable. The two projected scenarios assume the
-# measured offsets PERSIST over the star's history -- the flux is set by the
-# saturated phase, which ended ~5 Gyr ago and cannot be observed.
-SA_CONVERSION_SOURCES = ("daConversionScatter", "daSlope", "daIntercept")
+# States of knowledge, each read from a forward-model branch and nested in the
+# next-better-informed state. The two projected states assume the measured
+# offsets PERSIST over the star's history -- the flux is set by the saturated
+# phase, which ended ~5 Gyr ago and cannot be observed.
+S_POPULATION_SOURCE = "stellar population (intrinsic scatter)"
+S_MEASUREMENT_SOURCE = "L_X/L_bol measurement error"
+S_CONVERSION_SOURCE = "band conversion (scatter and coefficients)"
+S_HISTORY_SOURCE = "activity-history shape (forward model)"
 DICT_SCENARIOS = {
     "noMeasurement": {
-        "sLabel": "no measurement",
-        "sZMode": "population", "saFrozen": (), "bProjected": False},
+        "sLabel": "no measurement", "bProjected": False,
+        "sOwnSource": S_POPULATION_SOURCE, "sNestedState": "xrayMeasurement",
+        "sAbsorbedSource": S_MEASUREMENT_SOURCE},
     "xrayMeasurement": {
-        "sLabel": "X-ray measurement",
-        "sZMode": "informed", "saFrozen": (), "bProjected": False},
+        "sLabel": "X-ray measurement", "bProjected": False,
+        "sOwnSource": S_CONVERSION_SOURCE, "sNestedState": "panchromaticSed"},
     "panchromaticSed": {
-        "sLabel": "panchromatic X-UV SED",
-        "sZMode": "informed", "saFrozen": SA_CONVERSION_SOURCES,
-        "bProjected": True},
+        "sLabel": "panchromatic X-UV SED", "bProjected": True,
+        "sOwnSource": S_MEASUREMENT_SOURCE, "sNestedState": "relationFloor"},
     "relationFloor": {
-        "sLabel": "relation floor (star known exactly)",
-        "sZMode": "informed",
-        "saFrozen": SA_CONVERSION_SOURCES + ("daZ", "daSigmaInt"),
-        "bProjected": True},
+        "sLabel": "relation floor (present-day XUV known exactly)",
+        "bProjected": True,
+        "sOwnSource": S_HISTORY_SOURCE, "sNestedState": None},
 }
+DICT_ANALYTIC_CHECK = {"sLabel": "no measurement (analytic propagation)",
+                       "saFrozen": (), "bProjected": False}
+
+
+def fdictSummarizeForwardScenario(daFlux, dictScenario):
+    """Summarize a state of knowledge read directly from a forward-model sweep."""
+    dictSummary = fdictSummarizeFlux(daFlux, dictScenario["sLabel"])
+    dictSummary["bProjected"] = dictScenario["bProjected"]
+    dictSummary["bForwardModel"] = True
+    return dictSummary
+
+
+def fdictNestForwardVariance(dictScenarios, sKey):
+    """Split a state's variance into its nested state's and its own increment.
+
+    A state may absorb an inherited source into its own: with no measurement,
+    the measurement-error slice of the better-informed states is part of the
+    population scatter rather than a separate source.
+    """
+    dictScenario = DICT_SCENARIOS[sKey]
+    dTotal = dictScenarios[sKey]["sigma_log10"] ** 2
+    sNested = dictScenario["sNestedState"]
+    if sNested is None:
+        return {dictScenario["sOwnSource"]: dTotal}
+    dictInner = fdictNestForwardVariance(dictScenarios, sNested)
+    sOwn = dictScenario["sOwnSource"]
+    dictInner[sOwn] = max(dTotal - sum(dictInner.values()), 0.0)
+    sAbsorbed = dictScenario.get("sAbsorbedSource")
+    if sAbsorbed is not None:
+        dictInner[sOwn] += dictInner.pop(sAbsorbed, 0.0)
+    return dictInner
+
+
+def fdictEvaluateScenarios(dictForwardFlux):
+    """Summarize every forward-model state of knowledge and save its flux samples."""
+    dictScenarios = {}
+    for sKey, dictScenario in DICT_SCENARIOS.items():
+        daFlux = dictForwardFlux[sKey]
+        np.savetxt(f"fluxSamples_{sKey}.txt", daFlux)
+        dictScenarios[sKey] = fdictSummarizeForwardScenario(daFlux,
+                                                            dictScenario)
+    for sKey in dictScenarios:
+        dictScenarios[sKey]["dictVarianceBySource"] = (
+            fdictNestForwardVariance(dictScenarios, sKey))
+    return dictScenarios
+
+
+def fdaLoadFluxSamples(sPath):
+    """Return flux samples from a text file, exiting if they cannot be read."""
+    try:
+        return np.atleast_1d(np.loadtxt(sPath))
+    except (OSError, ValueError) as error:
+        sys.exit(f"Cannot read flux samples from {sPath}: {error}")
 
 
 def fdictDecomposeSources(dictSources):
@@ -292,8 +365,25 @@ def ftParseArguments():
     parser.add_argument("--joint-chain", required=True)
     parser.add_argument("--fit-summary", required=True)
     parser.add_argument("--conversion-fit", required=True)
-    parser.add_argument("--z-offsets", required=True,
-                        help="L_X-informed z posterior samples (.txt).")
+    parser.add_argument("--activity-consistency", required=True,
+                        help="Activity Consistency Check summary holding the "
+                             "measured log(L_X/L_bol) (.json).")
+    parser.add_argument("--population-flux", required=True,
+                        help="Cumulative-flux samples with the population "
+                             "offset (no measurement), from the Z-Offset "
+                             "Cumulative XUV Comparison (.txt).")
+    parser.add_argument("--informed-flux", required=True,
+                        help="Cumulative-flux samples with the X-ray-informed "
+                             "offset, from the Z-Offset Cumulative XUV "
+                             "Comparison (.txt).")
+    parser.add_argument("--panchromatic-flux", required=True,
+                        help="Cumulative-flux samples with the X-ray-informed "
+                             "offset and the band conversion held fixed, from "
+                             "the Z-Offset Cumulative XUV Comparison (.txt).")
+    parser.add_argument("--floor-flux", required=True,
+                        help="Cumulative-flux samples with present-day XUV "
+                             "known exactly, from the Z-Offset Cumulative XUV "
+                             "Comparison (.txt).")
     parser.add_argument("--converged-flux", required=True,
                         help="Population-z vconverge output; its directory "
                              "also holds the per-trial design matrix.")
@@ -310,24 +400,23 @@ def main():
     with open(args.conversion_fit) as fileHandle:
         dictConversion = json.load(
             fileHandle)["adopted_fit"]
-    daInformed = np.loadtxt(args.z_offsets)
+    tMeasuredActivity = ftLoadMeasuredActivity(args.activity_consistency)
     daSweepFlux = daExtractFluxValues(fdictLoadConvergedJson(
         args.converged_flux))
 
     dictSourcesByMode = {
         sMode: fdictSampleSources(daChain, dictSummary, dictConversion,
-                                  daInformed, sMode)
-        for sMode in ("population", "informed")}
+                                  tMeasured)
+        for sMode, tMeasured in (("population", None),
+                                 ("informed", tMeasuredActivity))}
     dSweepMedian = float(np.median(daSweepFlux))
     daReferenceOffset = fdaComposeOffset(dictSourcesByMode["population"])
 
-    dictScenarios = {}
-    for sKey, dictScenario in DICT_SCENARIOS.items():
-        daFlux, dictScenarioSummary = fdictEvaluateScenario(
-            dictSourcesByMode[dictScenario["sZMode"]], dictScenario,
-            daReferenceOffset, dSweepMedian)
-        np.savetxt(f"fluxSamples_{sKey}.txt", daFlux)
-        dictScenarios[sKey] = dictScenarioSummary
+    dictScenarios = fdictEvaluateScenarios(
+        {"noMeasurement": fdaLoadFluxSamples(args.population_flux),
+         "xrayMeasurement": fdaLoadFluxSamples(args.informed_flux),
+         "panchromaticSed": fdaLoadFluxSamples(args.panchromatic_flux),
+         "relationFloor": fdaLoadFluxSamples(args.floor_flux)})
     np.savetxt("fluxSamplesForwardModelSweep.txt", daSweepFlux)
 
     dictBudget = {
@@ -336,10 +425,15 @@ def main():
         "dictLevel2SourceIndices": fdictDecomposeSources(
             dictSourcesByMode["population"]),
         "dictScenarios": dictScenarios,
+        "dictAnalyticNoMeasurement": fdictEvaluateScenario(
+            dictSourcesByMode["population"], DICT_ANALYTIC_CHECK,
+            daReferenceOffset, dSweepMedian)[1],
         "dictForwardModelSweep": fdictSummarizeFlux(
             daSweepFlux, "vconverge sweep (population z)"),
     }
     dictBudget["dictValidation"] = fdictValidate(dictBudget)
+    dictBudget["dictMeasurementReproduction"] = (
+        fdictCheckMeasurementReproduction(dictSourcesByMode["informed"]))
     dictBudget["dictGains"] = fdictComputeGains(dictScenarios)
     dictBudget["dictPreposterior"] = fdictPreposterior(
         dictScenarios, "xrayMeasurement", "panchromaticSed")
@@ -351,12 +445,13 @@ def main():
 def fdictPreposterior(dictScenarios, sCurrent, sFuture, iCenters=4000):
     """Distribution of where a FUTURE measurement would centre the posterior.
 
-    The projected scenarios freeze the removed sources at their MEANS, so they
-    preserve today's central estimate by construction: they state how NARROW a
+    The projected scenarios hold the removed sources at their adopted values,
+    so they stay centred near today's estimate: they state how NARROW a
     future posterior would be, not WHERE it would sit. A real measurement
     returns a random value, so the future posterior's centre is itself random.
     For a Gaussian update, Var[future centre] = Var[now] - E[Var[future]], so
-    the centre's spread follows from the two spreads already computed. The
+    the centre's spread follows from the two spreads already computed. Both
+    are taken from the forward model, so both carry the history-shape term. The
     mixture of all possible future posteriors must reproduce today's posterior
     (the tower property), which the step's tests check.
     """
@@ -381,6 +476,17 @@ def fdictPreposterior(dictScenarios, sCurrent, sFuture, iCenters=4000):
     }
 
 
+def fdictCheckMeasurementReproduction(dictSources):
+    """Compare the informed draws' present-day activity with the measurement."""
+    daImplied = (dictSources["daNative"] + fdaResolveOffset(dictSources, False)
+                 * dictSources["daSigmaInt"])
+    dObservedMean, dObservedVariance = dictSources["tMeasuredActivity"]
+    return {"daMeasuredLogLxLbolMeanStd": [dObservedMean,
+                                           float(np.sqrt(dObservedVariance))],
+            "daImpliedLogLxLbolMeanStd": [float(np.mean(daImplied)),
+                                          float(np.std(daImplied))]}
+
+
 def fdictComputeGains(dictScenarios):
     """Express each state of knowledge as a factor gained over no measurement."""
     dBaseline = dictScenarios["noMeasurement"]["sigma_log10"]
@@ -392,7 +498,7 @@ def fdictComputeGains(dictScenarios):
 
 def fdictValidate(dictBudget):
     """Check the analytic propagation against the forward-model sweep."""
-    dAnalytic = dictBudget["dictScenarios"]["noMeasurement"]["sigma_log10"]
+    dAnalytic = dictBudget["dictAnalyticNoMeasurement"]["sigma_log10"]
     dSweep = dictBudget["dictForwardModelSweep"]["sigma_log10"]
     return {
         "sigma_log10_analytic": dAnalytic,
@@ -436,8 +542,8 @@ def fnPrintSummary(dictBudget):
     dictPre = dictBudget["dictPreposterior"]
     print("\nPREPOSTERIOR - where a future panchromatic SED would centre the "
           "answer:")
-    print(f"  the projected medians above are NOT predictions: they inherit "
-          f"today's centre by construction.")
+    print(f"  the projected medians above are NOT predictions: they stay "
+          f"near today's centre because the removed sources are held fixed.")
     print(f"  a real measurement would centre the posterior anywhere with "
           f"sigma {dictPre['dSigmaCenterDex']:.3f} dex")
     print(f"  P(the 95% interval still straddles the shoreline) = "

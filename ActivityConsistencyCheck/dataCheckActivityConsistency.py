@@ -17,8 +17,15 @@ scatter-offset prior under the persistent-offset hypothesis).
 
 import argparse
 import json
+import os
+import sys
 
 import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from utils.activityOffset import (fdaDrawConditionalOffset,  # noqa: E402
+                                  fdaEvaluateActivityMeanLine,
+                                  fdaEvaluateActivityScatter)
 
 I_SEED = 42
 D_SOLAR_LUMINOSITY = 3.846e33
@@ -53,23 +60,14 @@ def ftSampleObservedActivity(iCount):
 def ftPredictActivity(daTau, daChain, dictSummary):
     """Return per-draw mean-line prediction and intrinsic scatter at daTau."""
     daRows = daChain[np.random.randint(0, len(daChain), len(daTau))]
-    daMean = (daRows[:, 6] * daTau + daRows[:, 7]
-              + daRows[:, 8] * np.clip(daTau - daRows[:, 9], 0.0, None))
-    daSigma = np.exp(daRows[:, 10] + daRows[:, 11]
-                     * (daTau - dictSummary["dPivotTau"])
-                     / dictSummary["dScaleTau"])
-    return daMean, daSigma
+    return (fdaEvaluateActivityMeanLine(daRows, daTau),
+            fdaEvaluateActivityScatter(daRows, daTau, dictSummary))
 
 
 def fdaUpdateOffset(daMean, daSigma, daObserved):
-    """Hierarchical random-effects update of GJ 1132's offset z."""
-    dObservedMean = float(np.mean(daObserved))
-    dObservedVariance = float(np.var(daObserved))
-    daShrinkage = daSigma / (daSigma ** 2 + dObservedVariance)
-    daZ = (dObservedMean - daMean) * daShrinkage
-    daZ += np.random.normal(0, 1, len(daMean)) * np.sqrt(
-        dObservedVariance / (daSigma ** 2 + dObservedVariance))
-    return daZ
+    """Hierarchical random-effects update of GJ 1132's offset z, row by row."""
+    return fdaDrawConditionalOffset(daMean, daSigma, float(np.mean(daObserved)),
+                                    float(np.var(daObserved)))
 
 
 def fdictSummarize(daObserved, daMean, daSigma, daZ, dictConversion):

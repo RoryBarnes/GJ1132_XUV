@@ -2,11 +2,12 @@
 """
 Plot cumulative XUV flux under the population vs informed scatter-offset priors.
 
-One panel: the four flux distributions (quiescent and flare-inclusive, each
-under z ~ population prior and z ~ informed posterior) on a common log axis
-with the cosmic shoreline marked. The population/informed separation is the
-value of a single host-star X-ray measurement; the quiescent/flare separation
-is the flare contribution.
+One panel: the six flux distributions (quiescent and flare-inclusive, each
+under z ~ population prior, z ~ informed posterior, and present-day XUV known
+exactly) on a common log axis with the cosmic shoreline marked. The
+population/informed separation is the value of a single host-star X-ray
+measurement; the exact branch is the floor set by the activity history's
+shape; the quiescent/flare separation is the flare contribution.
 
 Usage: python plotCompareZOffsetFlux.py <outputPath>
 """
@@ -33,6 +34,10 @@ LIST_SERIES = [
      "C1", "-"),
     ("cumulativeXuvFluxSamplesFlaresZInformed.txt", "with flares, informed z",
      "C1", "--"),
+    ("cumulativeXuvFluxSamplesZExact.txt",
+     "quiescent, present-day XUV exact", "C0", "-."),
+    ("cumulativeXuvFluxSamplesFlaresZExact.txt",
+     "with flares, present-day XUV exact", "C1", "-."),
 ]
 
 
@@ -46,7 +51,7 @@ def fnPlotOneSeries(sFilename, sLabel, sColor, sLinestyle, daBins):
 
 
 def main():
-    """Render the four-way flux comparison figure."""
+    """Render the flux comparison figure."""
     sOutputPath = sys.argv[1]
     daAll = np.concatenate([np.loadtxt(os.path.join(S_DIRECTORY, t[0]))
                             for t in LIST_SERIES])

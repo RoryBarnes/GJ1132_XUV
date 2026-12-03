@@ -28,7 +28,7 @@ I_SHORELINE_FONT_SIZE = 20
 I_LABEL_OFFSET_POINTS = 5
 
 TA_ESCAPE_VELOCITY_LIMITS = (2, 20)
-TA_FLUX_LIMITS = (0.1, 1e3)
+TA_FLUX_LIMITS = (0.1, 1e4)
 LIST_ESCAPE_VELOCITY_TICKS = [2, 5, 10, 20]
 
 TA_SHORELINE_ENDPOINTS = ((0.2, 60), (1e-6, 1e4))
@@ -128,7 +128,7 @@ def fnLabelShoreline(ax):
     dX = D_SHORELINE_LABEL_ESCAPE_VELOCITY
     dY = fdShorelineFluxAtEscapeVelocity(dX)
     dAngle = fdShorelineScreenAngle(ax, dX, dY)
-    daOffset = 2 * I_ANNOTATION_FONT_SIZE * np.array(
+    daOffset = I_ANNOTATION_FONT_SIZE * np.array(
         [-np.sin(np.radians(dAngle)), np.cos(np.radians(dAngle))])
     plt.annotate('Cosmic Shoreline', (dX, dY), textcoords='offset points',
                  xytext=tuple(daOffset), rotation=dAngle,

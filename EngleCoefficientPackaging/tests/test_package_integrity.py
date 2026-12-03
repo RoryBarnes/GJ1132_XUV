@@ -31,7 +31,8 @@ def test_package_contains_all_variants_and_conversion():
 @pytest.mark.parametrize("sTag", SA_TAGS)
 def test_variant_posterior_block_is_valid(sTag):
     """Each variant carries a 12-vector mean, a valid 12x12 covariance,
-    a converged chain, and the correct canonical flag."""
+    dynesty diagnostics with a finite evidence, and the correct canonical
+    flag."""
     dictVariant = fdictLoadPackage()[sTag]
     assert dictVariant["bCanonical"] == sTag.endswith("_withsd")
     assert len(dictVariant["daPosteriorMean"]) == 12
@@ -39,4 +40,7 @@ def test_variant_posterior_block_is_valid(sTag):
     assert daCovariance.shape == (12, 12)
     assert np.allclose(daCovariance, daCovariance.T)
     assert np.all(np.linalg.eigvalsh(daCovariance) > 0)
-    assert dictVariant["dictConvergence"]["bConverged"]
+    dictNested = dictVariant["dictNestedSampling"]
+    assert dictNested["sSampler"].startswith("dynesty")
+    assert np.isfinite(dictNested["dLogEvidence"])
+    assert dictNested["dLogEvidenceError"] > 0
