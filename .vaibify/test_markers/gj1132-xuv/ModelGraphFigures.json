@@ -1,17 +1,47 @@
 {
   "sDirectory": "ModelGraphFigures",
-  "sLabel": "A16",
-  "iExitStatus": 0,
-  "fTimestamp": 1783967793.75732,
-  "sRunAtUtc": "2026-07-13T18:36:33Z",
-  "iCollected": 4,
-  "dictCategories": {
-    "integrity": {
-      "iPassed": 4,
-      "iFailed": 0
+  "sLabel": "A20",
+  "dictRuns": {
+    "3ffd3d3a6aca40e7b15efb2d4ed80830": {
+      "fTimestamp": 1794311931.1368632,
+      "sRunAtUtc": "2026-11-10T11:58:51Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "ModelGraphFigures/probabilisticGraphicalModelStructure.json": "b2cb3a321d78c804a842f292f13df5158b6e4e10",
+        "Plot/ProbabilisticGraphicalModel.pdf": "4e09116db059df1e2d1b36417cda2eb0bafffbac"
+      },
+      "dictInputHashes": {}
     }
   },
-  "dictOutputHashes": {
-    "modelGraphFigures/probabilisticGraphicalModelStructure.json": "b2cb3a321d78c804a842f292f13df5158b6e4e10"
-  }
+  "dictTestFiles": {
+    "test_integrity.py": {
+      "listNodeIds": [
+        "tests/test_integrity.py::test_pgm_pdf_valid",
+        "tests/test_integrity.py::test_pgm_structure_consistent",
+        "tests/test_integrity.py::test_pgm_has_every_category",
+        "tests/test_integrity.py::test_pgm_categorization_table_present"
+      ],
+      "dictOutcomes": {
+        "tests/test_integrity.py::test_pgm_pdf_valid": {
+          "sOutcome": "passed",
+          "sRunId": "3ffd3d3a6aca40e7b15efb2d4ed80830"
+        },
+        "tests/test_integrity.py::test_pgm_structure_consistent": {
+          "sOutcome": "passed",
+          "sRunId": "3ffd3d3a6aca40e7b15efb2d4ed80830"
+        },
+        "tests/test_integrity.py::test_pgm_has_every_category": {
+          "sOutcome": "passed",
+          "sRunId": "3ffd3d3a6aca40e7b15efb2d4ed80830"
+        },
+        "tests/test_integrity.py::test_pgm_categorization_table_present": {
+          "sOutcome": "passed",
+          "sRunId": "3ffd3d3a6aca40e7b15efb2d4ed80830"
+        }
+      },
+      "dictCollectionError": null
+    }
+  },
+  "dictLegacyCategories": {},
+  "dictUnattributedFailure": null
 }

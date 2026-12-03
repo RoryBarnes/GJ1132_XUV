@@ -1,19 +1,37 @@
 {
   "sDirectory": "JointSamplePreparation",
   "sLabel": "A07",
-  "iExitStatus": 0,
-  "fTimestamp": 1789600300.271355,
-  "sRunAtUtc": "2026-09-16T23:11:40Z",
-  "iCollected": 2,
-  "dictCategories": {
-    "other": {
-      "iPassed": 2,
-      "iFailed": 0
+  "dictRuns": {
+    "636b708cc30142139615dd4289be91bb": {
+      "fTimestamp": 1794094553.1573522,
+      "sRunAtUtc": "2026-11-07T23:35:53Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "JointSamplePreparation/jointSampleMidLate.json": "c6a02e58460200fb17dc0c9437631c073be47bfa",
+        "JointSamplePreparation/jointSampleEarly.json": "0bd40bb83f34fd11fff70e75c6eb1ceefca8db4f"
+      },
+      "dictInputHashes": {}
     }
   },
-  "dictOutputHashes": {
-    "JointSamplePreparation/jointSampleMidLate.json": "c6a02e58460200fb17dc0c9437631c073be47bfa",
-    "JointSamplePreparation/jointSampleEarly.json": "0bd40bb83f34fd11fff70e75c6eb1ceefca8db4f"
+  "dictTestFiles": {
+    "test_sample_integrity.py": {
+      "listNodeIds": [
+        "tests/test_sample_integrity.py::test_joint_samples_composition",
+        "tests/test_sample_integrity.py::test_fit_filter_reproduces_paper_composition"
+      ],
+      "dictOutcomes": {
+        "tests/test_sample_integrity.py::test_joint_samples_composition": {
+          "sOutcome": "passed",
+          "sRunId": "636b708cc30142139615dd4289be91bb"
+        },
+        "tests/test_sample_integrity.py::test_fit_filter_reproduces_paper_composition": {
+          "sOutcome": "passed",
+          "sRunId": "636b708cc30142139615dd4289be91bb"
+        }
+      },
+      "dictCollectionError": null
+    }
   },
-  "dictInputHashes": {}
+  "dictLegacyCategories": {},
+  "dictUnattributedFailure": null
 }

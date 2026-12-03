@@ -1,18 +1,129 @@
 {
   "sDirectory": "XUVEvolution",
-  "sLabel": "A11",
-  "iExitStatus": 1,
-  "fTimestamp": 1784012187.02968,
-  "sRunAtUtc": "2026-07-14T06:56:27Z",
-  "iCollected": 10,
-  "dictCategories": {
-    "quantitative": {
-      "iPassed": 0,
-      "iFailed": 10
+  "sLabel": "A15",
+  "dictRuns": {
+    "65ba4d75431a45d1a1e780afa5391390": {
+      "fTimestamp": 1796328987.789119,
+      "sRunAtUtc": "2026-12-03T20:16:27Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "XUVEvolution/EngleBarnes/output/Converged_Param_Dictionary.json": "7917b68bc8171ee37505b426afd0a2105b28dd38",
+        "XUVEvolution/RibasBarnes/output/Converged_Param_Dictionary.json": "fddf18cf8933c576216a5374e01077cb22b8bc7b",
+        "Plot/XUVEvol.pdf": "a8b3239bcac73ef741a40359b03917d0b9858631"
+      },
+      "dictInputHashes": {}
+    },
+    "13f6a079ddef46e1904481a80acad0a4": {
+      "fTimestamp": 1796328988.0706556,
+      "sRunAtUtc": "2026-12-03T20:16:28Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "XUVEvolution/EngleBarnes/output/Converged_Param_Dictionary.json": "7917b68bc8171ee37505b426afd0a2105b28dd38",
+        "XUVEvolution/RibasBarnes/output/Converged_Param_Dictionary.json": "fddf18cf8933c576216a5374e01077cb22b8bc7b",
+        "Plot/XUVEvol.pdf": "a8b3239bcac73ef741a40359b03917d0b9858631"
+      },
+      "dictInputHashes": {}
+    },
+    "c6af0cb7a9254358bf6b55dca09fbc35": {
+      "fTimestamp": 1796328988.3973067,
+      "sRunAtUtc": "2026-12-03T20:16:28Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "XUVEvolution/EngleBarnes/output/Converged_Param_Dictionary.json": "7917b68bc8171ee37505b426afd0a2105b28dd38",
+        "XUVEvolution/RibasBarnes/output/Converged_Param_Dictionary.json": "fddf18cf8933c576216a5374e01077cb22b8bc7b",
+        "Plot/XUVEvol.pdf": "a8b3239bcac73ef741a40359b03917d0b9858631"
+      },
+      "dictInputHashes": {}
     }
   },
-  "dictOutputHashes": {
-    "XuvEvolution/EngleBarnes/output/Converged_Param_Dictionary.json": "65033070bf527d39ce932a995953cc4fb9bb4cc5",
-    "XuvEvolution/RibasBarnes/output/Converged_Param_Dictionary.json": "d3da2ea56e98505aca9de64de8a4d92df8382920"
-  }
+  "dictTestFiles": {
+    "test_integrity.py": {
+      "listNodeIds": [
+        "tests/test_integrity.py::test_integrity_check[EngleBarnes/output/Converged_Param_Dictionary.json]",
+        "tests/test_integrity.py::test_integrity_check[RibasBarnes/output/Converged_Param_Dictionary.json]"
+      ],
+      "dictOutcomes": {
+        "tests/test_integrity.py::test_integrity_check[EngleBarnes/output/Converged_Param_Dictionary.json]": {
+          "sOutcome": "passed",
+          "sRunId": "65ba4d75431a45d1a1e780afa5391390"
+        },
+        "tests/test_integrity.py::test_integrity_check[RibasBarnes/output/Converged_Param_Dictionary.json]": {
+          "sOutcome": "passed",
+          "sRunId": "65ba4d75431a45d1a1e780afa5391390"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_qualitative.py": {
+      "listNodeIds": [
+        "tests/test_qualitative.py::test_no_qualitative_outputs"
+      ],
+      "dictOutcomes": {
+        "tests/test_qualitative.py::test_no_qualitative_outputs": {
+          "sOutcome": "passed",
+          "sRunId": "13f6a079ddef46e1904481a80acad0a4"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_quantitative.py": {
+      "listNodeIds": [
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_First0]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Last0]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Mean0]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Min0]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Max0]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_First1]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Last1]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Mean1]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Min1]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Max1]"
+      ],
+      "dictOutcomes": {
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_First0]": {
+          "sOutcome": "passed",
+          "sRunId": "c6af0cb7a9254358bf6b55dca09fbc35"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Last0]": {
+          "sOutcome": "passed",
+          "sRunId": "c6af0cb7a9254358bf6b55dca09fbc35"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Mean0]": {
+          "sOutcome": "passed",
+          "sRunId": "c6af0cb7a9254358bf6b55dca09fbc35"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Min0]": {
+          "sOutcome": "passed",
+          "sRunId": "c6af0cb7a9254358bf6b55dca09fbc35"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Max0]": {
+          "sOutcome": "passed",
+          "sRunId": "c6af0cb7a9254358bf6b55dca09fbc35"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_First1]": {
+          "sOutcome": "passed",
+          "sRunId": "c6af0cb7a9254358bf6b55dca09fbc35"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Last1]": {
+          "sOutcome": "passed",
+          "sRunId": "c6af0cb7a9254358bf6b55dca09fbc35"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Mean1]": {
+          "sOutcome": "passed",
+          "sRunId": "c6af0cb7a9254358bf6b55dca09fbc35"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Min1]": {
+          "sOutcome": "passed",
+          "sRunId": "c6af0cb7a9254358bf6b55dca09fbc35"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fb,CumulativeXUVFlux,final_Max1]": {
+          "sOutcome": "passed",
+          "sRunId": "c6af0cb7a9254358bf6b55dca09fbc35"
+        }
+      },
+      "dictCollectionError": null
+    }
+  },
+  "dictLegacyCategories": {},
+  "dictUnattributedFailure": null
 }

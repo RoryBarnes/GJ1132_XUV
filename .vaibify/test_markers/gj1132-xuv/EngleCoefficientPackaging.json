@@ -1,18 +1,51 @@
 {
   "sDirectory": "EngleCoefficientPackaging",
   "sLabel": "A10",
-  "iExitStatus": 0,
-  "fTimestamp": 1789600301.5788608,
-  "sRunAtUtc": "2026-09-16T23:11:41Z",
-  "iCollected": 5,
-  "dictCategories": {
-    "other": {
-      "iPassed": 5,
-      "iFailed": 0
+  "dictRuns": {
+    "f279ad753ec24abfa38b473868b47e0e": {
+      "fTimestamp": 1794304791.9262288,
+      "sRunAtUtc": "2026-11-10T09:59:51Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "EngleCoefficientPackaging/engleCoefficientPosteriors.json": "297f95075ead3405b340ee42e58c97f8b7f179f8"
+      },
+      "dictInputHashes": {}
     }
   },
-  "dictOutputHashes": {
-    "EngleCoefficientPackaging/engleCoefficientPosteriors.json": "02e46027a7377d0f5abe7977f524097c7683aa8d"
+  "dictTestFiles": {
+    "test_package_integrity.py": {
+      "listNodeIds": [
+        "tests/test_package_integrity.py::test_package_contains_all_variants_and_conversion",
+        "tests/test_package_integrity.py::test_variant_posterior_block_is_valid[midlate_withsd]",
+        "tests/test_package_integrity.py::test_variant_posterior_block_is_valid[midlate_nosd]",
+        "tests/test_package_integrity.py::test_variant_posterior_block_is_valid[early_withsd]",
+        "tests/test_package_integrity.py::test_variant_posterior_block_is_valid[early_nosd]"
+      ],
+      "dictOutcomes": {
+        "tests/test_package_integrity.py::test_package_contains_all_variants_and_conversion": {
+          "sOutcome": "passed",
+          "sRunId": "f279ad753ec24abfa38b473868b47e0e"
+        },
+        "tests/test_package_integrity.py::test_variant_posterior_block_is_valid[midlate_withsd]": {
+          "sOutcome": "passed",
+          "sRunId": "f279ad753ec24abfa38b473868b47e0e"
+        },
+        "tests/test_package_integrity.py::test_variant_posterior_block_is_valid[midlate_nosd]": {
+          "sOutcome": "passed",
+          "sRunId": "f279ad753ec24abfa38b473868b47e0e"
+        },
+        "tests/test_package_integrity.py::test_variant_posterior_block_is_valid[early_withsd]": {
+          "sOutcome": "passed",
+          "sRunId": "f279ad753ec24abfa38b473868b47e0e"
+        },
+        "tests/test_package_integrity.py::test_variant_posterior_block_is_valid[early_nosd]": {
+          "sOutcome": "passed",
+          "sRunId": "f279ad753ec24abfa38b473868b47e0e"
+        }
+      },
+      "dictCollectionError": null
+    }
   },
-  "dictInputHashes": {}
+  "dictLegacyCategories": {},
+  "dictUnattributedFailure": null
 }

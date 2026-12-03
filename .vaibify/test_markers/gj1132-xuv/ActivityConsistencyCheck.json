@@ -1,18 +1,43 @@
 {
   "sDirectory": "ActivityConsistencyCheck",
-  "sLabel": "A08",
-  "iExitStatus": 0,
-  "fTimestamp": 1783989564.6371047,
-  "sRunAtUtc": "2026-07-14T00:39:24Z",
-  "iCollected": 2,
-  "dictCategories": {
-    "integrity": {
-      "iPassed": 2,
-      "iFailed": 0
+  "sLabel": "A12",
+  "dictRuns": {
+    "0974141235874671a09340e57b5d49a9": {
+      "fTimestamp": 1794339646.9616878,
+      "sRunAtUtc": "2026-11-10T19:40:46Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "ActivityConsistencyCheck/activityConsistency.json": "53bd5652077692dcac856982bdc4d8b1e0c5942c",
+        "ActivityConsistencyCheck/zOffsetSamples.txt": "e37ee7c8579751f785f056bc3f73dbf3d730579b",
+        "Plot/ActivityConsistency.pdf": "fd2d586614fce3217f295520b51640a0014d4d2d"
+      },
+      "dictInputHashes": {}
     }
   },
-  "dictOutputHashes": {
-    "LxuvInformedAge/activityConsistency.json": "c4884eb86a067905c1f2273c3e946808b648b9cc",
-    "LxuvInformedAge/zOffsetSamples.txt": "9239f2c82d4f9057a2314fb4ba58d5de4da88416"
-  }
+  "dictTestFiles": {
+    "test_integrity.py": {
+      "listNodeIds": [
+        "tests/test_integrity.py::test_z_offset_samples_finite_and_plausible",
+        "tests/test_integrity.py::test_summary_is_internally_consistent",
+        "tests/test_integrity.py::test_conditional_offset_reproduces_the_measurement"
+      ],
+      "dictOutcomes": {
+        "tests/test_integrity.py::test_z_offset_samples_finite_and_plausible": {
+          "sOutcome": "passed",
+          "sRunId": "0974141235874671a09340e57b5d49a9"
+        },
+        "tests/test_integrity.py::test_summary_is_internally_consistent": {
+          "sOutcome": "passed",
+          "sRunId": "0974141235874671a09340e57b5d49a9"
+        },
+        "tests/test_integrity.py::test_conditional_offset_reproduces_the_measurement": {
+          "sOutcome": "passed",
+          "sRunId": "0974141235874671a09340e57b5d49a9"
+        }
+      },
+      "dictCollectionError": null
+    }
+  },
+  "dictLegacyCategories": {},
+  "dictUnattributedFailure": null
 }
