@@ -19,23 +19,23 @@ import subprocess
 import sys
 from pathlib import Path
 
-S_CONVERGED_FILE = "output/Converged_Param_Dictionary.json"
+S_VCONVERGE_OUTPUT = "output/Converged_Param_Dictionary.json"
 S_BACKUP_FILE = ".Converged_Param_Dictionary.json.bak"
 S_VAIB_PREFIX = "[vaib]"
 
 
-def fnBackupConvergedOutput(sModelDirectory):
+def fnBackupConvergedOutput(sModelDirectory, sFinalName):
     """Backup existing converged output if it exists."""
-    sSource = os.path.join(sModelDirectory, S_CONVERGED_FILE)
+    sSource = os.path.join(sModelDirectory, sFinalName)
     sBackup = os.path.join(sModelDirectory, S_BACKUP_FILE)
     if os.path.exists(sSource):
         shutil.copy2(sSource, sBackup)
 
 
-def fnRestoreConvergedOutput(sModelDirectory):
+def fnRestoreConvergedOutput(sModelDirectory, sFinalName):
     """Restore converged output from backup if available."""
     sBackup = os.path.join(sModelDirectory, S_BACKUP_FILE)
-    sTarget = os.path.join(sModelDirectory, S_CONVERGED_FILE)
+    sTarget = os.path.join(sModelDirectory, sFinalName)
     if os.path.exists(sBackup):
         shutil.copy2(sBackup, sTarget)
 
@@ -57,6 +57,21 @@ def fbRunVconverge(sModelDirectory):
     return result.returncode == 0
 
 
+def fnRequireVconvergeOutput(sModelDirectory):
+    """Verify vconverge produced its standard output file.
+
+    The standard name (Converged_Param_Dictionary.json) is kept in
+    place — output filenames are public API and the quantitative
+    benchmarks bind to them; downstream steps reference the colliding
+    basenames via qualified vaibify tokens.
+    """
+    sSource = os.path.join(sModelDirectory, S_VCONVERGE_OUTPUT)
+    if not os.path.exists(sSource):
+        raise FileNotFoundError(
+            f"vconverge did not produce expected output: {sSource}"
+        )
+
+
 def fnCopyPriorFiles(sModelDirectory, dictPriorFiles):
     """Copy prior files from *dictPriorFiles* into *sModelDirectory*."""
     if not dictPriorFiles:
@@ -70,14 +85,15 @@ def fnCopyPriorFiles(sModelDirectory, dictPriorFiles):
 def fbProcessModel(sModelDirectory, dictPriorFiles):
     """Copy priors, run vconverge, and handle backup for one model."""
     fnCopyPriorFiles(sModelDirectory, dictPriorFiles)
-    fnBackupConvergedOutput(sModelDirectory)
+    fnBackupConvergedOutput(sModelDirectory, S_VCONVERGE_OUTPUT)
     bSuccess = fbRunVconverge(sModelDirectory)
     if bSuccess:
+        fnRequireVconvergeOutput(sModelDirectory)
         fnRemoveBackup(sModelDirectory)
     else:
         print(f"{S_VAIB_PREFIX} {sModelDirectory}: vconverge failed, "
               "restoring backup")
-        fnRestoreConvergedOutput(sModelDirectory)
+        fnRestoreConvergedOutput(sModelDirectory, S_VCONVERGE_OUTPUT)
     return bSuccess
 
 

@@ -1,0 +1,93 @@
+{
+  "sDirectory": "X-rayMeasurementValue",
+  "sLabel": "A21",
+  "dictRuns": {
+    "ac98fda6d2964fbe81067c739addabee": {
+      "fTimestamp": 1794613582.5274844,
+      "sRunAtUtc": "2026-11-13T23:46:22Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "X-rayMeasurementValue/uncertaintyBudget.json": "6e4aae4157a59ff5c2ef012110eff34a3553d931",
+        "X-rayMeasurementValue/fluxSamples_noMeasurement.txt": "20d8a1ab26c872f2c0562d8a9e73a381f341cb41",
+        "X-rayMeasurementValue/fluxSamples_xrayMeasurement.txt": "012bb0f9946ae7a4a8a51d3928ac5c677a735601",
+        "X-rayMeasurementValue/fluxSamples_panchromaticSed.txt": "b91ceb6eb728ccadb25440f611323c0cbe53581d",
+        "X-rayMeasurementValue/fluxSamples_relationFloor.txt": "8af6193b1bebefff160816a5ae2b64646ceee81b",
+        "X-rayMeasurementValue/fluxSamplesForwardModelSweep.txt": "20d8a1ab26c872f2c0562d8a9e73a381f341cb41",
+        "Plot/XrayMeasurementValuePosteriors.pdf": "13cc3527f4a825a6f511d245e6bd4843844fbdf5",
+        "Plot/XrayMeasurementValueBudget.pdf": "e5632de7c24331ab83c27efc89087e14768e72bf"
+      },
+      "dictInputHashes": {}
+    }
+  },
+  "dictTestFiles": {
+    "test_integrity.py": {
+      "listNodeIds": [
+        "tests/test_integrity.py::test_flux_samples_positive_and_finite",
+        "tests/test_integrity.py::test_analytic_propagation_matches_forward_model",
+        "tests/test_integrity.py::test_forward_model_partition_is_linear",
+        "tests/test_integrity.py::test_variance_shares_are_physical",
+        "tests/test_integrity.py::test_scenarios_are_monotonically_tighter",
+        "tests/test_integrity.py::test_stacked_variance_reconstructs_each_total",
+        "tests/test_integrity.py::test_informed_draws_reproduce_the_measurement",
+        "tests/test_integrity.py::test_measurement_moves_the_bottleneck_to_the_conversion",
+        "tests/test_integrity.py::test_preposterior_satisfies_the_tower_property",
+        "tests/test_integrity.py::test_projected_medians_are_an_artifact_not_a_prediction",
+        "tests/test_integrity.py::test_shoreline_verdict_probabilities_are_coherent",
+        "tests/test_integrity.py::test_lognormal_mean_exceeds_median"
+      ],
+      "dictOutcomes": {
+        "tests/test_integrity.py::test_flux_samples_positive_and_finite": {
+          "sOutcome": "passed",
+          "sRunId": "ac98fda6d2964fbe81067c739addabee"
+        },
+        "tests/test_integrity.py::test_analytic_propagation_matches_forward_model": {
+          "sOutcome": "passed",
+          "sRunId": "ac98fda6d2964fbe81067c739addabee"
+        },
+        "tests/test_integrity.py::test_forward_model_partition_is_linear": {
+          "sOutcome": "passed",
+          "sRunId": "ac98fda6d2964fbe81067c739addabee"
+        },
+        "tests/test_integrity.py::test_variance_shares_are_physical": {
+          "sOutcome": "passed",
+          "sRunId": "ac98fda6d2964fbe81067c739addabee"
+        },
+        "tests/test_integrity.py::test_scenarios_are_monotonically_tighter": {
+          "sOutcome": "passed",
+          "sRunId": "ac98fda6d2964fbe81067c739addabee"
+        },
+        "tests/test_integrity.py::test_stacked_variance_reconstructs_each_total": {
+          "sOutcome": "passed",
+          "sRunId": "ac98fda6d2964fbe81067c739addabee"
+        },
+        "tests/test_integrity.py::test_measurement_moves_the_bottleneck_to_the_conversion": {
+          "sOutcome": "passed",
+          "sRunId": "ac98fda6d2964fbe81067c739addabee"
+        },
+        "tests/test_integrity.py::test_preposterior_satisfies_the_tower_property": {
+          "sOutcome": "passed",
+          "sRunId": "ac98fda6d2964fbe81067c739addabee"
+        },
+        "tests/test_integrity.py::test_projected_medians_are_an_artifact_not_a_prediction": {
+          "sOutcome": "passed",
+          "sRunId": "ac98fda6d2964fbe81067c739addabee"
+        },
+        "tests/test_integrity.py::test_shoreline_verdict_probabilities_are_coherent": {
+          "sOutcome": "passed",
+          "sRunId": "ac98fda6d2964fbe81067c739addabee"
+        },
+        "tests/test_integrity.py::test_lognormal_mean_exceeds_median": {
+          "sOutcome": "passed",
+          "sRunId": "ac98fda6d2964fbe81067c739addabee"
+        },
+        "tests/test_integrity.py::test_informed_draws_reproduce_the_measurement": {
+          "sOutcome": "passed",
+          "sRunId": "ac98fda6d2964fbe81067c739addabee"
+        }
+      },
+      "dictCollectionError": null
+    }
+  },
+  "dictLegacyCategories": {},
+  "dictUnattributedFailure": null
+}

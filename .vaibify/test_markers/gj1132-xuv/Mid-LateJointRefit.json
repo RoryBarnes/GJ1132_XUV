@@ -1,0 +1,67 @@
+{
+  "sDirectory": "Mid-LateJointRefit",
+  "sLabel": "A08",
+  "dictRuns": {
+    "2f154b244c6e4bab9a0f11a77ff5feaa": {
+      "fTimestamp": 1794100575.17157,
+      "sRunAtUtc": "2026-11-08T01:16:15Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "Mid-LateJointRefit/jointChain_midlate_withsd.npy": "3423b23e224868d8cc1104aec5756ae39f3870a4",
+        "Mid-LateJointRefit/jointFitSummary_midlate_withsd.json": "b917d231b0e899cc2f52466c2499fa134d22b105",
+        "Mid-LateJointRefit/jointChain_midlate_nosd.npy": "fa93ccb307d3c1f9095e66254e686e7ce9c4641e",
+        "Mid-LateJointRefit/jointFitSummary_midlate_nosd.json": "d2ee40b7ab4f1e5617a1f4585ddbb251524182c4",
+        "Plot/CornerJointRotation_midlate_withsd.pdf": "c8aafff76730c71211225b2841e7b5c6db349764",
+        "Plot/CornerJointActivity_midlate_withsd.pdf": "5b7a7f315bb4829f98bb6d4fa113c3cadbd88620",
+        "Plot/EngleVsRefit_midlate_withsd.pdf": "d0695105eea7b7414ac81aae95a045f7ea8d4dd4"
+      },
+      "dictInputHashes": {}
+    }
+  },
+  "dictTestFiles": {
+    "test_refit_integrity.py": {
+      "listNodeIds": [
+        "tests/test_refit_integrity.py::test_chain_converged_and_finite[midlate_withsd]",
+        "tests/test_refit_integrity.py::test_chain_converged_and_finite[midlate_nosd]",
+        "tests/test_refit_integrity.py::test_independent_samplers_agree[midlate_withsd]",
+        "tests/test_refit_integrity.py::test_independent_samplers_agree[midlate_nosd]",
+        "tests/test_refit_integrity.py::test_scatter_law_physical[midlate_withsd]",
+        "tests/test_refit_integrity.py::test_scatter_law_physical[midlate_nosd]",
+        "tests/test_refit_integrity.py::test_benchmark_marginalization_matches_brute_force"
+      ],
+      "dictOutcomes": {
+        "tests/test_refit_integrity.py::test_benchmark_marginalization_matches_brute_force": {
+          "sOutcome": "passed",
+          "sRunId": "2f154b244c6e4bab9a0f11a77ff5feaa"
+        },
+        "tests/test_refit_integrity.py::test_chain_converged_and_finite[midlate_withsd]": {
+          "sOutcome": "passed",
+          "sRunId": "2f154b244c6e4bab9a0f11a77ff5feaa"
+        },
+        "tests/test_refit_integrity.py::test_chain_converged_and_finite[midlate_nosd]": {
+          "sOutcome": "passed",
+          "sRunId": "2f154b244c6e4bab9a0f11a77ff5feaa"
+        },
+        "tests/test_refit_integrity.py::test_independent_samplers_agree[midlate_withsd]": {
+          "sOutcome": "passed",
+          "sRunId": "2f154b244c6e4bab9a0f11a77ff5feaa"
+        },
+        "tests/test_refit_integrity.py::test_independent_samplers_agree[midlate_nosd]": {
+          "sOutcome": "passed",
+          "sRunId": "2f154b244c6e4bab9a0f11a77ff5feaa"
+        },
+        "tests/test_refit_integrity.py::test_scatter_law_physical[midlate_withsd]": {
+          "sOutcome": "passed",
+          "sRunId": "2f154b244c6e4bab9a0f11a77ff5feaa"
+        },
+        "tests/test_refit_integrity.py::test_scatter_law_physical[midlate_nosd]": {
+          "sOutcome": "passed",
+          "sRunId": "2f154b244c6e4bab9a0f11a77ff5feaa"
+        }
+      },
+      "dictCollectionError": null
+    }
+  },
+  "dictLegacyCategories": {},
+  "dictUnattributedFailure": null
+}

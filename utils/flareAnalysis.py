@@ -15,6 +15,10 @@ import vplot
 
 from utils.ffd import FFD
 
+# GJ 1132 by its TESS Input Catalog ID: MAST matches the exact target name, so
+# the search needs no name resolution and cannot pick up a neighboring star.
+S_GJ1132_TESS_TARGET = 'TIC 101955023'
+
 
 # ---------------------------------------------------------------------------
 # FFD fitting
@@ -85,7 +89,7 @@ def flistDownloadTessData():
     """Download TESS lightcurve data for GJ 1132."""
     print("Downloading TESS lightcurve data for GJ 1132...")
     return lk.search_lightcurve(
-        'GJ 1132', mission='TESS', author='SPOC', exptime=120
+        S_GJ1132_TESS_TARGET, mission='TESS', author='SPOC', exptime=120
     ).download_all()
 
 

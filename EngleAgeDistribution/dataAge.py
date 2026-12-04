@@ -1,78 +1,167 @@
+#!/usr/bin/env python3
 """
-Compute Engle gyrochronology age distribution for GJ 1132 via Monte Carlo.
+Compute GJ 1132's rotation-only gyrochronology age distribution.
 
-Samples the calibration coefficients and rotation period with uncertainties,
-filters unphysical ages, and saves the resulting age distribution.
+Draws from the joint hierarchical refit posterior (canonical variant: halo
+subdwarfs included, paper-faithful M2.5-6.5 composition). Each draw takes one
+posterior row (rotation hinge coefficients with full covariance), one rotation
+period from the split-normal measurement distribution (Wallis 2014 side
+masses), and one deviate from that row's log-linear intrinsic-scatter law
+evaluated at the drawn period. Rotation period ONLY: the observed L_XUV/L_bol
+is deliberately NOT used here, so this age can serve as the Ribas branch's
+age prior without double-counting L_XUV.
+
+The refit marginalizes every benchmark's latent age and is sampled twice:
+the nested-sampling chain (--joint-chain) produces age_samples.txt, which
+downstream steps read; the emcee cross-check chain (--emcee-chain) produces
+ageSamplesEmcee.txt, used only for comparison.
+
+For comparison, a further distribution propagates the published M2.5-6.5
+segmented fit of Engle & Guinan (2023, ApJL 954, L50; arXiv:2307.01136v3) the
+naive frequentist way: each coefficient is drawn as an independent Gaussian
+with its quoted 1-sigma error (no covariance), and no intrinsic scatter is
+added because none was published. It uses the same P_rot distribution and age
+ceiling, and is written to ageSamplesIndependentGaussian.txt; downstream steps
+read only age_samples.txt.
+
+Reference: Kelly (2007) ApJ 665, 1489 for the measurement-error framework.
 """
+
+import argparse
+import json
 
 import numpy as np
-from scipy import stats
 
-D_MAX_LOG_AGE = np.log10(13)
-
-
-def ftComputeAgeDistribution(daA, daB, daC, daD, daRotationPeriod,
-                              iNumSamples=100000):
-    """Return (daLogAge, dMean, dStdDev, daConfidenceInterval)."""
-    daASamples = np.random.normal(daA[0], daA[1], iNumSamples)
-    daBSamples = np.random.normal(daB[0], daB[1], iNumSamples)
-    daCSamples = np.random.normal(daC[0], daC[1], iNumSamples)
-    daDSamples = np.random.normal(daD[0], daD[1], iNumSamples)
-    daRotSamples = np.random.normal(
-        daRotationPeriod[0], daRotationPeriod[1], iNumSamples)
-
-    daLogAge = (daASamples * daRotSamples + daBSamples
-                + daCSamples * (daRotSamples - daDSamples))
-    daLogAge = daLogAge[daLogAge <= D_MAX_LOG_AGE]
-
-    print(f"Samples after filtering: {len(daLogAge):,} "
-          f"out of {iNumSamples:,} ({100 * len(daLogAge) / iNumSamples:.1f}%)")
-
-    dMean = np.mean(daLogAge)
-    dStdDev = np.std(daLogAge)
-    daCI = np.percentile(daLogAge, [2.5, 97.5])
-    return daLogAge, dMean, dStdDev, daCI
+I_SEED = 42
+I_NUM_SAMPLES = 100000
+D_PROT_MEAN = 122.3
+D_PROT_PLUS = 6.0
+D_PROT_MINUS = 5.0
+D_MAX_LOG_AGE = np.log10(13.0)
+DA_PUBLISHED_ROTATION_MEAN = np.array([0.0561, -0.8900, -0.0521, 24.1888])
+DA_PUBLISHED_ROTATION_SIGMA = np.array([0.0012, 0.0185, 0.0012, 0.4268])
+S_REFIT_OUTPUT = "age_samples.txt"
+S_EMCEE_OUTPUT = "ageSamplesEmcee.txt"
+S_INDEPENDENT_OUTPUT = "ageSamplesIndependentGaussian.txt"
 
 
-def fdComputeAnalyticalMeanAge(daA, daB, daC, daD, daRotationPeriod):
-    """Return the analytical mean log(age) for comparison."""
-    return ((daA[0] + daC[0]) * daRotationPeriod[0]
-            + daB[0] - daC[0] * daD[0])
+def fdaSampleSplitNormal(dMean, dSigmaPlus, dSigmaMinus, iCount):
+    """Draw samples from a split-normal (asymmetric Gaussian) distribution.
+
+    Side masses follow Wallis (2014): P(upper) = sigma+ / (sigma+ + sigma-),
+    which keeps the density continuous at the mode.
+    """
+    daUniform = np.random.uniform(0, 1, iCount)
+    baUpper = daUniform < dSigmaPlus / (dSigmaPlus + dSigmaMinus)
+    daSamples = np.empty(iCount)
+    daSamples[baUpper] = dMean + np.abs(
+        np.random.normal(0, dSigmaPlus, int(np.sum(baUpper))))
+    daSamples[~baUpper] = dMean - np.abs(
+        np.random.normal(0, dSigmaMinus, int(np.sum(~baUpper))))
+    return daSamples
 
 
-def fnPrintStatistics(daLogAge, dMean, dStdDev, daCI, dAnalytical):
-    """Print Monte Carlo and analytical results."""
-    print(f"\nMonte Carlo Results ({len(daLogAge):,} samples):")
-    print(f"Best fit (mean): {dMean:.4f}")
-    print(f"Uncertainty (std): {dStdDev:.4f}")
-    print(f"95% CI: [{daCI[0]:.4f}, {daCI[1]:.4f}]")
-    print(f"Analytical mean: {dAnalytical:.4f}")
-    print(f"MC-Analytical difference: {abs(dMean - dAnalytical):.6f}")
-    print(f"Median: {np.median(daLogAge):.4f}")
-    print(f"Skewness: {stats.skew(daLogAge):.4f}")
-    print(f"Kurtosis: {stats.kurtosis(daLogAge):.4f}")
+def fdaDrawChainRows(daChain, iCount):
+    """Return iCount rows drawn with replacement from a posterior chain."""
+    daIndices = np.random.randint(0, len(daChain), iCount)
+    return daChain[daIndices]
+
+
+def fdaEvaluateHinge(daCoefficientRows, daX):
+    """Evaluate the continuous two-segment hinge, one coefficient row per point."""
+    dA, dB = daCoefficientRows[:, 0], daCoefficientRows[:, 1]
+    dC, dD = daCoefficientRows[:, 2], daCoefficientRows[:, 3]
+    return dA * daX + dB + dC * np.where(daX >= dD, daX - dD, 0.0)
+
+
+def fdaEvaluateScatterLaw(daRows, daProt, dictSummary):
+    """Evaluate each row's log-linear intrinsic-scatter law at each period."""
+    daLogSigma = (daRows[:, 4] + daRows[:, 5]
+                  * (daProt - dictSummary["dPivotProt"])
+                  / dictSummary["dScaleProt"])
+    return np.exp(daLogSigma)
+
+
+def fdaComputeRotationOnlyAges(daChain, dictSummary):
+    """Return rotation-only log-age draws: covariance, scatter law, P_rot."""
+    daRows = fdaDrawChainRows(daChain, I_NUM_SAMPLES)
+    daProt = fdaSampleSplitNormal(D_PROT_MEAN, D_PROT_PLUS, D_PROT_MINUS,
+                                  I_NUM_SAMPLES)
+    daModelTau = fdaEvaluateHinge(daRows[:, 0:4], daProt)
+    daSigma = fdaEvaluateScatterLaw(daRows, daProt, dictSummary)
+    return daModelTau + np.random.normal(0, 1, I_NUM_SAMPLES) * daSigma
+
+
+def fdaComputeIndependentGaussianAges():
+    """Return log-age draws from the published coefficients as independent Gaussians."""
+    daRows = np.random.normal(DA_PUBLISHED_ROTATION_MEAN,
+                              DA_PUBLISHED_ROTATION_SIGMA, (I_NUM_SAMPLES, 4))
+    daProt = fdaSampleSplitNormal(D_PROT_MEAN, D_PROT_PLUS, D_PROT_MINUS,
+                                  I_NUM_SAMPLES)
+    return fdaEvaluateHinge(daRows, daProt)
+
+
+def fdaApplyAgeCeiling(daLogAge, sLabel):
+    """Drop draws older than the age ceiling and report the dropped fraction."""
+    baKeep = daLogAge <= D_MAX_LOG_AGE
+    print(f"{sLabel}: dropped {100 * np.mean(~baKeep):.2f}% of draws "
+          f"above {10 ** D_MAX_LOG_AGE:.0f} Gyr")
+    return daLogAge[baKeep]
 
 
 def fnSaveAgeSamples(daLogAge, sOutputFile):
     """Convert log-age to years and save to file."""
-    daAge = 10**daLogAge * 1e9
+    daAge = 10 ** daLogAge * 1e9
     np.savetxt(sOutputFile, daAge)
-    print(f"\nSaved to '{sOutputFile}' "
+    print(f"Saved {len(daAge):,} samples to '{sOutputFile}' "
           f"({np.min(daAge) / 1e9:.2f} - {np.max(daAge) / 1e9:.2f} Gyr)")
 
 
+def fnPrintStatistics(daLogAge, sLabel):
+    """Print summary statistics of one rotation-only age distribution."""
+    daAgeGyr = 10 ** daLogAge
+    print(f"{sLabel}: mean {np.mean(daAgeGyr):.2f} Gyr, "
+          f"median {np.median(daAgeGyr):.2f} Gyr")
+    print(f"mean log-age {np.mean(daLogAge):.4f} +/- {np.std(daLogAge):.4f}")
+    print(f"95% CI [{np.percentile(daAgeGyr, 2.5):.2f}, "
+          f"{np.percentile(daAgeGyr, 97.5):.2f}] Gyr")
+
+
+def ftParseArguments():
+    """Parse and return command-line arguments."""
+    parser = argparse.ArgumentParser(
+        description="Compute GJ 1132 rotation-only gyrochronology age.")
+    parser.add_argument("--joint-chain", required=True,
+                        help="Canonical joint-refit hyperparameter chain from "
+                             "nested sampling (.npy, 12 columns).")
+    parser.add_argument("--emcee-chain", required=True,
+                        help="The same refit's emcee cross-check chain (.npy).")
+    parser.add_argument("--fit-summary", required=True,
+                        help="Matching joint-fit summary (.json) carrying the "
+                             "scatter-law pivots.")
+    return parser.parse_args()
+
+
+def fnFinalizeAges(daLogAge, sLabel, sOutputFile):
+    """Apply the age ceiling, print statistics, and save one distribution."""
+    daKept = fdaApplyAgeCeiling(daLogAge, sLabel)
+    fnPrintStatistics(daKept, sLabel)
+    fnSaveAgeSamples(daKept, sOutputFile)
+
+
+def main():
+    """Compute and save every rotation-only age distribution."""
+    np.random.seed(I_SEED)
+    args = ftParseArguments()
+    with open(args.fit_summary) as fileHandle:
+        dictSummary = json.load(fileHandle)
+    fnFinalizeAges(fdaComputeRotationOnlyAges(np.load(args.joint_chain), dictSummary),
+                   "Joint refit, nested sampling", S_REFIT_OUTPUT)
+    fnFinalizeAges(fdaComputeIndependentGaussianAges(),
+                   "Independent Gaussians", S_INDEPENDENT_OUTPUT)
+    fnFinalizeAges(fdaComputeRotationOnlyAges(np.load(args.emcee_chain), dictSummary),
+                   "Joint refit, emcee", S_EMCEE_OUTPUT)
+
+
 if __name__ == "__main__":
-    np.random.seed(42)
-
-    daA = (0.0251, 0.0018)
-    daB = (-0.1615, 0.0303)
-    daC = (-0.0212, 0.0018)
-    daD = (25.45, 1.9079)
-    daRotationPeriod = (122, 5.5)
-
-    daLogAge, dMean, dStdDev, daCI = ftComputeAgeDistribution(
-        daA, daB, daC, daD, daRotationPeriod)
-    dAnalytical = fdComputeAnalyticalMeanAge(daA, daB, daC, daD, daRotationPeriod)
-
-    fnPrintStatistics(daLogAge, dMean, dStdDev, daCI, dAnalytical)
-    fnSaveAgeSamples(daLogAge, 'age_samples.txt')
+    main()
