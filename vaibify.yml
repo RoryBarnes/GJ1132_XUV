@@ -1,83 +1,155 @@
 projectName: cosmic-shoreline
 containerUser: vplanet
-pythonVersion: "3.11"
+pythonVersion: '3.11'
 baseImage: ubuntu:24.04
 workspaceRoot: /workspace
 packageManager: pip
-
 repositories:
-  - name: vplanet
-    url: git@github.com:VirtualPlanetaryLaboratory/vplanet.git
-    branch: main
-    installMethod: c_and_pip
-  - name: vplot
-    url: git@github.com:VirtualPlanetaryLaboratory/vplot.git
-    branch: main
-    installMethod: pip_no_deps
-  - name: vspace
-    url: git@github.com:VirtualPlanetaryLaboratory/vspace.git
-    branch: main
-    installMethod: pip_no_deps
-  - name: bigplanet
-    url: git@github.com:VirtualPlanetaryLaboratory/bigplanet.git
-    branch: main
-    installMethod: pip_no_deps
-  - name: multi-planet
-    url: git@github.com:VirtualPlanetaryLaboratory/multi-planet.git
-    branch: main
-    installMethod: pip_no_deps
-  - name: alabi
-    url: git@github.com:RoryBarnes/alabi.git
-    branch: main
-    installMethod: pip_editable
-  - name: vplanet_inference
-    url: git@github.com:jbirky/vplanet_inference.git
-    branch: main
-    installMethod: pip_no_deps
-  - name: vconverge
-    url: git@github.com:RoryBarnes/vconverge.git
-    branch: main
-    installMethod: pip_no_deps
-  - name: MaxLEV
-    url: git@github.com:RoryBarnes/MaxLEV.git
-    branch: main
-    installMethod: pip_no_deps
-  - name: vplanet-private
-    url: git@github.com:VirtualPlanetaryLaboratory/vplanet-private.git
-    branch: v3.0
-    installMethod: c_and_pip
-  - name: GJ1132
-    url: git@github.com:RoryBarnes/GJ1132.git
-    branch: main
-    installMethod: reference
-  - name: claude
-    url: git@github.com:RoryBarnes/claude.git
-    branch: main
-    installMethod: reference
-
+- name: vplanet
+  url: git@github.com:VirtualPlanetaryLaboratory/vplanet.git
+  branch: v2.6.6
+  installMethod: c_and_pip
+- name: vplot
+  url: git@github.com:VirtualPlanetaryLaboratory/vplot.git
+  branch: v1.0.8
+  installMethod: pip_no_deps
+- name: vspace
+  url: git@github.com:VirtualPlanetaryLaboratory/vspace.git
+  branch: v2.4.1
+  installMethod: pip_no_deps
+- name: bigplanet
+  url: git@github.com:VirtualPlanetaryLaboratory/bigplanet.git
+  branch: v3.1.2
+  installMethod: pip_no_deps
+- name: multi-planet
+  url: git@github.com:VirtualPlanetaryLaboratory/multi-planet.git
+  branch: v2.1.1
+  installMethod: pip_no_deps
+- name: alabi
+  url: git@github.com:RoryBarnes/alabi.git
+  branch: 0a29ed4d4941ab17ff248db70bff112972c3cd7d
+  installMethod: pip_editable
+- name: vplanet_inference
+  url: git@github.com:jbirky/vplanet_inference.git
+  branch: b94fe04fdf54b70db420bb2715722462b18c220a
+  installMethod: pip_no_deps
+- name: vconverge
+  url: git@github.com:RoryBarnes/vconverge.git
+  branch: 0c614885f8c9a2d83abce6f5cfeacc6dc9e81c35
+  installMethod: pip_no_deps
+- name: MaxLEV
+  url: git@github.com:RoryBarnes/MaxLEV.git
+  branch: v1.0.1
+  installMethod: pip_no_deps
+- name: GJ1132
+  url: git@github.com:RoryBarnes/GJ1132.git
+  branch: main
+  installMethod: reference
+- name: GJ1132_XUV
+  url: git@github.com:RoryBarnes/GJ1132_XUV.git
+  branch: main
+  installMethod: reference
+- name: CXUVFMDP
+  url: https://github.com/RoryBarnes/CXUVFMDP.git
+  branch: main
+  installMethod: reference
+- name: claude
+  url: git@github.com:RoryBarnes/claude.git
+  branch: main
+  installMethod: reference
 systemPackages:
-  - gcc
-  - make
-  - git
-  - curl
-  - ca-certificates
-  - gnupg
-  - gosu
-  - sudo
-
+- gcc
+- make
+- git
+- curl
+- ca-certificates
+- gnupg
+- gosu
+- sudo
+- libhdf5-dev
+- libffi-dev
+- libblas-dev
+- liblapack-dev
+- valgrind
+- lcov
+pythonPackages:
+- numpy>=1.24,<2.0
+- scipy>=1.10
+- matplotlib>=3.7
+- astropy>=5.0,<7.0
+- h5py>=3.8
+- pandas>=1.5
+- seaborn>=0.12
+- tqdm>=4.60
+- setuptools>=65
+- setuptools_scm>=8.0
+- wheel
+- pytest>=7.0
+- pytest-cov
+- pytest-dependency
+- pytest-env
+- pytest-timeout
+- coverage
+- george>=0.4
+- emcee>=3.0
+- dynesty>=2.0
+- corner>=2.2
+- scikit-learn>=1.2
+- scikit-optimize>=0.9
+- pybind11>=2.10
+- multiprocess>=0.70
+- SALib>=1.4
+- lightkurve>=2.0
+- daft-pgm>=0.1.4
+pipInstallFlags: --prefer-binary
+condaPackages: []
+binaries:
+- name: VPLANET_BINARY
+  path: /workspace/vplanet/bin/vplanet
+ports: []
+bindMounts: []
+secrets:
+- name: gh_token
+  method: gh_auth
+networkMode: web
+networkIsolation: false
+allowedHosts: []
+x11Forwarding: false
+neverSleep: true
+dashboardPort: 0
+cpuLimit: 0
+memoryLimitGigabytes: 0.0
+pidsLimit: 16384
 features:
   jupyter: false
   rLanguage: false
   julia: false
   database: false
   dvc: false
+  nestedSampling: true
   latex: true
   claude: true
+  claudeAutoUpdate: true
+  codex: true
+  codexAutoUpdate: true
+  gemini: false
+  geminiAutoUpdate: true
+  antigravity: true
+  antigravityAutoUpdate: true
+  opencode: false
+  opencodeAutoUpdate: true
+  cline: false
+  clineAutoUpdate: true
+  openhands: false
+  openhandsAutoUpdate: true
+  pi: false
+  piAutoUpdate: true
   gpu: false
-
-secrets:
-  - name: gh_token
-    method: gh_auth
-
-networkMode: web
-neverSleep: true
+reproducibility:
+  zenodoService: sandbox
+  latexRoot: src/tex
+  figuresRoot: src/tex/figures
+  overleaf:
+    projectId: ''
+    figureDirectory: figures
+    pullPaths: []
