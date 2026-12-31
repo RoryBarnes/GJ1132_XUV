@@ -2,125 +2,35 @@
   "sDirectory": "MaximumLikelihood",
   "sLabel": "A13",
   "dictRuns": {
-    "753e01e214de40938a84c02e56d86d2b": {
-      "fTimestamp": 1796327776.1261246,
-      "sRunAtUtc": "2026-12-03T19:56:16Z",
-      "iExitStatus": 1,
+    "19d9cfee8f8d4e488f36955836668caf": {
+      "fTimestamp": 1797965979.6824474,
+      "sRunAtUtc": "2026-12-22T18:59:39Z",
+      "iExitStatus": 0,
       "dictOutputHashes": {
-        "MaximumLikelihood/maxlike_results.txt": "4b2bbe8ff17ea202dfddde73060dde35ff0bd546"
+        "MaximumLikelihood/maxlike_results.txt": "1e0712c5f03712090ffa4187e44d7dd2a63df94c"
       },
       "dictInputHashes": {}
     },
-    "7a013eefdbc941188d69bf7ac5e2bb79": {
-      "fTimestamp": 1796328983.4514937,
-      "sRunAtUtc": "2026-12-03T20:16:23Z",
+    "dd1232817b034b89ab1007de207e6b3a": {
+      "fTimestamp": 1797965980.0759583,
+      "sRunAtUtc": "2026-12-22T18:59:40Z",
       "iExitStatus": 0,
       "dictOutputHashes": {
-        "MaximumLikelihood/maxlike_results.txt": "4b2bbe8ff17ea202dfddde73060dde35ff0bd546"
+        "MaximumLikelihood/maxlike_results.txt": "1e0712c5f03712090ffa4187e44d7dd2a63df94c"
       },
       "dictInputHashes": {}
     },
-    "3a73473de51a40dd838f1d41a63dce37": {
-      "fTimestamp": 1796328983.7140996,
-      "sRunAtUtc": "2026-12-03T20:16:23Z",
+    "66548a14b65f433094326acbe78b2232": {
+      "fTimestamp": 1797965980.6029258,
+      "sRunAtUtc": "2026-12-22T18:59:40Z",
       "iExitStatus": 0,
       "dictOutputHashes": {
-        "MaximumLikelihood/maxlike_results.txt": "4b2bbe8ff17ea202dfddde73060dde35ff0bd546"
-      },
-      "dictInputHashes": {}
-    },
-    "62e487a4708544f28c7a6b4f31be7d1f": {
-      "fTimestamp": 1796329075.8877516,
-      "sRunAtUtc": "2026-12-03T20:17:55Z",
-      "iExitStatus": 0,
-      "dictOutputHashes": {
-        "MaximumLikelihood/maxlike_results.txt": "4b2bbe8ff17ea202dfddde73060dde35ff0bd546"
+        "MaximumLikelihood/maxlike_results.txt": "1e0712c5f03712090ffa4187e44d7dd2a63df94c"
       },
       "dictInputHashes": {}
     }
   },
   "dictTestFiles": {
-    "test_integrity.py": {
-      "listNodeIds": [
-        "tests/test_integrity.py::test_maxlike_results_exists",
-        "tests/test_integrity.py::test_maxlike_results_loadable",
-        "tests/test_integrity.py::test_maxlike_results_no_nan"
-      ],
-      "dictOutcomes": {
-        "tests/test_integrity.py::test_maxlike_results_exists": {
-          "sOutcome": "passed",
-          "sRunId": "7a013eefdbc941188d69bf7ac5e2bb79"
-        },
-        "tests/test_integrity.py::test_maxlike_results_loadable": {
-          "sOutcome": "passed",
-          "sRunId": "7a013eefdbc941188d69bf7ac5e2bb79"
-        },
-        "tests/test_integrity.py::test_maxlike_results_no_nan": {
-          "sOutcome": "passed",
-          "sRunId": "7a013eefdbc941188d69bf7ac5e2bb79"
-        }
-      },
-      "dictCollectionError": null
-    },
-    "test_qualitative.py": {
-      "listNodeIds": [
-        "tests/test_qualitative.py::test_maxlike_results_columns"
-      ],
-      "dictOutcomes": {
-        "tests/test_qualitative.py::test_maxlike_results_columns": {
-          "sOutcome": "passed",
-          "sRunId": "3a73473de51a40dd838f1d41a63dce37"
-        }
-      },
-      "dictCollectionError": null
-    },
-    "test_quantitative.py": {
-      "listNodeIds": [
-        "tests/test_quantitative.py::test_quantitative_benchmark[fstar.dMass]",
-        "tests/test_quantitative.py::test_quantitative_benchmark[fstar.dSatXUVFrac]",
-        "tests/test_quantitative.py::test_quantitative_benchmark[fstar.dSatXUVTime]",
-        "tests/test_quantitative.py::test_quantitative_benchmark[fvpl.dStopTime]",
-        "tests/test_quantitative.py::test_quantitative_benchmark[fstar.dXUVBeta]",
-        "tests/test_quantitative.py::test_quantitative_benchmark[fchi^2]",
-        "tests/test_quantitative.py::test_quantitative_benchmark[fL_bol]",
-        "tests/test_quantitative.py::test_quantitative_benchmark[flog_Lxuv_Lbol]"
-      ],
-      "dictOutcomes": {
-        "tests/test_quantitative.py::test_quantitative_benchmark[fstar.dMass]": {
-          "sOutcome": "failed",
-          "sRunId": "753e01e214de40938a84c02e56d86d2b"
-        },
-        "tests/test_quantitative.py::test_quantitative_benchmark[fstar.dSatXUVFrac]": {
-          "sOutcome": "failed",
-          "sRunId": "753e01e214de40938a84c02e56d86d2b"
-        },
-        "tests/test_quantitative.py::test_quantitative_benchmark[fstar.dSatXUVTime]": {
-          "sOutcome": "failed",
-          "sRunId": "753e01e214de40938a84c02e56d86d2b"
-        },
-        "tests/test_quantitative.py::test_quantitative_benchmark[fvpl.dStopTime]": {
-          "sOutcome": "failed",
-          "sRunId": "753e01e214de40938a84c02e56d86d2b"
-        },
-        "tests/test_quantitative.py::test_quantitative_benchmark[fstar.dXUVBeta]": {
-          "sOutcome": "failed",
-          "sRunId": "753e01e214de40938a84c02e56d86d2b"
-        },
-        "tests/test_quantitative.py::test_quantitative_benchmark[fchi^2]": {
-          "sOutcome": "failed",
-          "sRunId": "753e01e214de40938a84c02e56d86d2b"
-        },
-        "tests/test_quantitative.py::test_quantitative_benchmark[fL_bol]": {
-          "sOutcome": "failed",
-          "sRunId": "753e01e214de40938a84c02e56d86d2b"
-        },
-        "tests/test_quantitative.py::test_quantitative_benchmark[flog_Lxuv_Lbol]": {
-          "sOutcome": "failed",
-          "sRunId": "753e01e214de40938a84c02e56d86d2b"
-        }
-      },
-      "dictCollectionError": null
-    },
     "test_quantitative_maximumLikelihood.py": {
       "listNodeIds": [
         "tests/test_quantitative_maximumLikelihood.py::test_quantitative_benchmark[fstar.dMass]",
@@ -136,39 +46,63 @@
       "dictOutcomes": {
         "tests/test_quantitative_maximumLikelihood.py::test_quantitative_benchmark[fstar.dMass]": {
           "sOutcome": "passed",
-          "sRunId": "62e487a4708544f28c7a6b4f31be7d1f"
+          "sRunId": "66548a14b65f433094326acbe78b2232"
         },
         "tests/test_quantitative_maximumLikelihood.py::test_quantitative_benchmark[fstar.dSatXUVFrac]": {
           "sOutcome": "passed",
-          "sRunId": "62e487a4708544f28c7a6b4f31be7d1f"
+          "sRunId": "66548a14b65f433094326acbe78b2232"
         },
         "tests/test_quantitative_maximumLikelihood.py::test_quantitative_benchmark[fstar.dSatXUVTime]": {
           "sOutcome": "passed",
-          "sRunId": "62e487a4708544f28c7a6b4f31be7d1f"
+          "sRunId": "66548a14b65f433094326acbe78b2232"
         },
         "tests/test_quantitative_maximumLikelihood.py::test_quantitative_benchmark[fvpl.dStopTime]": {
           "sOutcome": "passed",
-          "sRunId": "62e487a4708544f28c7a6b4f31be7d1f"
+          "sRunId": "66548a14b65f433094326acbe78b2232"
         },
         "tests/test_quantitative_maximumLikelihood.py::test_quantitative_benchmark[fstar.dXUVBeta]": {
           "sOutcome": "passed",
-          "sRunId": "62e487a4708544f28c7a6b4f31be7d1f"
+          "sRunId": "66548a14b65f433094326acbe78b2232"
         },
         "tests/test_quantitative_maximumLikelihood.py::test_quantitative_benchmark[f-ln(Posterior)]": {
           "sOutcome": "passed",
-          "sRunId": "62e487a4708544f28c7a6b4f31be7d1f"
+          "sRunId": "66548a14b65f433094326acbe78b2232"
         },
         "tests/test_quantitative_maximumLikelihood.py::test_quantitative_benchmark[f-ln(Likelihood)]": {
           "sOutcome": "passed",
-          "sRunId": "62e487a4708544f28c7a6b4f31be7d1f"
+          "sRunId": "66548a14b65f433094326acbe78b2232"
         },
         "tests/test_quantitative_maximumLikelihood.py::test_quantitative_benchmark[f-ln(Prior)]": {
           "sOutcome": "passed",
-          "sRunId": "62e487a4708544f28c7a6b4f31be7d1f"
+          "sRunId": "66548a14b65f433094326acbe78b2232"
         },
         "tests/test_quantitative_maximumLikelihood.py::test_quantitative_benchmark[fchi^2]": {
           "sOutcome": "passed",
-          "sRunId": "62e487a4708544f28c7a6b4f31be7d1f"
+          "sRunId": "66548a14b65f433094326acbe78b2232"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_integrity_maximumLikelihood.py": {
+      "listNodeIds": [
+        "tests/test_integrity_maximumLikelihood.py::test_integrity_check[maxlike_results.txt]"
+      ],
+      "dictOutcomes": {
+        "tests/test_integrity_maximumLikelihood.py::test_integrity_check[maxlike_results.txt]": {
+          "sOutcome": "passed",
+          "sRunId": "19d9cfee8f8d4e488f36955836668caf"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_qualitative_maximumLikelihood.py": {
+      "listNodeIds": [
+        "tests/test_qualitative_maximumLikelihood.py::test_qualitative_check[maxlike_results.txt]"
+      ],
+      "dictOutcomes": {
+        "tests/test_qualitative_maximumLikelihood.py::test_qualitative_check[maxlike_results.txt]": {
+          "sOutcome": "passed",
+          "sRunId": "dd1232817b034b89ab1007de207e6b3a"
         }
       },
       "dictCollectionError": null

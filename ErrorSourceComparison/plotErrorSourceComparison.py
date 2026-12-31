@@ -12,6 +12,9 @@ import vplot
 from utils.cumulativeXuv import (D_HISTOGRAM_LOWER_BOUND, D_HISTOGRAM_UPPER_BOUND,
                                   D_SHORELINE_FLUX, ftGatherFluxes)
 
+D_Y_MINIMUM_TOP = 0.4
+D_Y_HEADROOM = 1.15
+
 S_OWN_OUTPUT_RELATIVE = "output/{stem}.json"
 DICT_OWN_OUTPUT_STEMS = {
     "EngleModelErrorsOnly": "Converged_Param_Dictionary",
@@ -38,11 +41,20 @@ def fnFormatPanel(ax, sTitle):
     ax.set_xlim(D_HISTOGRAM_LOWER_BOUND, D_HISTOGRAM_UPPER_BOUND)
     ax.set_xscale('log')
     ax.tick_params(axis='both', labelsize=16)
-    ax.set_ylim(0, 0.4)
     ax.legend(loc='upper right', fontsize=12)
     ax.set_title(sTitle, fontsize=22)
     ax.annotate('Cosmic Shoreline', (40, 0.06), fontsize=20,
                 rotation=90, color=vplot.colors.pale_blue)
+
+
+def fdComputeYAxisTop(listPanelData):
+    """Return a y-axis top that fits the tallest histogram in any panel."""
+    dPeak = max(
+        float(daFractions.max())
+        for listData in listPanelData
+        for (_, daFractions, _, _, _) in listData
+    )
+    return max(D_Y_MINIMUM_TOP, D_Y_HEADROOM * dPeak)
 
 
 def fnPrintVariantStatistics(sGroupName, saLabels, listData):
@@ -110,6 +122,7 @@ def main():
     listRibasPaths = flistRibasVariantPaths(sScriptDirectory, args)
     listRibas = flistPlotPanel(ax2, listRibasPaths, saLabels, saColors,
                                'Ribas et al. (2005)')
+    ax1.set_ylim(0, fdComputeYAxisTop([listEngle, listRibas]))
 
     plt.tight_layout()
     plt.savefig(args.output_path, dpi=300)

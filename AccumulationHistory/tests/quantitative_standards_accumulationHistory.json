@@ -1,0 +1,1128 @@
+{
+    "fDefaultRtol": 1e-06,
+    "sStochasticityClassification": "deterministic",
+    "listStandards": [
+        {
+            "sName": "fdictAgePosterior_median",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictAgePosterior.median",
+            "fValue": 7.281744861112573,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdictAgePosterior_ci95Mean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictAgePosterior.ci95,index:mean",
+            "fValue": 7.624393922342664,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2,
+            "fObservedCv": 0.30322499495314786,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdictAgePosterior_sigma_log10",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictAgePosterior.sigma_log10",
+            "fValue": 0.046807895903446486,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdictSaturationAge_median",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictSaturationAge.median",
+            "fValue": 2.0839111936824963,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdictSaturationAge_ci95Mean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictSaturationAge.ci95,index:mean",
+            "fValue": 2.391604495475833,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2,
+            "fObservedCv": 0.7875511291398971,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdictMainSequenceArrival_mean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictMainSequenceArrival.mean",
+            "fValue": 0.3405818035613644,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdictMainSequenceArrival_std",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictMainSequenceArrival.std",
+            "fValue": 0.007761433033517019,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdictMainSequenceArrival_fractional_spread",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictMainSequenceArrival.fractional_spread",
+            "fValue": 0.022788748407454484,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdictMainSequenceArrival_iValid",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictMainSequenceArrival.iValid",
+            "fValue": 2600.0,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdictHistory_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictHistory.daAgeGrid,index:mean",
+            "fValue": 3.823545035255754,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 240,
+            "fObservedCv": 0.5809725508856831,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdictHistory_daMedianFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictHistory.daMedianFlux,index:mean",
+            "fValue": 454.1443480853602,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 240,
+            "fObservedCv": 0.3196657192173445,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdictHistory_daLowerFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictHistory.daLowerFlux,index:mean",
+            "fValue": 183.28146203076145,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 240,
+            "fObservedCv": 0.32430843981868396,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdictHistory_daUpperFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictHistory.daUpperFlux,index:mean",
+            "fValue": 1137.1490415865971,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 240,
+            "fObservedCv": 0.31110927023117396,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdictHistory_iCohort",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dictHistory.iCohort",
+            "fValue": 780.0,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_0_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.0.daAgeGrid,index:mean",
+            "fValue": 4.578879744006431,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.582045775315936,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_0_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.0.daFlux,index:mean",
+            "fValue": 7.3763275461768645,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.30535202039290227,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_0_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.0.dPresentAge",
+            "fValue": 9.15187974400643,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_0_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.0.dFinalFlux",
+            "fValue": 9.570168110666204,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_1_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.1.daAgeGrid,index:mean",
+            "fValue": 3.5359244531802396,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5820648996307302,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_1_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.1.daFlux,index:mean",
+            "fValue": 78.75162681186528,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.27592174444168366,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_1_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.1.dPresentAge",
+            "fValue": 7.06742445318024,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_1_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.1.dFinalFlux",
+            "fValue": 99.39177729212406,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_2_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.2.daAgeGrid,index:mean",
+            "fValue": 3.925123814871335,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5821076075269307,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_2_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.2.daFlux,index:mean",
+            "fValue": 109.12963487489037,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.35862626458535335,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_2_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.2.dPresentAge",
+            "fValue": 7.845623814871335,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_2_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.2.dFinalFlux",
+            "fValue": 149.5373316667321,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_3_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.3.daAgeGrid,index:mean",
+            "fValue": 3.2148393807432543,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5817355642704912,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_3_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.3.daFlux,index:mean",
+            "fValue": 148.17392057019768,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.3125005039184679,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_3_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.3.dPresentAge",
+            "fValue": 6.423839380743254,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_3_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.3.dFinalFlux",
+            "fValue": 188.16244505528567,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_4_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.4.daAgeGrid,index:mean",
+            "fValue": 3.3910973212978837,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5819181159766325,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_4_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.4.daFlux,index:mean",
+            "fValue": 157.65111831771338,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.37465780926925973,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_4_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.4.dPresentAge",
+            "fValue": 6.777097321297884,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_4_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.4.dFinalFlux",
+            "fValue": 224.54832342734315,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_5_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.5.daAgeGrid,index:mean",
+            "fValue": 3.606810305135581,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5818553035108581,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_5_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.5.daFlux,index:mean",
+            "fValue": 182.96079101560196,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.4197085084134238,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_5_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.5.dPresentAge",
+            "fValue": 7.207810305135581,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_5_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.5.dFinalFlux",
+            "fValue": 264.7311877976754,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_6_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.6.daAgeGrid,index:mean",
+            "fValue": 3.1547819539583406,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.58191075440987,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_6_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.6.daFlux,index:mean",
+            "fValue": 220.52596446752136,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.36417445331632226,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_6_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.6.dPresentAge",
+            "fValue": 6.304781953958341,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_6_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.6.dFinalFlux",
+            "fValue": 302.43392571178504,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_7_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.7.daAgeGrid,index:mean",
+            "fValue": 4.234914805898326,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.582255399974453,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_7_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.7.daFlux,index:mean",
+            "fValue": 273.4876762237145,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.2985748028740513,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_7_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.7.dPresentAge",
+            "fValue": 8.465914805898326,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_7_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.7.dFinalFlux",
+            "fValue": 341.56776985246194,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_8_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.8.daAgeGrid,index:mean",
+            "fValue": 3.7522126815402457,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5821398276272606,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_8_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.8.daFlux,index:mean",
+            "fValue": 291.167500599054,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.3058180689662118,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_8_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.8.dPresentAge",
+            "fValue": 7.500212681540246,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_8_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.8.dFinalFlux",
+            "fValue": 377.0632413290609,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_9_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.9.daAgeGrid,index:mean",
+            "fValue": 3.7533961257796107,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5822668214862128,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_9_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.9.daFlux,index:mean",
+            "fValue": 300.04957591339996,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.35182344997084447,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_9_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.9.dPresentAge",
+            "fValue": 7.50339612577961,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_9_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.9.dFinalFlux",
+            "fValue": 415.4180562837572,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_10_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.10.daAgeGrid,index:mean",
+            "fValue": 3.5873422237665693,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.58200748156789,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_10_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.10.daFlux,index:mean",
+            "fValue": 364.07253450474855,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.2863799691718822,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_10_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.10.dPresentAge",
+            "fValue": 7.169842223766569,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_10_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.10.dFinalFlux",
+            "fValue": 472.5912982142782,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_11_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.11.daAgeGrid,index:mean",
+            "fValue": 3.5210176716234427,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5819636235448785,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_11_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.11.daFlux,index:mean",
+            "fValue": 410.5445094686944,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.27424978161354774,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_11_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.11.dPresentAge",
+            "fValue": 7.037017671623443,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_11_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.11.dFinalFlux",
+            "fValue": 520.3179275180097,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_12_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.12.daAgeGrid,index:mean",
+            "fValue": 3.7058866701739177,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5821042865175934,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_12_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.12.daFlux,index:mean",
+            "fValue": 420.71450882537255,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.38468135235293155,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_12_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.12.dPresentAge",
+            "fValue": 7.407386670173918,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_12_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.12.dFinalFlux",
+            "fValue": 577.9318645069159,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_13_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.13.daAgeGrid,index:mean",
+            "fValue": 3.236996479168537,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5818945675659308,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_13_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.13.daFlux,index:mean",
+            "fValue": 483.1457190392716,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.35185183997033953,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_13_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.13.dPresentAge",
+            "fValue": 6.4689964791685375,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_13_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.13.dFinalFlux",
+            "fValue": 649.142898830821,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_14_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.14.daAgeGrid,index:mean",
+            "fValue": 2.8656473504479765,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5820523707193362,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_14_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.14.daFlux,index:mean",
+            "fValue": 506.2917040077429,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.4005796753345297,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_14_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.14.dPresentAge",
+            "fValue": 5.727647350447976,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_14_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.14.dFinalFlux",
+            "fValue": 722.3728718737266,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_15_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.15.daAgeGrid,index:mean",
+            "fValue": 4.046482294116449,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5820045550771035,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_15_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.15.daFlux,index:mean",
+            "fValue": 618.7100908090724,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.2681017905360834,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_15_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.15.dPresentAge",
+            "fValue": 8.087482294116448,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_15_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.15.dFinalFlux",
+            "fValue": 806.9672648923627,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_16_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.16.daAgeGrid,index:mean",
+            "fValue": 3.7609572056175486,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5819484987618069,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_16_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.16.daFlux,index:mean",
+            "fValue": 659.4519171794907,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.3354923980518788,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_16_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.16.dPresentAge",
+            "fValue": 7.516457205617549,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_16_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.16.dFinalFlux",
+            "fValue": 897.4792263153047,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_17_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.17.daAgeGrid,index:mean",
+            "fValue": 3.3635359219502647,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.581921576228418,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_17_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.17.daFlux,index:mean",
+            "fValue": 689.9580617725254,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.3908155237352918,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_17_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.17.dPresentAge",
+            "fValue": 6.722035921950265,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_17_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.17.dFinalFlux",
+            "fValue": 985.3336971466916,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_18_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.18.daAgeGrid,index:mean",
+            "fValue": 3.8648526497302678,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5822885845103725,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_18_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.18.daFlux,index:mean",
+            "fValue": 815.5168375446676,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.36312493079878244,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_18_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.18.dPresentAge",
+            "fValue": 7.726352649730267,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_18_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.18.dFinalFlux",
+            "fValue": 1112.160222419339,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_19_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.19.daAgeGrid,index:mean",
+            "fValue": 3.4586867432958526,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5818359166836121,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_19_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.19.daFlux,index:mean",
+            "fValue": 1019.5297895032725,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.2637402288473026,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_19_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.19.dPresentAge",
+            "fValue": 6.911686743295854,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_19_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.19.dFinalFlux",
+            "fValue": 1283.9390781347934,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_20_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.20.daAgeGrid,index:mean",
+            "fValue": 3.5676947463765236,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5820272402843398,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_20_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.20.daFlux,index:mean",
+            "fValue": 1180.7963579031057,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.2829683442015346,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_20_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.20.dPresentAge",
+            "fValue": 7.130694746376524,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_20_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.20.dFinalFlux",
+            "fValue": 1493.321999515758,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_21_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.21.daAgeGrid,index:mean",
+            "fValue": 3.5005289450769466,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5821233730528884,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_21_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.21.daFlux,index:mean",
+            "fValue": 1410.8342099431623,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.348218565758129,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_21_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.21.dPresentAge",
+            "fValue": 6.997028945076946,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_21_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.21.dFinalFlux",
+            "fValue": 1868.1228491012373,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_22_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.22.daAgeGrid,index:mean",
+            "fValue": 3.591612844010129,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5821267699754019,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_22_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.22.daFlux,index:mean",
+            "fValue": 1808.0577772498243,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.3183578866882084,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_22_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.22.dPresentAge",
+            "fValue": 7.179112844010129,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_22_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.22.dFinalFlux",
+            "fValue": 2384.384660697081,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_23_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.23.daAgeGrid,index:mean",
+            "fValue": 3.3729637267840205,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.5822820573010079,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_23_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.23.daFlux,index:mean",
+            "fValue": 2798.198988022607,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.3042938673861762,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_23_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.23.dPresentAge",
+            "fValue": 6.74296372678402,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_23_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.23.dFinalFlux",
+            "fValue": 3541.3879875810267,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_24_daAgeGridMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.24.daAgeGrid,index:mean",
+            "fValue": 3.607911040465659,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.582000850224245,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_24_daFluxMean",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.24.daFlux,index:mean",
+            "fValue": 34924.747641876995,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 160,
+            "fObservedCv": 0.3700835859914076,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_24_dPresentAge",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.24.dPresentAge",
+            "fValue": 7.21091104046566,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "flistShownTrajectories_24_dFinalFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:listShownTrajectories.24.dFinalFlux",
+            "fValue": 46498.69774149162,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdFractionByAgeLowerBound",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dFractionByAgeLowerBound",
+            "fValue": 0.9692414612978606,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdElasticityNearPresent",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dElasticityNearPresent",
+            "fValue": 0.15003218203917,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdAgeContributionDex",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dAgeContributionDex",
+            "fValue": 0.007022690759056403,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fdShorelineEarthFlux",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:dShorelineEarthFlux",
+            "fValue": 51.43,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fiTrajectories",
+            "sDataFile": "accumulationHistory.json",
+            "sAccessPath": "key:iTrajectories",
+            "fValue": 2600.0,
+            "sUnit": "",
+            "fRtol": 1e-06
+        }
+    ],
+    "sGenerator": "deterministic",
+    "sContentDigest": "087bb9d98f6dfd87d7246af8185ab342b673b67b97900f68a67cde7cb8664bf3"
+}

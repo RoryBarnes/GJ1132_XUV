@@ -1,0 +1,129 @@
+{
+    "fDefaultRtol": 1e-06,
+    "sStochasticityClassification": "stochastic",
+    "listStandards": [
+        {
+            "sName": "fobserved_log_lx_lbolMean",
+            "sDataFile": "activityConsistency.json",
+            "sAccessPath": "key:observed_log_lx_lbol,index:mean",
+            "fValue": -2.5697272589187232,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2,
+            "fObservedCv": 1.499243807116949,
+            "fRtol": 3.1803763879929923
+        },
+        {
+            "sName": "fpredicted_log_lx_lbolMean",
+            "sDataFile": "activityConsistency.json",
+            "sAccessPath": "key:predicted_log_lx_lbol,index:mean",
+            "fValue": -2.375552272924076,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2,
+            "fObservedCv": 1.5463562439575909,
+            "fRtol": 3.2803169586977146
+        },
+        {
+            "sName": "fz_offset_priorMean",
+            "sDataFile": "activityConsistency.json",
+            "sAccessPath": "key:z_offset.prior,index:mean",
+            "fValue": 0.5,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2,
+            "fObservedCv": 1.4142135623730951,
+            "fRtol": 3.0
+        },
+        {
+            "sName": "fobserved_log_lxuv_lbol_via_musclesMean",
+            "sDataFile": "activityConsistency.json",
+            "sAccessPath": "key:observed_log_lxuv_lbol_via_muscles,index:mean",
+            "fValue": -2.0015038922948953,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2,
+            "fObservedCv": 1.485439076872635,
+            "fRtol": 3.1510921328883765
+        },
+        {
+            "sName": "fcol0Mean",
+            "sDataFile": "zOffsetSamples.txt",
+            "sAccessPath": "column:col0,index:mean",
+            "fValue": -0.6317753979620966,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 99944,
+            "fObservedCv": 0.9649225753790929,
+            "fRtol": 0.009156623525367617
+        },
+        {
+            "sName": "fcol0Std",
+            "sDataFile": "zOffsetSamples.txt",
+            "sAccessPath": "column:col0,index:std",
+            "fValue": 0.6096143440627375,
+            "sUnit": "",
+            "sMetricKind": "std",
+            "iSampleSize": 99944,
+            "fObservedCv": 0.9649225753790929,
+            "fRtol": 0.013420233176638688
+        },
+        {
+            "sName": "fcol0P5",
+            "sDataFile": "zOffsetSamples.txt",
+            "sAccessPath": "column:col0,index:p5",
+            "fValue": -1.6605724901975891,
+            "sUnit": "",
+            "sMetricKind": "percentile_5",
+            "iSampleSize": 99944,
+            "fObservedCv": 0.9649225753790929,
+            "fRtol": 0.003012411234547697
+        },
+        {
+            "sName": "fcol0P25",
+            "sDataFile": "zOffsetSamples.txt",
+            "sAccessPath": "column:col0,index:p25",
+            "fValue": -0.9619697369746533,
+            "sUnit": "",
+            "sMetricKind": "percentile_25",
+            "iSampleSize": 99944,
+            "fObservedCv": 0.9649225753790929,
+            "fRtol": 0.010331527098728784
+        },
+        {
+            "sName": "fcol0P50",
+            "sDataFile": "zOffsetSamples.txt",
+            "sAccessPath": "column:col0,index:p50",
+            "fValue": -0.5934611150083697,
+            "sUnit": "",
+            "sMetricKind": "percentile_50",
+            "iSampleSize": 99944,
+            "fObservedCv": 0.9649225753790929,
+            "fRtol": 0.01933762031612985
+        },
+        {
+            "sName": "fcol0P75",
+            "sDataFile": "zOffsetSamples.txt",
+            "sAccessPath": "column:col0,index:p75",
+            "fValue": -0.24728628166942315,
+            "sUnit": "",
+            "sMetricKind": "percentile_75",
+            "iSampleSize": 99944,
+            "fObservedCv": 0.9649225753790929,
+            "fRtol": 0.04019073091566299
+        },
+        {
+            "sName": "fcol0P95",
+            "sDataFile": "zOffsetSamples.txt",
+            "sAccessPath": "column:col0,index:p95",
+            "fValue": 0.2613041559676709,
+            "sUnit": "",
+            "sMetricKind": "percentile_95",
+            "iSampleSize": 99944,
+            "fObservedCv": 0.9649225753790929,
+            "fRtol": 0.019143695616808183
+        }
+    ],
+    "sGenerator": "deterministic",
+    "sContentDigest": "1b8c156389d20b544469044e23f3b59235c7d58086d4a509f640d2ae1cd7fafe"
+}

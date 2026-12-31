@@ -50,7 +50,9 @@ def fnFormatComparisonAxes():
                fontsize=14)
     plt.yticks(fontsize=14)
     plt.legend(loc='lower left', fontsize=14)
-    plt.annotate(r'M = 0.5 M$_\odot$', [2e33, 2.5e-3], fontsize=14)
+    plt.annotate(r'M = 0.5 M$_\odot$', (0.97, 0.95),
+                 xycoords='axes fraction', ha='right', va='top',
+                 fontsize=14)
 
 
 def fnPlot(daParams, dMass=0.5, sFilename='ffd_comp.png'):

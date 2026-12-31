@@ -1,26 +1,294 @@
 {
   "sDirectory": "KeplerFFDCorner",
   "sLabel": "A01",
-  "iExitStatus": 0,
-  "fTimestamp": 1780344443.018567,
-  "sRunAtUtc": "2026-06-01T20:07:23Z",
-  "iCollected": 46,
-  "dictCategories": {
-    "integrity": {
-      "iPassed": 21,
-      "iFailed": 0
+  "dictRuns": {
+    "462709c43baf491a80f4822eca98a503": {
+      "fTimestamp": 1796845475.729302,
+      "sRunAtUtc": "2026-12-09T19:44:35Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "KeplerFFDCorner/flare_mcmc_samples.npy": "87bcafab12cdc0b8900bd021e982ad605aee0ac4",
+        "KeplerFFDCorner/kepler_ffd_posterior_stats.json": "be5909a392f552758630c70b9ee5356eadb0d070",
+        "Plot/CornerVariableSlope.pdf": "3cc5c72d98c903cfeb2e5c06d7d8a4ef341ee7c6"
+      },
+      "dictInputHashes": {}
     },
-    "qualitative": {
-      "iPassed": 3,
-      "iFailed": 0
+    "b3851ce74df24f648e97b5e76f3199b0": {
+      "fTimestamp": 1796845476.2475536,
+      "sRunAtUtc": "2026-12-09T19:44:36Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "KeplerFFDCorner/flare_mcmc_samples.npy": "87bcafab12cdc0b8900bd021e982ad605aee0ac4",
+        "KeplerFFDCorner/kepler_ffd_posterior_stats.json": "be5909a392f552758630c70b9ee5356eadb0d070",
+        "Plot/CornerVariableSlope.pdf": "3cc5c72d98c903cfeb2e5c06d7d8a4ef341ee7c6"
+      },
+      "dictInputHashes": {}
     },
-    "quantitative": {
-      "iPassed": 22,
-      "iFailed": 0
+    "ad0d98de61b34f0e96092dd4f0bda637": {
+      "fTimestamp": 1796845476.796117,
+      "sRunAtUtc": "2026-12-09T19:44:36Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "KeplerFFDCorner/flare_mcmc_samples.npy": "87bcafab12cdc0b8900bd021e982ad605aee0ac4",
+        "KeplerFFDCorner/kepler_ffd_posterior_stats.json": "be5909a392f552758630c70b9ee5356eadb0d070",
+        "Plot/CornerVariableSlope.pdf": "3cc5c72d98c903cfeb2e5c06d7d8a4ef341ee7c6"
+      },
+      "dictInputHashes": {}
     }
   },
-  "dictOutputHashes": {
-    "KeplerFfdCorner/flare_mcmc_samples.npy": "87bcafab12cdc0b8900bd021e982ad605aee0ac4",
-    "KeplerFfdCorner/kepler_ffd_posterior_stats.json": "a02ed81289719faf2c768948bbd7db31784cbf37"
-  }
+  "dictTestFiles": {
+    "test_integrity.py": {
+      "listNodeIds": [
+        "tests/test_integrity.py::TestFilesExistAndNonEmpty::test_samples_file_exists",
+        "tests/test_integrity.py::TestFilesExistAndNonEmpty::test_posterior_stats_file_exists",
+        "tests/test_integrity.py::TestSamplesLoadable::test_loads_as_numpy_array",
+        "tests/test_integrity.py::TestSamplesLoadable::test_dtype_is_float",
+        "tests/test_integrity.py::TestSamplesLoadable::test_shape_is_2d",
+        "tests/test_integrity.py::TestSamplesLoadable::test_has_6_parameters",
+        "tests/test_integrity.py::TestSamplesLoadable::test_has_positive_num_samples",
+        "tests/test_integrity.py::TestSamplesLoadable::test_no_nan_values",
+        "tests/test_integrity.py::TestSamplesLoadable::test_no_inf_values",
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_loads_as_dict",
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_has_medians_key",
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_has_covariance_key",
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_has_num_samples_key",
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_medians_length_is_6",
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_medians_are_finite",
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_covariance_matrix_shape",
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_covariance_matrix_no_nan",
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_covariance_matrix_no_inf",
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_covariance_matrix_is_symmetric",
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_num_samples_is_positive_int",
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_num_samples_matches_npy"
+      ],
+      "dictOutcomes": {
+        "tests/test_integrity.py::TestFilesExistAndNonEmpty::test_samples_file_exists": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestFilesExistAndNonEmpty::test_posterior_stats_file_exists": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestSamplesLoadable::test_loads_as_numpy_array": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestSamplesLoadable::test_dtype_is_float": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestSamplesLoadable::test_shape_is_2d": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestSamplesLoadable::test_has_6_parameters": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestSamplesLoadable::test_has_positive_num_samples": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestSamplesLoadable::test_no_nan_values": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestSamplesLoadable::test_no_inf_values": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_loads_as_dict": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_has_medians_key": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_has_covariance_key": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_has_num_samples_key": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_medians_length_is_6": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_medians_are_finite": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_covariance_matrix_shape": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_covariance_matrix_no_nan": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_covariance_matrix_no_inf": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_covariance_matrix_is_symmetric": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_num_samples_is_positive_int": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        },
+        "tests/test_integrity.py::TestPosteriorStatsLoadable::test_num_samples_matches_npy": {
+          "sOutcome": "passed",
+          "sRunId": "462709c43baf491a80f4822eca98a503"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_qualitative.py": {
+      "listNodeIds": [
+        "tests/test_qualitative.py::test_posterior_stats_has_daMedians",
+        "tests/test_qualitative.py::test_posterior_stats_has_daCovarianceMatrix",
+        "tests/test_qualitative.py::test_posterior_stats_has_iNumSamples"
+      ],
+      "dictOutcomes": {
+        "tests/test_qualitative.py::test_posterior_stats_has_daMedians": {
+          "sOutcome": "passed",
+          "sRunId": "b3851ce74df24f648e97b5e76f3199b0"
+        },
+        "tests/test_qualitative.py::test_posterior_stats_has_daCovarianceMatrix": {
+          "sOutcome": "passed",
+          "sRunId": "b3851ce74df24f648e97b5e76f3199b0"
+        },
+        "tests/test_qualitative.py::test_posterior_stats_has_iNumSamples": {
+          "sOutcome": "passed",
+          "sRunId": "b3851ce74df24f648e97b5e76f3199b0"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_quantitative.py": {
+      "listNodeIds": [
+        "tests/test_quantitative.py::test_quantitative_benchmark[fflare_mcmc_samplesMean]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fflare_mcmc_samplesMin]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fflare_mcmc_samplesMax]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0First]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0Last]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol1First]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol1Last]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol2First]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol2Last]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol3First]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol3Last]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol4First]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol4Last]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol5First]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol5Last]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_0]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_1]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_2]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_3]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_4]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_5]",
+        "tests/test_quantitative.py::test_quantitative_benchmark[fiNumSamples]"
+      ],
+      "dictOutcomes": {
+        "tests/test_quantitative.py::test_quantitative_benchmark[fflare_mcmc_samplesMean]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fflare_mcmc_samplesMin]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fflare_mcmc_samplesMax]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0First]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol0Last]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol1First]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol1Last]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol2First]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol2Last]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol3First]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol3Last]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol4First]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol4Last]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol5First]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fcol5Last]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_0]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_1]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_2]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_3]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_4]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_5]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        },
+        "tests/test_quantitative.py::test_quantitative_benchmark[fiNumSamples]": {
+          "sOutcome": "passed",
+          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+        }
+      },
+      "dictCollectionError": null
+    }
+  },
+  "dictLegacyCategories": {},
+  "dictUnattributedFailure": null
 }

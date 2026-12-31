@@ -1,0 +1,274 @@
+{
+    "fDefaultRtol": 1e-06,
+    "sStochasticityClassification": "deterministic",
+    "listStandards": [
+        {
+            "sName": "fcol0Mean",
+            "sDataFile": "cumulativeXuvFluxSamplesZPopulation.txt",
+            "sAccessPath": "column:col0,index:mean",
+            "fValue": 1009.0126052490351,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 3100,
+            "fObservedCv": 1.743576460187554,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fcol0Mean",
+            "sDataFile": "cumulativeXuvFluxSamplesZInformed.txt",
+            "sAccessPath": "column:col0,index:mean",
+            "fValue": 464.71260725764813,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 3100,
+            "fObservedCv": 0.8234362456486959,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fcol0Mean",
+            "sDataFile": "cumulativeXuvFluxSamplesZPanchromatic.txt",
+            "sAccessPath": "column:col0,index:mean",
+            "fValue": 374.4346393304601,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2900,
+            "fObservedCv": 0.329700821750401,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fcol0Mean",
+            "sDataFile": "cumulativeXuvFluxSamplesZExact.txt",
+            "sAccessPath": "column:col0,index:mean",
+            "fValue": 333.82341243473206,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 3000,
+            "fObservedCv": 0.2327450950520951,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fcol0Mean",
+            "sDataFile": "cumulativeXuvFluxSamplesFlaresZPopulation.txt",
+            "sAccessPath": "column:col0,index:mean",
+            "fValue": 1165.0325895071542,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2200,
+            "fObservedCv": 1.5693410986915937,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fcol0Mean",
+            "sDataFile": "cumulativeXuvFluxSamplesFlaresZInformed.txt",
+            "sAccessPath": "column:col0,index:mean",
+            "fValue": 625.6624905783079,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2800,
+            "fObservedCv": 0.6102229396519706,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fcol0Mean",
+            "sDataFile": "cumulativeXuvFluxSamplesFlaresZExact.txt",
+            "sAccessPath": "column:col0,index:mean",
+            "fValue": 492.8819444778874,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 3000,
+            "fObservedCv": 0.1613637709063094,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleRotationOnly_count",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleRotationOnly.count",
+            "fValue": 3100.0,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleRotationOnly_mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleRotationOnly.mean",
+            "fValue": 1009.0126052490351,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleRotationOnly_ci95Mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleRotationOnly.ci95,index:mean",
+            "fValue": 2243.002501746235,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2,
+            "fObservedCv": 1.3640631915481507,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleLxuvInformed_count",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleLxuvInformed.count",
+            "fValue": 3100.0,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleLxuvInformed_mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleLxuvInformed.mean",
+            "fValue": 464.71260725764813,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleLxuvInformed_ci95Mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleLxuvInformed.ci95,index:mean",
+            "fValue": 809.9091679941654,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2,
+            "fObservedCv": 1.2584690685882272,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleBarnesRotationOnly_count",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleBarnesRotationOnly.count",
+            "fValue": 2200.0,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleBarnesRotationOnly_mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleBarnesRotationOnly.mean",
+            "fValue": 1165.0325895071542,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleBarnesRotationOnly_ci95Mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleBarnesRotationOnly.ci95,index:mean",
+            "fValue": 2479.6924507430294,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2,
+            "fObservedCv": 1.2793856139934143,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleBarnesLxuvInformed_count",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleBarnesLxuvInformed.count",
+            "fValue": 2800.0,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleBarnesLxuvInformed_mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleBarnesLxuvInformed.mean",
+            "fValue": 625.6624905783079,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleBarnesLxuvInformed_ci95Mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleBarnesLxuvInformed.ci95,index:mean",
+            "fValue": 968.5959123458452,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2,
+            "fObservedCv": 1.0575696523418685,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleLxuvExact_count",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleLxuvExact.count",
+            "fValue": 3000.0,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleLxuvExact_mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleLxuvExact.mean",
+            "fValue": 333.82341243473206,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleLxuvExact_ci95Mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleLxuvExact.ci95,index:mean",
+            "fValue": 357.67375639922324,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2,
+            "fObservedCv": 0.6073002919008105,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleLxuvPanchromatic_count",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleLxuvPanchromatic.count",
+            "fValue": 2900.0,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleLxuvPanchromatic_mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleLxuvPanchromatic.mean",
+            "fValue": 374.4346393304601,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleLxuvPanchromatic_ci95Mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleLxuvPanchromatic.ci95,index:mean",
+            "fValue": 423.0188151993791,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2,
+            "fObservedCv": 0.804104830551383,
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleBarnesLxuvExact_count",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleBarnesLxuvExact.count",
+            "fValue": 3000.0,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleBarnesLxuvExact_mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleBarnesLxuvExact.mean",
+            "fValue": 492.8819444778874,
+            "sUnit": "",
+            "fRtol": 1e-06
+        },
+        {
+            "sName": "fEngleBarnesLxuvExact_ci95Mean",
+            "sDataFile": "cumulativeXuvStats.json",
+            "sAccessPath": "key:EngleBarnesLxuvExact.ci95,index:mean",
+            "fValue": 516.6650511604851,
+            "sUnit": "",
+            "sMetricKind": "mean",
+            "iSampleSize": 2,
+            "fObservedCv": 0.4313014215073106,
+            "fRtol": 1e-06
+        }
+    ],
+    "sGenerator": "deterministic",
+    "sContentDigest": "69ba01c875d60d6312e4fd7b3d1adb05d763807584ea9b3615a6082dd8c98f08"
+}

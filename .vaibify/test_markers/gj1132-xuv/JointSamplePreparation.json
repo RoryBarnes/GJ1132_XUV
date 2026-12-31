@@ -2,15 +2,35 @@
   "sDirectory": "JointSamplePreparation",
   "sLabel": "A07",
   "dictRuns": {
-    "636b708cc30142139615dd4289be91bb": {
-      "fTimestamp": 1794094553.1573522,
-      "sRunAtUtc": "2026-11-07T23:35:53Z",
+    "d4ff12397fa4488ea8598492ba01188b": {
+      "fTimestamp": 1796845596.8141227,
+      "sRunAtUtc": "2026-12-09T19:46:36Z",
       "iExitStatus": 0,
       "dictOutputHashes": {
         "JointSamplePreparation/jointSampleMidLate.json": "c6a02e58460200fb17dc0c9437631c073be47bfa",
         "JointSamplePreparation/jointSampleEarly.json": "0bd40bb83f34fd11fff70e75c6eb1ceefca8db4f"
       },
-      "dictInputHashes": {}
+      "dictInputHashes": {
+        "JointSamplePreparation/paperTables/earlyMXray.csv": "86872d2d8a85fdbf10e2b6795b99fe25610e3b6b",
+        "JointSamplePreparation/paperTables/midlateMXray.csv": "ab6fdb4eac14e1303b5ed4c14eef29123ef796c9",
+        "JointSamplePreparation/paperTables/rotationEarlyM.csv": "d58d5cbbfcb35c038857917e5c822ea6e779a521",
+        "JointSamplePreparation/paperTables/rotationMidM.csv": "aade674c79b7012ccf55de207a01c60eb2367195"
+      }
+    },
+    "67cbec1489bb430db9df409358a4303a": {
+      "fTimestamp": 1798495601.3975213,
+      "sRunAtUtc": "2026-12-28T22:06:41Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "JointSamplePreparation/jointSampleMidLate.json": "c6a02e58460200fb17dc0c9437631c073be47bfa",
+        "JointSamplePreparation/jointSampleEarly.json": "0bd40bb83f34fd11fff70e75c6eb1ceefca8db4f"
+      },
+      "dictInputHashes": {
+        "JointSamplePreparation/paperTables/earlyMXray.csv": "86872d2d8a85fdbf10e2b6795b99fe25610e3b6b",
+        "JointSamplePreparation/paperTables/midlateMXray.csv": "ab6fdb4eac14e1303b5ed4c14eef29123ef796c9",
+        "JointSamplePreparation/paperTables/rotationEarlyM.csv": "d58d5cbbfcb35c038857917e5c822ea6e779a521",
+        "JointSamplePreparation/paperTables/rotationMidM.csv": "aade674c79b7012ccf55de207a01c60eb2367195"
+      }
     }
   },
   "dictTestFiles": {
@@ -22,11 +42,38 @@
       "dictOutcomes": {
         "tests/test_sample_integrity.py::test_joint_samples_composition": {
           "sOutcome": "passed",
-          "sRunId": "636b708cc30142139615dd4289be91bb"
+          "sRunId": "d4ff12397fa4488ea8598492ba01188b"
         },
         "tests/test_sample_integrity.py::test_fit_filter_reproduces_paper_composition": {
           "sOutcome": "passed",
-          "sRunId": "636b708cc30142139615dd4289be91bb"
+          "sRunId": "d4ff12397fa4488ea8598492ba01188b"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_quantitative_jointSamplePreparation.py": {
+      "listNodeIds": [
+        "tests/test_quantitative_jointSamplePreparation.py::test_record_count_matches_standard[jointSampleMidLate.json]",
+        "tests/test_quantitative_jointSamplePreparation.py::test_record_count_matches_standard[jointSampleEarly.json]",
+        "tests/test_quantitative_jointSamplePreparation.py::test_tabulated_values_match_standards[jointSampleMidLate.json]",
+        "tests/test_quantitative_jointSamplePreparation.py::test_tabulated_values_match_standards[jointSampleEarly.json]"
+      ],
+      "dictOutcomes": {
+        "tests/test_quantitative_jointSamplePreparation.py::test_record_count_matches_standard[jointSampleMidLate.json]": {
+          "sOutcome": "passed",
+          "sRunId": "67cbec1489bb430db9df409358a4303a"
+        },
+        "tests/test_quantitative_jointSamplePreparation.py::test_record_count_matches_standard[jointSampleEarly.json]": {
+          "sOutcome": "passed",
+          "sRunId": "67cbec1489bb430db9df409358a4303a"
+        },
+        "tests/test_quantitative_jointSamplePreparation.py::test_tabulated_values_match_standards[jointSampleMidLate.json]": {
+          "sOutcome": "passed",
+          "sRunId": "67cbec1489bb430db9df409358a4303a"
+        },
+        "tests/test_quantitative_jointSamplePreparation.py::test_tabulated_values_match_standards[jointSampleEarly.json]": {
+          "sOutcome": "passed",
+          "sRunId": "67cbec1489bb430db9df409358a4303a"
         }
       },
       "dictCollectionError": null

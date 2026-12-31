@@ -2,14 +2,36 @@
   "sDirectory": "ActivityConsistencyCheck",
   "sLabel": "A12",
   "dictRuns": {
-    "0974141235874671a09340e57b5d49a9": {
-      "fTimestamp": 1794339646.9616878,
-      "sRunAtUtc": "2026-11-10T19:40:46Z",
+    "3180eaffc00543289dc837dfb5bdec08": {
+      "fTimestamp": 1797556491.9258718,
+      "sRunAtUtc": "2026-12-18T01:14:51Z",
       "iExitStatus": 0,
       "dictOutputHashes": {
-        "ActivityConsistencyCheck/activityConsistency.json": "53bd5652077692dcac856982bdc4d8b1e0c5942c",
-        "ActivityConsistencyCheck/zOffsetSamples.txt": "e37ee7c8579751f785f056bc3f73dbf3d730579b",
-        "Plot/ActivityConsistency.pdf": "fd2d586614fce3217f295520b51640a0014d4d2d"
+        "ActivityConsistencyCheck/activityConsistency.json": "d8a984b7dc92344597b87af922d4265b4b6cbb2f",
+        "ActivityConsistencyCheck/zOffsetSamples.txt": "c638cdb5e2b9a203fb6234655c1406d9596bdc9f",
+        "Plot/ActivityConsistency.pdf": "04236a7d3255f376e023c289e53ca8759bf920ba"
+      },
+      "dictInputHashes": {}
+    },
+    "cbb15521f2eb4945917d68262d0bc58b": {
+      "fTimestamp": 1798495472.2800946,
+      "sRunAtUtc": "2026-12-28T22:04:32Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "ActivityConsistencyCheck/activityConsistency.json": "d8a984b7dc92344597b87af922d4265b4b6cbb2f",
+        "ActivityConsistencyCheck/zOffsetSamples.txt": "c638cdb5e2b9a203fb6234655c1406d9596bdc9f",
+        "Plot/ActivityConsistency.pdf": "04236a7d3255f376e023c289e53ca8759bf920ba"
+      },
+      "dictInputHashes": {}
+    },
+    "20c7194dee9740f5a6df516ecf2e3322": {
+      "fTimestamp": 1798495476.318003,
+      "sRunAtUtc": "2026-12-28T22:04:36Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "ActivityConsistencyCheck/activityConsistency.json": "d8a984b7dc92344597b87af922d4265b4b6cbb2f",
+        "ActivityConsistencyCheck/zOffsetSamples.txt": "c638cdb5e2b9a203fb6234655c1406d9596bdc9f",
+        "Plot/ActivityConsistency.pdf": "04236a7d3255f376e023c289e53ca8759bf920ba"
       },
       "dictInputHashes": {}
     }
@@ -24,15 +46,89 @@
       "dictOutcomes": {
         "tests/test_integrity.py::test_z_offset_samples_finite_and_plausible": {
           "sOutcome": "passed",
-          "sRunId": "0974141235874671a09340e57b5d49a9"
+          "sRunId": "3180eaffc00543289dc837dfb5bdec08"
         },
         "tests/test_integrity.py::test_summary_is_internally_consistent": {
           "sOutcome": "passed",
-          "sRunId": "0974141235874671a09340e57b5d49a9"
+          "sRunId": "3180eaffc00543289dc837dfb5bdec08"
         },
         "tests/test_integrity.py::test_conditional_offset_reproduces_the_measurement": {
           "sOutcome": "passed",
-          "sRunId": "0974141235874671a09340e57b5d49a9"
+          "sRunId": "3180eaffc00543289dc837dfb5bdec08"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_qualitative_activityConsistencyCheck.py": {
+      "listNodeIds": [
+        "tests/test_qualitative_activityConsistencyCheck.py::test_qualitative_check[activityConsistency.json]"
+      ],
+      "dictOutcomes": {
+        "tests/test_qualitative_activityConsistencyCheck.py::test_qualitative_check[activityConsistency.json]": {
+          "sOutcome": "passed",
+          "sRunId": "cbb15521f2eb4945917d68262d0bc58b"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_quantitative_activityConsistencyCheck.py": {
+      "listNodeIds": [
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fobserved_log_lx_lbolMean]",
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fpredicted_log_lx_lbolMean]",
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fz_offset_priorMean]",
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fobserved_log_lxuv_lbol_via_musclesMean]",
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0Mean]",
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0Std]",
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P5]",
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P25]",
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P50]",
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P75]",
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P95]"
+      ],
+      "dictOutcomes": {
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fobserved_log_lx_lbolMean]": {
+          "sOutcome": "passed",
+          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+        },
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fpredicted_log_lx_lbolMean]": {
+          "sOutcome": "passed",
+          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+        },
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fz_offset_priorMean]": {
+          "sOutcome": "passed",
+          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+        },
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fobserved_log_lxuv_lbol_via_musclesMean]": {
+          "sOutcome": "passed",
+          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+        },
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0Mean]": {
+          "sOutcome": "passed",
+          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+        },
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0Std]": {
+          "sOutcome": "passed",
+          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+        },
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P5]": {
+          "sOutcome": "passed",
+          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+        },
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P25]": {
+          "sOutcome": "passed",
+          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+        },
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P50]": {
+          "sOutcome": "passed",
+          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+        },
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P75]": {
+          "sOutcome": "passed",
+          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+        },
+        "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P95]": {
+          "sOutcome": "passed",
+          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
         }
       },
       "dictCollectionError": null

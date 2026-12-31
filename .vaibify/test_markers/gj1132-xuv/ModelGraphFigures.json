@@ -1,14 +1,34 @@
 {
   "sDirectory": "ModelGraphFigures",
-  "sLabel": "A20",
+  "sLabel": "A22",
   "dictRuns": {
-    "3ffd3d3a6aca40e7b15efb2d4ed80830": {
-      "fTimestamp": 1794311931.1368632,
-      "sRunAtUtc": "2026-11-10T11:58:51Z",
+    "1dc8d73a74174ab289de253bb390a2a0": {
+      "fTimestamp": 1796950448.4153593,
+      "sRunAtUtc": "2026-12-11T00:54:08Z",
       "iExitStatus": 0,
       "dictOutputHashes": {
         "ModelGraphFigures/probabilisticGraphicalModelStructure.json": "b2cb3a321d78c804a842f292f13df5158b6e4e10",
-        "Plot/ProbabilisticGraphicalModel.pdf": "4e09116db059df1e2d1b36417cda2eb0bafffbac"
+        "Plot/ProbabilisticGraphicalModel.pdf": "8a723f8209c719360abdc8f22ac36f91015b2ab9"
+      },
+      "dictInputHashes": {}
+    },
+    "a4bd6ddaf7a14ba59c911de37f0eb486": {
+      "fTimestamp": 1798495482.7207687,
+      "sRunAtUtc": "2026-12-28T22:04:42Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "ModelGraphFigures/probabilisticGraphicalModelStructure.json": "b2cb3a321d78c804a842f292f13df5158b6e4e10",
+        "Plot/ProbabilisticGraphicalModel.pdf": "8a723f8209c719360abdc8f22ac36f91015b2ab9"
+      },
+      "dictInputHashes": {}
+    },
+    "3274d0116cdf4288bd7393869039e822": {
+      "fTimestamp": 1798495485.8242018,
+      "sRunAtUtc": "2026-12-28T22:04:45Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "ModelGraphFigures/probabilisticGraphicalModelStructure.json": "b2cb3a321d78c804a842f292f13df5158b6e4e10",
+        "Plot/ProbabilisticGraphicalModel.pdf": "8a723f8209c719360abdc8f22ac36f91015b2ab9"
       },
       "dictInputHashes": {}
     }
@@ -24,19 +44,438 @@
       "dictOutcomes": {
         "tests/test_integrity.py::test_pgm_pdf_valid": {
           "sOutcome": "passed",
-          "sRunId": "3ffd3d3a6aca40e7b15efb2d4ed80830"
+          "sRunId": "1dc8d73a74174ab289de253bb390a2a0"
         },
         "tests/test_integrity.py::test_pgm_structure_consistent": {
           "sOutcome": "passed",
-          "sRunId": "3ffd3d3a6aca40e7b15efb2d4ed80830"
+          "sRunId": "1dc8d73a74174ab289de253bb390a2a0"
         },
         "tests/test_integrity.py::test_pgm_has_every_category": {
           "sOutcome": "passed",
-          "sRunId": "3ffd3d3a6aca40e7b15efb2d4ed80830"
+          "sRunId": "1dc8d73a74174ab289de253bb390a2a0"
         },
         "tests/test_integrity.py::test_pgm_categorization_table_present": {
           "sOutcome": "passed",
-          "sRunId": "3ffd3d3a6aca40e7b15efb2d4ed80830"
+          "sRunId": "1dc8d73a74174ab289de253bb390a2a0"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_qualitative_modelGraphFigures.py": {
+      "listNodeIds": [
+        "tests/test_qualitative_modelGraphFigures.py::test_qualitative_check[probabilisticGraphicalModelStructure.json]"
+      ],
+      "dictOutcomes": {
+        "tests/test_qualitative_modelGraphFigures.py::test_qualitative_check[probabilisticGraphicalModelStructure.json]": {
+          "sOutcome": "passed",
+          "sRunId": "a4bd6ddaf7a14ba59c911de37f0eb486"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_quantitative_modelGraphFigures.py": {
+      "listNodeIds": [
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_0_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_0_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_1_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_1_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_2_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_2_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_3_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_3_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_4_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_4_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_5_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_5_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_6_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_6_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_7_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_7_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_8_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_8_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_9_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_9_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_10_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_10_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_11_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_11_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_12_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_12_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_13_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_13_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_14_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_14_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_15_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_15_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_16_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_16_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_17_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_17_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_18_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_18_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_19_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_19_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_20_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_20_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_21_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_21_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_22_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_22_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_23_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_23_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_24_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_24_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_25_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_25_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_26_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_26_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_27_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_27_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_28_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_28_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_29_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_29_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_30_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_30_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_31_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_31_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_0_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_0_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_0_fWidth]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_0_fHeight]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_1_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_1_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_1_fWidth]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_1_fHeight]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_2_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_2_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_2_fWidth]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_2_fHeight]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_3_fX]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_3_fY]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_3_fWidth]",
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_3_fHeight]"
+      ],
+      "dictOutcomes": {
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_0_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_0_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_1_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_1_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_2_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_2_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_3_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_3_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_4_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_4_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_5_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_5_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_6_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_6_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_7_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_7_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_8_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_8_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_9_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_9_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_10_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_10_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_11_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_11_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_12_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_12_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_13_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_13_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_14_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_14_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_15_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_15_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_16_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_16_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_17_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_17_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_18_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_18_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_19_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_19_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_20_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_20_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_21_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_21_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_22_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_22_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_23_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_23_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_24_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_24_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_25_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_25_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_26_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_26_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_27_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_27_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_28_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_28_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_29_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_29_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_30_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_30_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_31_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistNodes_31_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_0_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_0_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_0_fWidth]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_0_fHeight]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_1_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_1_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_1_fWidth]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_1_fHeight]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_2_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_2_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_2_fWidth]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_2_fHeight]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_3_fX]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_3_fY]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_3_fWidth]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
+        },
+        "tests/test_quantitative_modelGraphFigures.py::test_quantitative_benchmark[flistPlates_3_fHeight]": {
+          "sOutcome": "passed",
+          "sRunId": "3274d0116cdf4288bd7393869039e822"
         }
       },
       "dictCollectionError": null

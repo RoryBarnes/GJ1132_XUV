@@ -1,14 +1,44 @@
 {
   "sDirectory": "AccumulationHistory",
-  "sLabel": "A22",
+  "sLabel": "A18",
   "dictRuns": {
-    "bf139faf7bc946c1ac8b87edacb77cb2": {
-      "fTimestamp": 1794372587.5107465,
-      "sRunAtUtc": "2026-11-11T04:49:47Z",
+    "7155c21b21ff47eaace604f80a2311ed": {
+      "fTimestamp": 1798586972.6023273,
+      "sRunAtUtc": "2026-12-29T23:29:32Z",
       "iExitStatus": 0,
       "dictOutputHashes": {
-        "AccumulationHistory/accumulationHistory.json": "50a8644da21388ce2327477e8fe49c182abb8aae",
-        "Plot/AccumulationHistory.pdf": "9f69b13f2aab23309a71518b03bcf689714a5329"
+        "AccumulationHistory/accumulationHistory.json": "91a0ec99d135a1da2c42770e9823f5597e77abae",
+        "Plot/AccumulationHistory.pdf": "6e1e3b224c07d329a0f9e744d67fbb50bab73e96"
+      },
+      "dictInputHashes": {}
+    },
+    "53b03130d6b644779477d8b194bc841e": {
+      "fTimestamp": 1798586973.0634546,
+      "sRunAtUtc": "2026-12-29T23:29:33Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "AccumulationHistory/accumulationHistory.json": "91a0ec99d135a1da2c42770e9823f5597e77abae",
+        "Plot/AccumulationHistory.pdf": "6e1e3b224c07d329a0f9e744d67fbb50bab73e96"
+      },
+      "dictInputHashes": {}
+    },
+    "b1fb5deba44f4259b75ace04ef1abca1": {
+      "fTimestamp": 1798586973.4866962,
+      "sRunAtUtc": "2026-12-29T23:29:33Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "AccumulationHistory/accumulationHistory.json": "91a0ec99d135a1da2c42770e9823f5597e77abae",
+        "Plot/AccumulationHistory.pdf": "6e1e3b224c07d329a0f9e744d67fbb50bab73e96"
+      },
+      "dictInputHashes": {}
+    },
+    "511d9f426482412390dcf1e43aa5af6c": {
+      "fTimestamp": 1798586974.4115958,
+      "sRunAtUtc": "2026-12-29T23:29:34Z",
+      "iExitStatus": 0,
+      "dictOutputHashes": {
+        "AccumulationHistory/accumulationHistory.json": "91a0ec99d135a1da2c42770e9823f5597e77abae",
+        "Plot/AccumulationHistory.pdf": "6e1e3b224c07d329a0f9e744d67fbb50bab73e96"
       },
       "dictInputHashes": {}
     }
@@ -30,43 +60,669 @@
       "dictOutcomes": {
         "tests/test_integrity.py::test_shown_trajectories_are_real_and_span_the_range": {
           "sOutcome": "passed",
-          "sRunId": "bf139faf7bc946c1ac8b87edacb77cb2"
+          "sRunId": "53b03130d6b644779477d8b194bc841e"
         },
         "tests/test_integrity.py::test_shown_endpoints_sample_the_age_interval": {
           "sOutcome": "passed",
-          "sRunId": "bf139faf7bc946c1ac8b87edacb77cb2"
+          "sRunId": "53b03130d6b644779477d8b194bc841e"
         },
         "tests/test_integrity.py::test_main_sequence_arrival_is_tight_and_early": {
           "sOutcome": "passed",
-          "sRunId": "bf139faf7bc946c1ac8b87edacb77cb2"
+          "sRunId": "53b03130d6b644779477d8b194bc841e"
         },
         "tests/test_integrity.py::test_causal_chain_is_ordered": {
           "sOutcome": "passed",
-          "sRunId": "bf139faf7bc946c1ac8b87edacb77cb2"
+          "sRunId": "53b03130d6b644779477d8b194bc841e"
         },
         "tests/test_integrity.py::test_saturation_precedes_and_shapes_the_plateau": {
           "sOutcome": "passed",
-          "sRunId": "bf139faf7bc946c1ac8b87edacb77cb2"
+          "sRunId": "53b03130d6b644779477d8b194bc841e"
         },
         "tests/test_integrity.py::test_history_is_monotone_and_bracketed": {
           "sOutcome": "passed",
-          "sRunId": "bf139faf7bc946c1ac8b87edacb77cb2"
+          "sRunId": "53b03130d6b644779477d8b194bc841e"
         },
         "tests/test_integrity.py::test_fraction_milestones_increase_and_saturate": {
           "sOutcome": "passed",
-          "sRunId": "bf139faf7bc946c1ac8b87edacb77cb2"
+          "sRunId": "53b03130d6b644779477d8b194bc841e"
         },
         "tests/test_integrity.py::test_dose_essentially_complete_by_age_lower_bound": {
           "sOutcome": "passed",
-          "sRunId": "bf139faf7bc946c1ac8b87edacb77cb2"
+          "sRunId": "53b03130d6b644779477d8b194bc841e"
         },
         "tests/test_integrity.py::test_age_contribution_is_negligible": {
           "sOutcome": "passed",
-          "sRunId": "bf139faf7bc946c1ac8b87edacb77cb2"
+          "sRunId": "53b03130d6b644779477d8b194bc841e"
         },
         "tests/test_integrity.py::test_age_interval_lies_on_the_plateau": {
           "sOutcome": "passed",
-          "sRunId": "bf139faf7bc946c1ac8b87edacb77cb2"
+          "sRunId": "53b03130d6b644779477d8b194bc841e"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_integrity_accumulationHistory.py": {
+      "listNodeIds": [
+        "tests/test_integrity_accumulationHistory.py::test_integrity_check[accumulationHistory.json]"
+      ],
+      "dictOutcomes": {
+        "tests/test_integrity_accumulationHistory.py::test_integrity_check[accumulationHistory.json]": {
+          "sOutcome": "passed",
+          "sRunId": "7155c21b21ff47eaace604f80a2311ed"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_qualitative_accumulationHistory.py": {
+      "listNodeIds": [
+        "tests/test_qualitative_accumulationHistory.py::test_qualitative_check[accumulationHistory.json]"
+      ],
+      "dictOutcomes": {
+        "tests/test_qualitative_accumulationHistory.py::test_qualitative_check[accumulationHistory.json]": {
+          "sOutcome": "passed",
+          "sRunId": "b1fb5deba44f4259b75ace04ef1abca1"
+        }
+      },
+      "dictCollectionError": null
+    },
+    "test_quantitative_accumulationHistory.py": {
+      "listNodeIds": [
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictAgePosterior_median]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictAgePosterior_ci95Mean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictAgePosterior_sigma_log10]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictSaturationAge_median]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictSaturationAge_ci95Mean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictMainSequenceArrival_mean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictMainSequenceArrival_std]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictMainSequenceArrival_fractional_spread]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictMainSequenceArrival_iValid]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictHistory_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictHistory_daMedianFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictHistory_daLowerFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictHistory_daUpperFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictHistory_iCohort]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_0_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_0_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_0_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_0_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_1_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_1_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_1_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_1_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_2_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_2_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_2_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_2_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_3_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_3_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_3_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_3_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_4_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_4_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_4_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_4_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_5_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_5_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_5_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_5_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_6_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_6_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_6_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_6_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_7_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_7_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_7_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_7_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_8_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_8_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_8_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_8_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_9_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_9_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_9_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_9_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_10_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_10_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_10_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_10_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_11_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_11_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_11_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_11_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_12_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_12_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_12_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_12_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_13_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_13_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_13_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_13_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_14_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_14_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_14_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_14_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_15_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_15_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_15_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_15_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_16_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_16_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_16_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_16_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_17_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_17_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_17_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_17_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_18_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_18_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_18_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_18_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_19_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_19_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_19_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_19_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_20_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_20_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_20_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_20_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_21_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_21_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_21_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_21_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_22_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_22_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_22_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_22_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_23_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_23_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_23_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_23_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_24_daAgeGridMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_24_daFluxMean]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_24_dPresentAge]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_24_dFinalFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdFractionByAgeLowerBound]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdElasticityNearPresent]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdAgeContributionDex]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdShorelineEarthFlux]",
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fiTrajectories]"
+      ],
+      "dictOutcomes": {
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictAgePosterior_median]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictAgePosterior_ci95Mean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictAgePosterior_sigma_log10]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictSaturationAge_median]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictSaturationAge_ci95Mean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictMainSequenceArrival_mean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictMainSequenceArrival_std]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictMainSequenceArrival_fractional_spread]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictMainSequenceArrival_iValid]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictHistory_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictHistory_daMedianFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictHistory_daLowerFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictHistory_daUpperFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdictHistory_iCohort]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_0_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_0_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_0_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_0_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_1_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_1_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_1_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_1_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_2_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_2_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_2_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_2_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_3_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_3_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_3_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_3_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_4_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_4_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_4_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_4_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_5_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_5_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_5_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_5_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_6_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_6_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_6_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_6_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_7_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_7_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_7_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_7_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_8_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_8_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_8_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_8_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_9_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_9_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_9_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_9_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_10_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_10_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_10_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_10_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_11_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_11_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_11_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_11_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_12_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_12_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_12_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_12_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_13_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_13_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_13_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_13_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_14_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_14_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_14_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_14_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_15_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_15_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_15_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_15_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_16_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_16_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_16_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_16_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_17_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_17_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_17_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_17_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_18_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_18_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_18_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_18_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_19_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_19_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_19_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_19_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_20_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_20_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_20_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_20_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_21_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_21_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_21_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_21_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_22_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_22_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_22_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_22_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_23_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_23_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_23_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_23_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_24_daAgeGridMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_24_daFluxMean]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_24_dPresentAge]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[flistShownTrajectories_24_dFinalFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdFractionByAgeLowerBound]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdElasticityNearPresent]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdAgeContributionDex]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fdShorelineEarthFlux]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
+        },
+        "tests/test_quantitative_accumulationHistory.py::test_quantitative_benchmark[fiTrajectories]": {
+          "sOutcome": "passed",
+          "sRunId": "511d9f426482412390dcf1e43aa5af6c"
         }
       },
       "dictCollectionError": null

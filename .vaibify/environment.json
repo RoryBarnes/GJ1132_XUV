@@ -1,39 +1,518 @@
 {
   "dictContainer": {
     "bLocalImageOnly": false,
-    "sContainerName": "ba7febeec91ddbc997d8c03b6f5f77543b3503e674554f3e3f1e430eaf31344e",
-    "sImageDigest": "gj1132-xuv@sha256:0ba3e21ba3da369acf763b2e98b661464b7a3b3e7bdc4d36e9c724318458611b"
+    "listAgentOverlays": [
+      "claude"
+    ],
+    "sArchitecture": "amd64",
+    "sContainerName": "6735fb1c1df6b0d4ae55bfc93b23b767698697105dc5dec415a9bf08785bf03a",
+    "sImageDigest": "cosmic-shoreline@sha256:d37e4a9bedc2f923ae963991b652478ad318596d5c10410d236a99b7cfa23293"
   },
-  "dictHostBinaries": {
-    "listBinaries": [
-      {
-        "sBinaryPath": "/home/researcher/.local/bin/vplanet",
-        "sSha256": null,
-        "sVersion": null
+  "dictExecutionProfile": {
+    "dictRequested": {},
+    "listFloorKeys": [],
+    "sProfileId": "speed-v1",
+    "sRequiredLevel": ""
+  },
+  "dictOutputProvenance": {
+    "dictOutputs": {
+      "AccumulationHistory/accumulationHistory.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
       },
-      {
-        "sBinaryPath": "/home/vplanet/.local/bin/vplanet",
-        "sSha256": "6f64b6657a00d8eefe3b342da67ed38136804e9372aee721beb6ee640bc49938",
-        "sVersion": null
+      "ActivityConsistencyCheck/activityConsistency.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
       },
-      {
-        "sBinaryPath": "/home/vplanet/.local/bin/vconverge",
-        "sSha256": "ff2f0e05206e40cb19d11119742d2ee9cd942c0fa8d9d5a4524cb8035da231bb",
-        "sVersion": null
+      "ActivityConsistencyCheck/zOffsetSamples.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
       },
-      {
-        "sBinaryPath": "/home/vplanet/.local/bin/maxlev",
-        "sSha256": "1adb71cbbbe035e3ffabde47b4e75a2184787b4c17d8b3a6b27b60aedf472805",
-        "sVersion": null
+      "BayesianPosteriors/output/dynesty_samples.npz": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "BayesianPosteriors/output/dynesty_transform_final.npy": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "BayesianPosteriors/output/emcee_samples.npz": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "BayesianPosteriors/output/multinest_samples.npz": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "BayesianPosteriors/output/ultranest_samples.npz": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "CumulativeXUVAndCosmicShoreline/Engle/output/Converged_Param_Dictionary.json": {
+        "sState": "production context unknown"
+      },
+      "CumulativeXUVAndCosmicShoreline/Ribas/output/Converged_Param_Dictionary.json": {
+        "sState": "production context unknown"
+      },
+      "EarlyJointRefit/jointChainEmcee_early_nosd.npy": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "EarlyJointRefit/jointChainEmcee_early_withsd.npy": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "EarlyJointRefit/jointChain_early_nosd.npy": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "EarlyJointRefit/jointChain_early_withsd.npy": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "EarlyJointRefit/jointFitSummary_early_nosd.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "EarlyJointRefit/jointFitSummary_early_withsd.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "EngleAgeDistribution/age_samples.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "EngleCoefficientPackaging/engleCoefficientPosteriors.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "ErrorSourceComparison/EngleModelErrorsOnly/output/Converged_Param_Dictionary.json": {
+        "sState": "production context unknown"
+      },
+      "ErrorSourceComparison/EngleStellarErrorsOnly/output/Converged_Param_Dictionary.json": {
+        "sState": "production context unknown"
+      },
+      "ErrorSourceComparison/RibasModelErrorsOnly/output/Converged_Param_Dictionary.json": {
+        "sState": "production context unknown"
+      },
+      "ErrorSourceComparison/RibasStellarErrorsOnly/output/Converged_Param_Dictionary.json": {
+        "sState": "production context unknown"
+      },
+      "FlareEnergyBinConvergence/flareBinConvergence.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "JointSamplePreparation/jointSampleEarly.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "JointSamplePreparation/jointSampleMidLate.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "KeplerFFDCorner/flare_mcmc_samples.npy": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "KeplerFFDCorner/kepler_ffd_posterior_stats.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "MUSCLESBandConversion/conversionFit.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "MUSCLESBandConversion/perStarBandFluxes.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "MaximumLikelihood/maxlike_results.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Mid-LateJointRefit/jointChainEmcee_midlate_nosd.npy": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Mid-LateJointRefit/jointChainEmcee_midlate_withsd.npy": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Mid-LateJointRefit/jointChain_midlate_nosd.npy": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Mid-LateJointRefit/jointChain_midlate_withsd.npy": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Mid-LateJointRefit/jointFitSummary_midlate_nosd.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Mid-LateJointRefit/jointFitSummary_midlate_withsd.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "ModelGraphFigures/probabilisticGraphicalModelStructure.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Plot/AccumulationHistory.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/ActivityConsistency.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/CornerJointActivity_early_withsd.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/CornerJointActivity_midlate_withsd.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/CornerJointRotation_early_withsd.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/CornerJointRotation_midlate_withsd.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/CornerVariableSlope.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/CosmicShoreline.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/EngleAgeHist.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/EngleVsRefit_early_withsd.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/EngleVsRefit_midlate_withsd.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/FitComparison.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/FlareEnergyBinConvergence.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/GJ1132_FFD_comp2.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/GJ1132_flares.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/GJ1132b_CumulativeXUV_Multi.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/GJ1132b_ErrorSourceComparison.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/MusclesConversion.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/ProbabilisticGraphicalModel.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/XUVEvol.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/XrayMeasurementValueBudget.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/XrayMeasurementValuePosteriors.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/ZOffsetCumulativeXuv.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/ffd_comp.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/log_lxuv_lbol_hist.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/lxuv_hist.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "Plot/sampler_comparison.pdf": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "plot",
+        "sState": "recorded"
+      },
+      "TESSFlareCandidates/flare_candidates.json": {
+        "sState": "production context unknown"
+      },
+      "X-rayMeasurementValue/fluxSamplesForwardModelSweep.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "X-rayMeasurementValue/fluxSamples_noMeasurement.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "X-rayMeasurementValue/fluxSamples_panchromaticSed.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "X-rayMeasurementValue/fluxSamples_relationFloor.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "X-rayMeasurementValue/fluxSamples_xrayMeasurement.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "X-rayMeasurementValue/uncertaintyBudget.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "XUVEvolution/EngleBarnes/output/Converged_Param_Dictionary.json": {
+        "sState": "production context unknown"
+      },
+      "XUVEvolution/RibasBarnes/output/Converged_Param_Dictionary.json": {
+        "sState": "production context unknown"
+      },
+      "XUVLuminosityDistribution/log_lxuv_lbol_samples.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "XUVLuminosityDistribution/lxuv_constraints.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "XUVLuminosityDistribution/lxuv_lbol_samples.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "XUVLuminosityDistribution/lxuv_samples.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesFlaresZExact.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesFlaresZInformed.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesFlaresZPopulation.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesZExact.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesZInformed.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesZPanchromatic.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Z-OffsetCumulativeXUVComparison/cumulativeXuvFluxSamplesZPopulation.txt": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
+      },
+      "Z-OffsetCumulativeXUVComparison/cumulativeXuvStats.json": {
+        "sRunContextId": "290019900c6c1116",
+        "sSection": "data",
+        "sState": "recorded"
       }
-    ]
+    },
+    "dictRunContexts": {
+      "290019900c6c1116": {
+        "dictApplied": {},
+        "dictProbe": {
+          "dictMatrixProduct": {
+            "iExitCode": 0,
+            "sReason": "",
+            "sState": "completed"
+          },
+          "dictNumpyCpuFeatures": {
+            "listActive": [
+              "AVX",
+              "AVX2",
+              "F16C",
+              "FMA3",
+              "MMX",
+              "POPCNT",
+              "SSE",
+              "SSE2",
+              "SSE3",
+              "SSE41",
+              "SSE42",
+              "SSSE3"
+            ],
+            "listBaseline": [
+              "SSE",
+              "SSE2",
+              "SSE3"
+            ],
+            "listDispatch": [
+              "SSSE3",
+              "SSE41",
+              "POPCNT",
+              "SSE42",
+              "AVX",
+              "F16C",
+              "FMA3",
+              "AVX2",
+              "AVX512F",
+              "AVX512CD",
+              "AVX512_KNL",
+              "AVX512_KNM",
+              "AVX512_SKX",
+              "AVX512_CLX",
+              "AVX512_CNL",
+              "AVX512_ICL"
+            ]
+          },
+          "dictNumpyDisabledFeatures": {},
+          "dictOpenblas": {
+            "iThreads": 11,
+            "sCoreName": "Haswell",
+            "sLibrary": "libopenblas64_p-r0-0cf96a72.3.23.dev.so",
+            "sState": "detected"
+          },
+          "dictSettingsSeen": {},
+          "sNumpyState": "installed",
+          "sNumpyVersion": "1.26.4",
+          "sProbeState": "ran"
+        },
+        "dictRequested": {},
+        "dictSettings": {
+          "dictCapabilities": {
+            "bReadable": true,
+            "iVisibleCores": 11,
+            "listSettingsPresent": [],
+            "sArchitecture": "x86_64",
+            "sLevel": "x86-64-v3",
+            "sProcessorFamily": "x86-64",
+            "sVendor": "GenuineIntel"
+          },
+          "dictDecision": {
+            "listDroppedKeys": [],
+            "sFloorState": "not requested",
+            "sReason": ""
+          }
+        },
+        "sProfileId": "speed-v1",
+        "sRecordedUtc": "2026-12-09T19:44:20Z"
+      }
+    }
   },
   "dictSystemTools": {
-    "sGcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "sGcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
     "sLibc": null,
-    "sOsRelease": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
-    "sPython": "3.11.15 (main, Mar 3 2026, 09:26:23) [GCC 11.4.0]"
+    "sOsRelease": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+    "sPython": "3.11.18 (main, Oct 26 2026, 15:28:55) [GCC 13.3.0]"
   },
+  "iSourceDateEpoch": 1796794293,
   "sSchemaVersion": "1",
-  "sTimestamp": "2026-07-08T21:21:51.627174+00:00"
+  "sTimestamp": "2026-12-28T22:06:48.425838+00:00"
 }
