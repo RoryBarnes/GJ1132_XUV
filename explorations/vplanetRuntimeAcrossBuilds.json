@@ -1,0 +1,49 @@
+{
+  "sTrialDirectory": "ErrorSourceComparison/EngleModelErrorsOnly/output/Step10_xuv_rand_00",
+  "iRepeats": 3,
+  "dictBuilds": {
+    "v2.5.37": {
+      "sExecutable": "/tmp/vplanetDec10/bin/vplanet",
+      "listSeconds": [
+        5.793123862938955,
+        5.710989448009059,
+        5.69324234011583
+      ],
+      "dictFinalRows": {
+        "gj1132.b.forward": [
+          8000000000.0,
+          9.990019e+18
+        ],
+        "gj1132.star.forward": [
+          8000000000.0,
+          0.004144,
+          1.669873e-06,
+          1.669873e-06
+        ]
+      },
+      "fMedianSeconds": 5.710989448009059
+    },
+    "v2.6.3": {
+      "sExecutable": "/workspace/vplanet/bin/vplanet",
+      "listSeconds": [
+        1.0184114151634276,
+        0.980536145856604,
+        1.031886812997982
+      ],
+      "dictFinalRows": {
+        "gj1132.b.forward": [
+          8000000000.0,
+          9.989953e+18
+        ],
+        "gj1132.star.forward": [
+          8000000000.0,
+          0.004144,
+          1.669877e-06,
+          1.669877e-06
+        ]
+      },
+      "fMedianSeconds": 1.0184114151634276
+    }
+  },
+  "fRatioMedianAOverB": 5.607742964166008
+}
