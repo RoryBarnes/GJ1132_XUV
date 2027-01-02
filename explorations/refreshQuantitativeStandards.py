@@ -21,11 +21,13 @@ def fmoduleImportTestModule(sTestPath):
 def fnRefreshStandard(moduleTest, dictStandard):
     """Overwrite one standard's fValue with the value now in the data."""
     try:
+        dictFormat = {"sFormat": dictStandard["sFormat"]} \
+            if "sFormat" in dictStandard else {}
         dictStandard["fValue"] = moduleTest._fLoadValue(
             dictStandard["sDataFile"],
             dictStandard["sAccessPath"],
             moduleTest._STEP_DIRECTORY,
-            sFormat=dictStandard.get("sFormat", ""),
+            **dictFormat,
         )
     except (OSError, ValueError, KeyError) as error:
         sys.exit(f"ERROR: cannot read {dictStandard['sName']}: {error}")
