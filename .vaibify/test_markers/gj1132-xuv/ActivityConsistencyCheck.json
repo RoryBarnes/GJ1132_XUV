@@ -2,36 +2,36 @@
   "sDirectory": "ActivityConsistencyCheck",
   "sLabel": "A12",
   "dictRuns": {
-    "3180eaffc00543289dc837dfb5bdec08": {
-      "fTimestamp": 1797556491.9258718,
-      "sRunAtUtc": "2026-12-18T01:14:51Z",
+    "ead32c2f70634cc7b3584676da9e3581": {
+      "fTimestamp": 1798852030.2484956,
+      "sRunAtUtc": "2027-01-02T01:07:10Z",
       "iExitStatus": 0,
       "dictOutputHashes": {
         "ActivityConsistencyCheck/activityConsistency.json": "d8a984b7dc92344597b87af922d4265b4b6cbb2f",
         "ActivityConsistencyCheck/zOffsetSamples.txt": "c638cdb5e2b9a203fb6234655c1406d9596bdc9f",
-        "Plot/ActivityConsistency.pdf": "04236a7d3255f376e023c289e53ca8759bf920ba"
+        "Plot/ActivityConsistency.pdf": "98a41e7c56a76eef7f8581cd136af5f89919d5a0"
       },
       "dictInputHashes": {}
     },
-    "cbb15521f2eb4945917d68262d0bc58b": {
-      "fTimestamp": 1798495472.2800946,
-      "sRunAtUtc": "2026-12-28T22:04:32Z",
+    "b6dff670ec3a453dba6dab2d45137c11": {
+      "fTimestamp": 1798852030.5826948,
+      "sRunAtUtc": "2027-01-02T01:07:10Z",
       "iExitStatus": 0,
       "dictOutputHashes": {
         "ActivityConsistencyCheck/activityConsistency.json": "d8a984b7dc92344597b87af922d4265b4b6cbb2f",
         "ActivityConsistencyCheck/zOffsetSamples.txt": "c638cdb5e2b9a203fb6234655c1406d9596bdc9f",
-        "Plot/ActivityConsistency.pdf": "04236a7d3255f376e023c289e53ca8759bf920ba"
+        "Plot/ActivityConsistency.pdf": "98a41e7c56a76eef7f8581cd136af5f89919d5a0"
       },
       "dictInputHashes": {}
     },
-    "20c7194dee9740f5a6df516ecf2e3322": {
-      "fTimestamp": 1798495476.318003,
-      "sRunAtUtc": "2026-12-28T22:04:36Z",
+    "97110fb8f80341198a8f70766d998405": {
+      "fTimestamp": 1798852031.5240135,
+      "sRunAtUtc": "2027-01-02T01:07:11Z",
       "iExitStatus": 0,
       "dictOutputHashes": {
         "ActivityConsistencyCheck/activityConsistency.json": "d8a984b7dc92344597b87af922d4265b4b6cbb2f",
         "ActivityConsistencyCheck/zOffsetSamples.txt": "c638cdb5e2b9a203fb6234655c1406d9596bdc9f",
-        "Plot/ActivityConsistency.pdf": "04236a7d3255f376e023c289e53ca8759bf920ba"
+        "Plot/ActivityConsistency.pdf": "98a41e7c56a76eef7f8581cd136af5f89919d5a0"
       },
       "dictInputHashes": {}
     }
@@ -46,15 +46,15 @@
       "dictOutcomes": {
         "tests/test_integrity.py::test_z_offset_samples_finite_and_plausible": {
           "sOutcome": "passed",
-          "sRunId": "3180eaffc00543289dc837dfb5bdec08"
+          "sRunId": "ead32c2f70634cc7b3584676da9e3581"
         },
         "tests/test_integrity.py::test_summary_is_internally_consistent": {
           "sOutcome": "passed",
-          "sRunId": "3180eaffc00543289dc837dfb5bdec08"
+          "sRunId": "ead32c2f70634cc7b3584676da9e3581"
         },
         "tests/test_integrity.py::test_conditional_offset_reproduces_the_measurement": {
           "sOutcome": "passed",
-          "sRunId": "3180eaffc00543289dc837dfb5bdec08"
+          "sRunId": "ead32c2f70634cc7b3584676da9e3581"
         }
       },
       "dictCollectionError": null
@@ -66,7 +66,7 @@
       "dictOutcomes": {
         "tests/test_qualitative_activityConsistencyCheck.py::test_qualitative_check[activityConsistency.json]": {
           "sOutcome": "passed",
-          "sRunId": "cbb15521f2eb4945917d68262d0bc58b"
+          "sRunId": "b6dff670ec3a453dba6dab2d45137c11"
         }
       },
       "dictCollectionError": null
@@ -88,47 +88,47 @@
       "dictOutcomes": {
         "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fobserved_log_lx_lbolMean]": {
           "sOutcome": "passed",
-          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+          "sRunId": "97110fb8f80341198a8f70766d998405"
         },
         "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fpredicted_log_lx_lbolMean]": {
           "sOutcome": "passed",
-          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+          "sRunId": "97110fb8f80341198a8f70766d998405"
         },
         "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fz_offset_priorMean]": {
           "sOutcome": "passed",
-          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+          "sRunId": "97110fb8f80341198a8f70766d998405"
         },
         "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fobserved_log_lxuv_lbol_via_musclesMean]": {
           "sOutcome": "passed",
-          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+          "sRunId": "97110fb8f80341198a8f70766d998405"
         },
         "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0Mean]": {
           "sOutcome": "passed",
-          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+          "sRunId": "97110fb8f80341198a8f70766d998405"
         },
         "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0Std]": {
           "sOutcome": "passed",
-          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+          "sRunId": "97110fb8f80341198a8f70766d998405"
         },
         "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P5]": {
           "sOutcome": "passed",
-          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+          "sRunId": "97110fb8f80341198a8f70766d998405"
         },
         "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P25]": {
           "sOutcome": "passed",
-          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+          "sRunId": "97110fb8f80341198a8f70766d998405"
         },
         "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P50]": {
           "sOutcome": "passed",
-          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+          "sRunId": "97110fb8f80341198a8f70766d998405"
         },
         "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P75]": {
           "sOutcome": "passed",
-          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+          "sRunId": "97110fb8f80341198a8f70766d998405"
         },
         "tests/test_quantitative_activityConsistencyCheck.py::test_quantitative_benchmark[fcol0P95]": {
           "sOutcome": "passed",
-          "sRunId": "20c7194dee9740f5a6df516ecf2e3322"
+          "sRunId": "97110fb8f80341198a8f70766d998405"
         }
       },
       "dictCollectionError": null

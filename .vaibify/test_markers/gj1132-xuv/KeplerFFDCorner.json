@@ -2,38 +2,44 @@
   "sDirectory": "KeplerFFDCorner",
   "sLabel": "A01",
   "dictRuns": {
-    "462709c43baf491a80f4822eca98a503": {
-      "fTimestamp": 1796845475.729302,
-      "sRunAtUtc": "2026-12-09T19:44:35Z",
+    "fcbf26d3909e4b7ab5bd22e913fa8293": {
+      "fTimestamp": 1798852011.6622434,
+      "sRunAtUtc": "2027-01-02T01:06:51Z",
       "iExitStatus": 0,
       "dictOutputHashes": {
-        "KeplerFFDCorner/flare_mcmc_samples.npy": "87bcafab12cdc0b8900bd021e982ad605aee0ac4",
-        "KeplerFFDCorner/kepler_ffd_posterior_stats.json": "be5909a392f552758630c70b9ee5356eadb0d070",
-        "Plot/CornerVariableSlope.pdf": "3cc5c72d98c903cfeb2e5c06d7d8a4ef341ee7c6"
+        "KeplerFFDCorner/flare_mcmc_samples.npy": "25f9493915f697c7516c14e2000a7f83fd8a1113",
+        "KeplerFFDCorner/kepler_ffd_posterior_stats.json": "fd8ecf931f5ec907e2d8033952c1b8ecdefbddae",
+        "Plot/CornerVariableSlope.pdf": "dc147eea6b7414e4d84f6ab626e95293c0df6fc9"
       },
-      "dictInputHashes": {}
+      "dictInputHashes": {
+        "KeplerFFDCorner/ensemble_FFD.csv": "5c74eff85d5e596147c075e9789cd4c5dfb82747"
+      }
     },
-    "b3851ce74df24f648e97b5e76f3199b0": {
-      "fTimestamp": 1796845476.2475536,
-      "sRunAtUtc": "2026-12-09T19:44:36Z",
+    "5c280984759b4ca3a456006786c2893a": {
+      "fTimestamp": 1798852012.7343411,
+      "sRunAtUtc": "2027-01-02T01:06:52Z",
       "iExitStatus": 0,
       "dictOutputHashes": {
-        "KeplerFFDCorner/flare_mcmc_samples.npy": "87bcafab12cdc0b8900bd021e982ad605aee0ac4",
-        "KeplerFFDCorner/kepler_ffd_posterior_stats.json": "be5909a392f552758630c70b9ee5356eadb0d070",
-        "Plot/CornerVariableSlope.pdf": "3cc5c72d98c903cfeb2e5c06d7d8a4ef341ee7c6"
+        "KeplerFFDCorner/flare_mcmc_samples.npy": "25f9493915f697c7516c14e2000a7f83fd8a1113",
+        "KeplerFFDCorner/kepler_ffd_posterior_stats.json": "fd8ecf931f5ec907e2d8033952c1b8ecdefbddae",
+        "Plot/CornerVariableSlope.pdf": "dc147eea6b7414e4d84f6ab626e95293c0df6fc9"
       },
-      "dictInputHashes": {}
+      "dictInputHashes": {
+        "KeplerFFDCorner/ensemble_FFD.csv": "5c74eff85d5e596147c075e9789cd4c5dfb82747"
+      }
     },
-    "ad0d98de61b34f0e96092dd4f0bda637": {
-      "fTimestamp": 1796845476.796117,
-      "sRunAtUtc": "2026-12-09T19:44:36Z",
+    "595e3ec21b514c50b3c836dd0942f779": {
+      "fTimestamp": 1798852013.2560074,
+      "sRunAtUtc": "2027-01-02T01:06:53Z",
       "iExitStatus": 0,
       "dictOutputHashes": {
-        "KeplerFFDCorner/flare_mcmc_samples.npy": "87bcafab12cdc0b8900bd021e982ad605aee0ac4",
-        "KeplerFFDCorner/kepler_ffd_posterior_stats.json": "be5909a392f552758630c70b9ee5356eadb0d070",
-        "Plot/CornerVariableSlope.pdf": "3cc5c72d98c903cfeb2e5c06d7d8a4ef341ee7c6"
+        "KeplerFFDCorner/flare_mcmc_samples.npy": "25f9493915f697c7516c14e2000a7f83fd8a1113",
+        "KeplerFFDCorner/kepler_ffd_posterior_stats.json": "fd8ecf931f5ec907e2d8033952c1b8ecdefbddae",
+        "Plot/CornerVariableSlope.pdf": "dc147eea6b7414e4d84f6ab626e95293c0df6fc9"
       },
-      "dictInputHashes": {}
+      "dictInputHashes": {
+        "KeplerFFDCorner/ensemble_FFD.csv": "5c74eff85d5e596147c075e9789cd4c5dfb82747"
+      }
     }
   },
   "dictTestFiles": {
@@ -64,87 +70,87 @@
       "dictOutcomes": {
         "tests/test_integrity.py::TestFilesExistAndNonEmpty::test_samples_file_exists": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestFilesExistAndNonEmpty::test_posterior_stats_file_exists": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestSamplesLoadable::test_loads_as_numpy_array": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestSamplesLoadable::test_dtype_is_float": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestSamplesLoadable::test_shape_is_2d": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestSamplesLoadable::test_has_6_parameters": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestSamplesLoadable::test_has_positive_num_samples": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestSamplesLoadable::test_no_nan_values": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestSamplesLoadable::test_no_inf_values": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestPosteriorStatsLoadable::test_loads_as_dict": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestPosteriorStatsLoadable::test_has_medians_key": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestPosteriorStatsLoadable::test_has_covariance_key": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestPosteriorStatsLoadable::test_has_num_samples_key": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestPosteriorStatsLoadable::test_medians_length_is_6": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestPosteriorStatsLoadable::test_medians_are_finite": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestPosteriorStatsLoadable::test_covariance_matrix_shape": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestPosteriorStatsLoadable::test_covariance_matrix_no_nan": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestPosteriorStatsLoadable::test_covariance_matrix_no_inf": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestPosteriorStatsLoadable::test_covariance_matrix_is_symmetric": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestPosteriorStatsLoadable::test_num_samples_is_positive_int": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         },
         "tests/test_integrity.py::TestPosteriorStatsLoadable::test_num_samples_matches_npy": {
           "sOutcome": "passed",
-          "sRunId": "462709c43baf491a80f4822eca98a503"
+          "sRunId": "fcbf26d3909e4b7ab5bd22e913fa8293"
         }
       },
       "dictCollectionError": null
@@ -158,15 +164,15 @@
       "dictOutcomes": {
         "tests/test_qualitative.py::test_posterior_stats_has_daMedians": {
           "sOutcome": "passed",
-          "sRunId": "b3851ce74df24f648e97b5e76f3199b0"
+          "sRunId": "5c280984759b4ca3a456006786c2893a"
         },
         "tests/test_qualitative.py::test_posterior_stats_has_daCovarianceMatrix": {
           "sOutcome": "passed",
-          "sRunId": "b3851ce74df24f648e97b5e76f3199b0"
+          "sRunId": "5c280984759b4ca3a456006786c2893a"
         },
         "tests/test_qualitative.py::test_posterior_stats_has_iNumSamples": {
           "sOutcome": "passed",
-          "sRunId": "b3851ce74df24f648e97b5e76f3199b0"
+          "sRunId": "5c280984759b4ca3a456006786c2893a"
         }
       },
       "dictCollectionError": null
@@ -199,91 +205,91 @@
       "dictOutcomes": {
         "tests/test_quantitative.py::test_quantitative_benchmark[fflare_mcmc_samplesMean]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fflare_mcmc_samplesMin]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fflare_mcmc_samplesMax]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fcol0First]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fcol0Last]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fcol1First]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fcol1Last]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fcol2First]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fcol2Last]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fcol3First]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fcol3Last]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fcol4First]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fcol4Last]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fcol5First]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fcol5Last]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_0]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_1]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_2]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_3]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_4]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fdaMedians_5]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         },
         "tests/test_quantitative.py::test_quantitative_benchmark[fiNumSamples]": {
           "sOutcome": "passed",
-          "sRunId": "ad0d98de61b34f0e96092dd4f0bda637"
+          "sRunId": "595e3ec21b514c50b3c836dd0942f779"
         }
       },
       "dictCollectionError": null
