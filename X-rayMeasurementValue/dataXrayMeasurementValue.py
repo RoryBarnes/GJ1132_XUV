@@ -68,18 +68,17 @@ I_SEED = 42
 I_NUM_SAMPLES = 200000
 D_TAU_GJ1132 = 0.8533
 
-SA_STAR_KEYS = ["dMass", "dAge", "dXUVEngleMidLateA", "dXUVEngleMidLateB",
+SA_STAR_KEYS = ["dMass", "dXUVEngleMidLateA", "dXUVEngleMidLateB",
                 "dXUVEngleMidLateC", "dXUVEngleMidLateD"]
 SA_PLANET_KEYS = ["dMass", "dRadius", "dEcc", "dOrbPeriod"]
-SA_INPUT_NAMES = (["star_dMass", "star_dAge", "engle_a", "engle_b", "engle_c",
+SA_INPUT_NAMES = (["star_dMass", "engle_a", "engle_b", "engle_c",
                    "engle_d"] + [f"planet_{s}" for s in SA_PLANET_KEYS]
                   + ["dStopTime"])
 DICT_BLOCKS = {
-    "X-UV relation coefficients": [2, 3, 4, 5],
-    "planet parameters": [6, 7, 8, 9],
+    "X-UV relation coefficients": [1, 2, 3, 4],
+    "planet parameters": [5, 6, 7, 8],
     "stellar mass": [0],
-    "stellar age at present": [10],
-    "stellar age at start": [1],
+    "stellar age at present": [9],
 }
 
 
